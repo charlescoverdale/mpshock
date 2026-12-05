@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2026.8.8)  5 DEC 2026 16:45
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2026.8.8)  5 DEC 2026 17:00
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -814,7 +814,7 @@ Package pdftex.def Info: figures/cumulative_us.pdf  used on input line 99.
 [3]
 
 pdfTeX warning: pdflatex (file ./figures/us_correlations.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<figures/us_correlations.pdf, id=207, 361.35pt x 259.97125pt>
+<figures/us_correlations.pdf, id=206, 361.35pt x 259.97125pt>
 File: figures/us_correlations.pdf Graphic file (type pdf)
 <use figures/us_correlations.pdf>
 Package pdftex.def Info: figures/us_correlations.pdf  used on input line 110.
@@ -849,18 +849,18 @@ L3 programming layer <2025-01-18>
 Package rerunfilecheck Info: File `RJwrapper.out' has not changed.
 (rerunfilecheck)             Checksum: 3872A1A88AAD55BA002B7AD96F21D75D;2917.
 Package rerunfilecheck Info: File `RJwrapper.brf' has not changed.
-(rerunfilecheck)             Checksum: EA78F705D22A790F8AF2E01816DDC5A1;2175.
+(rerunfilecheck)             Checksum: FBB94D254D97128BDDE8EF1117E4F627;2175.
  ) 
 Here is how much of TeX's memory you used:
- 27228 strings out of 475172
- 500767 string characters out of 5764230
+ 27225 strings out of 475172
+ 500743 string characters out of 5764230
  905796 words of memory out of 5000000
  49426 multiletter control sequences out of 15000+600000
- 598042 words of font info for 247 fonts, out of 8000000 for 9000
+ 597883 words of font info for 245 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 117i,12n,131p,1028b,844s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 117i,11n,131p,1028b,844s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/charlescoverdale/Library/TinyTeX/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb></Users/charlescoverdale/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/charlescoverdale/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/charlescoverdale/Library/TinyTeX/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></Users/charlescoverdale/Library/TinyTeX/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></Users/charlescoverdale/Library/TinyTeX/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on RJwrapper.pdf (8 pages, 516650 bytes).
+Output written on RJwrapper.pdf (8 pages, 516935 bytes).
 PDF statistics:
  349 PDF objects out of 1000 (max. 8388607)
  319 compressed objects within 4 object streams

@@ -1,8 +1,8 @@
 # make_slide_figures.R (mpshock)
 # Prepare slide-ready figures:
 #  1. Copy the paper's cross-country PDF as the hero figure
-#  2. Copy four gallery figures (cumulative_us, us_correlations,
-#     coverage_timeline, distribution) under slide-ready names
+#  2. Copy three gallery figures (cumulative_us, us_correlations,
+#     coverage_timeline) under slide-ready names
 #  3. Generate a QR code pointing to the paper PDF
 #
 # Usage:  Rscript make_slide_figures.R
@@ -39,8 +39,7 @@ if (file.exists(src)) {
 copies <- list(
   c("cumulative_us.pdf",    "fig1_cumulative_us.pdf"),
   c("us_correlations.pdf",  "fig2_correlations.pdf"),
-  c("coverage_timeline.pdf","fig3_coverage.pdf"),
-  c("distribution.pdf",     "fig4_distribution.pdf")
+  c("coverage_timeline.pdf","fig3_coverage.pdf")
 )
 
 for (pair in copies) {

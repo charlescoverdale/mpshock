@@ -75,7 +75,7 @@ Each bundled series lives as a compressed R data object under `data/`. The packa
 
 ## The mp_shock class
 
-Every bundled series is a `data.frame` carrying the `mp_shock` S3 class, with three required columns: `date` (first of the month, `Date`), `shock` (percentage points), and `series` (identifier). Multi-factor series carry additional columns: `target`, `path`, and `qe` for the UK Monetary Policy Event-Study Database [@braun2025measuring]; `action`, `path`, and `term_premium` for the Australian three-factor decomposition [@hambur2023monetary]; `shadow_rate` and `effr` for Wu-Xia. A `print.mp_shock` method emits a one-line provenance header before the tabular output.
+Every bundled series is a `data.frame` carrying the `mp_shock` S3 class, with three required columns: `date` (first of the month, `Date`), `shock` (percentage points), and `series` (identifier). Some series carry additional columns: `path` and `qe` for the UK Monetary Policy Event-Study Database [@braun2025measuring], whose Target factor is the `shock` column; `action`, `path`, and `term_premium` for the Australian three-factor decomposition [@hambur2023monetary]; `shadow_rate` and `effr` for Wu-Xia; and the raw surprise `mps_raw` for Bauer-Swanson. To stack series with different extra columns, select the three core columns first. A `print.mp_shock` method emits a one-line provenance header before the tabular output.
 
 ## The loader
 
@@ -105,7 +105,7 @@ The series `bauer_swanson` [@bauer2023reassessment] is the orthogonalised moneta
 
 `miranda_agrippino_ricco` [@miranda2021transmission]: informationally-robust monetary policy shock, residual of the FF4 surprise projected on the Fed's Greenbook forecast revisions. 1991-01 to 2019-06, 342 observations.
 
-`wu_xia` [@wu2016measuring]: monthly shadow federal funds rate from the three-factor SRTSM. 1960-01 to 2022-02, 746 observations. Maintained by the Atlanta Fed. Updates paused in February 2022 once policy rates normalised.
+`wu_xia` [@wu2016measuring]: monthly shadow federal funds rate from the three-factor SRTSM, 1990-01 to 2022-02 (386 observations); the `shock` column is its first difference. An `effr` column carries the effective federal funds rate back to 1960. Maintained by the Atlanta Fed. Updates paused in February 2022 once policy rates normalised.
 
 # Series from the UK
 

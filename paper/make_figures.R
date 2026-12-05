@@ -89,6 +89,15 @@ theme_wp_hmap <- function(base_size = 10) {
 # ---- 1. Coverage timeline ----------------------------------------------------
 
 meta <- mp_list()
+# Plot the span of non-missing shocks, not the metadata window: wu_xia's
+# metadata start is 1960 (the effective-rate column), but the shadow rate
+# and its first difference only begin in 1990.
+span <- t(vapply(meta$series, function(s) {
+  d <- mp_shock(s)
+  as.numeric(range(d$date[!is.na(d$shock)]))
+}, numeric(2)))
+meta$start <- as.Date(span[, 1])
+meta$end   <- as.Date(span[, 2])
 meta$series <- factor(meta$series, levels = rev(meta$series))
 meta$country_full <- factor(
   meta$country,
@@ -100,8 +109,9 @@ p_coverage <- ggplot(meta, aes(y = series, colour = country_full)) +
   geom_segment(aes(x = start, xend = end, yend = series), linewidth = 2.4) +
   geom_point(aes(x = start), size = 1.5) +
   geom_point(aes(x = end),   size = 1.5) +
-  scale_x_date(date_breaks = "10 years", date_labels = "%Y",
-               limits = c(as.Date("1960-01-01"), as.Date("2026-06-01")),
+  scale_x_date(breaks = as.Date(paste0(seq(1985, 2025, 5), "-01-01")),
+               date_labels = "%Y",
+               limits = c(as.Date("1985-01-01"), as.Date("2027-06-01")),
                expand = c(0.01, 0)) +
   scale_colour_manual(values = c("United States"  = ok_blue,
                                  "United Kingdom" = ok_red,

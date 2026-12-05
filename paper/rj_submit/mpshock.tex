@@ -40,7 +40,7 @@ Each bundled series lives as a compressed R data object under \texttt{data/}. Th
 
 \subsection{The mp\_shock class}\label{the-mp_shock-class}
 
-Every bundled series is a \texttt{data.frame} carrying the \texttt{mp\_shock} S3 class, with three required columns: \texttt{date} (first of the month, \texttt{Date}), \texttt{shock} (percentage points), and \texttt{series} (identifier). Multi-factor series carry additional columns: \texttt{target}, \texttt{path}, and \texttt{qe} for the UK Monetary Policy Event-Study Database \citep{braun2025measuring}; \texttt{action}, \texttt{path}, and \texttt{term\_premium} for the Australian three-factor decomposition \citep{hambur2023monetary}; \texttt{shadow\_rate} and \texttt{effr} for Wu-Xia. A \texttt{print.mp\_shock} method emits a one-line provenance header before the tabular output.
+Every bundled series is a \texttt{data.frame} carrying the \texttt{mp\_shock} S3 class, with three required columns: \texttt{date} (first of the month, \texttt{Date}), \texttt{shock} (percentage points), and \texttt{series} (identifier). Some series carry additional columns: \texttt{path} and \texttt{qe} for the UK Monetary Policy Event-Study Database \citep{braun2025measuring}, whose Target factor is the \texttt{shock} column; \texttt{action}, \texttt{path}, and \texttt{term\_premium} for the Australian three-factor decomposition \citep{hambur2023monetary}; \texttt{shadow\_rate} and \texttt{effr} for Wu-Xia; and the raw surprise \texttt{mps\_raw} for Bauer-Swanson. To stack series with different extra columns, select the three core columns first. A \texttt{print.mp\_shock} method emits a one-line provenance header before the tabular output.
 
 \subsection{The loader}\label{the-loader}
 
@@ -70,7 +70,7 @@ The series \texttt{bauer\_swanson} \citep{bauer2023reassessment} is the orthogon
 
 \texttt{miranda\_agrippino\_ricco} \citep{miranda2021transmission}: informationally-robust monetary policy shock, residual of the FF4 surprise projected on the Fed's Greenbook forecast revisions. 1991-01 to 2019-06, 342 observations.
 
-\texttt{wu\_xia} \citep{wu2016measuring}: monthly shadow federal funds rate from the three-factor SRTSM. 1960-01 to 2022-02, 746 observations. Maintained by the Atlanta Fed. Updates paused in February 2022 once policy rates normalised.
+\texttt{wu\_xia} \citep{wu2016measuring}: monthly shadow federal funds rate from the three-factor SRTSM, 1990-01 to 2022-02 (386 observations); the \texttt{shock} column is its first difference. An \texttt{effr} column carries the effective federal funds rate back to 1960. Maintained by the Atlanta Fed. Updates paused in February 2022 once policy rates normalised.
 
 \section{Series from the UK}\label{series-from-the-uk}
 

@@ -3,7 +3,7 @@ title: "mpshock"
 subtitle: "Cross-country monetary policy shocks in R"
 author: "Charles Coverdale"
 institute: "London, United Kingdom"
-date: "2026-04-01"
+date: "2026-12-05"
 date-format: "MMMM YYYY"
 format:
   beamer:
@@ -37,14 +37,14 @@ reproducible, comparable, and cross-country in a single R call?
 
 \begin{center}
 \normalsize\itshape
-Thirteen series, three countries, five identification strategies, one tidy schema.
+Thirteen shock and stance series, three countries, five identification strategies, one loader.
 \end{center}
 
 ::: notes
 Open with the question, not the package. Identified shock series are
-the standard input to IRFs, local projections, and proxy-SVARs. Right
-now they live as CSVs on personal web pages with inconsistent formats.
-We need one call.
+the standard input to impulse responses, local projections, and
+proxy-SVARs. Today they live as spreadsheets on personal pages with
+inconsistent formats.
 :::
 
 
@@ -53,89 +53,50 @@ We need one call.
 - **Empirical macroeconomists** run impulse responses under several identification strategies as a standard robustness check
 - **Policy institutions** (central banks, Treasuries) want cross-country comparability of monetary stance measures
 - **Graduate students and replicators** lose hours assembling shock files before the interesting analysis begins
-- **Forecasters and market strategists** feed shock series into nowcasting pipelines and scenario models
+- **Forecasters and strategists** feed shock series into scenario models
 
 ::: notes
 Four stakeholder groups. Point at the graduate student case: every
 applied monetary paper burns time on data plumbing before the
-identification discussion even starts. 60 seconds.
+identification discussion starts. 60 seconds.
 :::
 
 
 
 ## What is already out there
 
-- **Personal replication files**: Nakamura-Steinsson on Harvard Dataverse, Bauer-Swanson on the SF Fed, Jarocinski-Karadi on personal pages
-- **`hfdshocks`** (GitHub): single-country, unmaintained, no provenance metadata
-- **Bank of England UKMPD spreadsheet**: live-maintained but UK-only, Excel format
-- **Individual central-bank bulletins**: Atlanta Fed (Wu-Xia), RBA (Hambur-Haque, Beckers)
+- **Replication archives**: Nakamura-Steinsson on Harvard Dataverse, Bauer-Swanson at the San Francisco Fed, Jarocinski-Karadi in a GitHub repository
+- **`hfdshocks`** (GitHub): single-country and unmaintained
+- **Bank of England UKMPD**: live-maintained, UK only, spreadsheet format
+- **Central-bank pages**: Atlanta Fed (Wu-Xia), RBA discussion papers (Hambur-Haque, Beckers)
 
 \vspace{0.5em}
 
-The gap: **no R package bundles shock series for more than one country in a common schema**.\footnote{\scriptsize Aeberhardt et al.\ (2024) report pairwise correlations of 0.4 to 0.7 across alternative US shock measures on common samples; reporting several identifications in parallel is now standard.}
+The gap: **no R package bundles shock series for more than one country in a common schema**.\footnote{\scriptsize Brennan, Jacobson, Matthes and Walker (2024), \textit{Monetary policy shocks: data or methods?}, examine why published US shock series disagree.}
 
 ::: notes
-Respect existing archives. They work for their own series but nothing
-stitches them together. mpshock is the first multi-country bundle in R.
-45 seconds.
+Respect existing archives. Each works for its own series but nothing
+stitches them together. 45 seconds.
 :::
 
 
 
 ## What mpshock offers
 
-1. **Coverage**: 13 series across US (8), UK (3), and Australia (2), spanning narrative, high-frequency, sign-restriction, informationally-robust, and shadow-rate identifications
-2. **Interface**: every series loads via `mp_shock(series, start, end)` and returns a tidy `data.frame` with the `mp_shock` S3 class; outputs compose via `rbind()`
-3. **Provenance**: each series carries DOI, source URL, licence, and download date; pure data + computation, no runtime network, 240 unit tests
+1. **Coverage**: 13 series across the US (8), UK (3), and Australia (2), spanning narrative, high-frequency, sign-restriction, informationally-robust, and shadow-rate identifications
+2. **Interface**: every series loads with `mp_shock(series, start, end)` as a `data.frame` with core columns `date`, `shock`, `series`
+3. **Provenance**: each series carries its DOI, source URL, licence, and download date; a `data-raw/` script per series rebuilds it from source; no runtime network access
 
 \vspace{0.5em}
 
-On CRAN since April 2026. Plugs directly into `lpirfs`, `BVAR`, and `vars`\footnote{\scriptsize Adammer (2019) \textit{lpirfs}, Kuschnig \& Vashold (2021) \textit{BVAR}, Pfaff (2008) \textit{vars}, all R packages for impulse response estimation.}.
+Version 0.1.2 on CRAN. Feeds `lpirfs`, `BVAR`, and `vars`\footnote{\scriptsize Adammer (2019) \textit{lpirfs}, Kuschnig and Vashold (2021) \textit{BVAR}, Pfaff (2008) \textit{vars}: R packages for impulse response estimation.}.
 
 ::: notes
-Three bullets, three selling points. Emphasise the cross-country
-coverage: that is the novel contribution. Downstream compatibility is
-the reason empirical users will adopt. 45 seconds.
+Three selling points. Emphasise the cross-country coverage: that is
+the novel contribution. Provenance is why a referee can trust the
+inputs. 45 seconds.
 :::
 
-
-
-## US shocks: cumulative paths across four identifications
-
-```{=latex}
-\begin{center}
-\includegraphics[height=0.65\textheight]{figures/fig1_cumulative_us.pdf}
-\end{center}
-
-\vspace{-0.4em}
-
-{\footnotesize\itshape Cumulative monthly US monetary policy shocks under four identifications over a common sample.}
-```
-
-::: notes
-First gallery slide. All four identifications broadly track each other
-through the ZLB period but diverge at key inflection points. Point at
-the 2008-2009 drop. 25 seconds.
-:::
-
-
-## US shock correlations: 0.4 to 0.7 across identifications
-
-```{=latex}
-\begin{center}
-\includegraphics[height=0.65\textheight]{figures/fig2_correlations.pdf}
-\end{center}
-
-\vspace{-0.4em}
-
-{\footnotesize\itshape Pairwise Pearson correlations among seven US shock and stance series, common monthly sample 2000-02 to 2014-03.}
-```
-
-::: notes
-The empirical punchline. Correlations in the 0.4 to 0.7 block confirm
-alternative identifications capture related but distinct variation.
-Report IRFs under several shocks rather than selecting one. 25 seconds.
-:::
 
 
 ## Coverage: thirteen series on one timeline
@@ -147,59 +108,78 @@ Report IRFs under several shocks rather than selecting one. 25 seconds.
 
 \vspace{-0.4em}
 
-{\footnotesize\itshape Time coverage of all thirteen bundled series across the US (8), UK (3), and Australia (2); each row marks the native publication window.}
+{\footnotesize\itshape Span of non-missing shocks for each bundled series. UKMPD and Jarocinski-Karadi are maintained by their authors.}
 ```
 
 ::: notes
-Second gallery slide. US series cluster around 1995-2015, UK runs
-1997-present via BoE UKMPD, AU picks up from 2004. Coverage is the
-bottleneck for cross-country work. 25 seconds.
+US series mostly start around 1990. UKMPD runs from 1997 to 2026;
+the Australian series cover 1994 to 2019. Coverage is the binding
+constraint for cross-country work. 25 seconds.
 :::
 
 
-## Distributions: shock magnitudes by series
+## US shocks: cumulative paths across four identifications
 
 ```{=latex}
 \begin{center}
-\includegraphics[height=0.65\textheight]{figures/fig4_distribution.pdf}
+\includegraphics[height=0.65\textheight]{figures/fig1_cumulative_us.pdf}
 \end{center}
 
 \vspace{-0.4em}
 
-{\footnotesize\itshape Distribution of nonzero monthly shock magnitudes by series, in native units. Narrative series show heavier right tails; high-frequency surprises are tighter.}
+{\footnotesize\itshape Common sample 2000-02 to 2014-03. By 2014 JK sits near $-1.2$ pp; the other three are within 0.3 of zero.}
 ```
 
 ::: notes
-Fourth gallery slide. Ties directly to the standardisation step on the
-hero chart. Narrative series carry larger swings than HFS surprises;
-standardisation is how you make them comparable. 25 seconds.
+The four series move together through the 2001 easing cycle but
+diverge after 2008. Each is one mp\_shock() call. 25 seconds.
+:::
+
+
+## US shock correlations: 0.43 to 0.75
+
+```{=latex}
+\begin{center}
+\includegraphics[height=0.65\textheight]{figures/fig2_correlations.pdf}
+\end{center}
+
+\vspace{-0.4em}
+
+{\footnotesize\itshape Pairwise Pearson correlations, seven US series, common monthly sample 2000-02 to 2014-03.}
+```
+
+::: notes
+The empirical punchline. Among the four identified shocks (NS, BS,
+JK-MP, MAR) correlations run from 0.43 to 0.75: related but far from
+interchangeable. Report results under several identifications rather
+than selecting one. 25 seconds.
 :::
 
 
 ## Central formulas
 
-\vspace{0.3em}
+\vspace{0.1em}
 
-\textbf{High-frequency surprise} (30-minute window around FOMC):
-\begin{equation}
+\textbf{High-frequency surprise} (tight window around the announcement):
+\begin{equation*}
 \mathrm{HFS}_t = f_t^{+} - f_t^{-}
-\end{equation}
+\end{equation*}
 
-\textbf{Orthogonalised shock} (Bauer-Swanson residual):
-\begin{equation}
+\textbf{Orthogonalised surprise} (Bauer-Swanson), residual on six pre-announcement predictors $X_t$:
+\begin{equation*}
 \mathrm{MPS\_ORTH}_t = \mathrm{MPS}_t - X_t^{\prime}\hat{\beta}
-\end{equation}
+\end{equation*}
 
-\textbf{Informationally-robust shock} (Miranda-Agrippino-Ricco):
-\begin{equation}
-u_t = \mathrm{FF4}_t - \sum_{h=0}^{4} \gamma_h \, \Delta \mathbb{E}_t^{\mathrm{GB}}[y_{t+h}]
-\end{equation}
+\textbf{Informationally-robust shock} (Miranda-Agrippino-Ricco), schematic:
+\begin{equation*}
+u_t = \mathrm{FF4}_t - \textstyle\sum_{h=0}^{4} \gamma_h \, \Delta \mathbb{E}_t^{\mathrm{GB}}[y_{t+h}]
+\end{equation*}
 
 ::: notes
-Three equations, three identification strategies. Do not read them
-aloud. The HFS is the primitive; the Bauer-Swanson residual removes
-predictable pre-announcement variation; MAR projects the surprise onto
-Greenbook revisions to handle the information effect. 60 seconds.
+Three identification strategies. Do not read them aloud. The HFS is
+the primitive; Bauer-Swanson removes predictable pre-announcement
+variation; MAR projects the surprise on Greenbook forecast revisions to
+address the information effect. 60 seconds.
 :::
 
 
@@ -211,13 +191,13 @@ Greenbook revisions to handle the information effect. 60 seconds.
 
 Bundled series by country:
 
-- **United States**: 8 series (Nakamura-Steinsson, Bauer-Swanson, GSS target, GSS path, Jarocinski-Karadi MP and CBI, Miranda-Agrippino-Ricco, Wu-Xia)
-- **United Kingdom**: 3 series (UKMPD three-factor, Cesa-Bianchi, Cloyne-Hurtgen)
-- **Australia**: 2 series (Hambur-Haque three-factor, Beckers)
-- **Loader + metadata**: `mp_shock()`, `mp_list()`, `mp_source()`
+- **United States** (8): Nakamura-Steinsson, Bauer-Swanson, GSS target and path, Jarocinski-Karadi MP and CBI, Miranda-Agrippino-Ricco, Wu-Xia
+- **United Kingdom** (3): UKMPD, Cesa-Bianchi-Thwaites-Vicondoa, Cloyne-Hürtgen
+- **Australia** (2): Hambur-Haque, Beckers
+- **Loader and metadata**: `mp_shock()`, `mp_list()`, `mp_source()`
 - **Helpers**: `mp_align()`, `mp_to_quarterly()`, `mp_cumulate()`
 
-Deps: `cli`, `stats`, `utils`. R $\geq$ 4.1.0.
+Imports: `cli`, `stats`, `utils`. R $\geq$ 4.1.0.
 
 :::
 ::: {.column width="40%"}
@@ -227,18 +207,15 @@ Every series returns:
 
 \texttt{date} | \texttt{shock} | \texttt{series}
 
-Multi-factor series add\\ \texttt{path}, \texttt{qe}, or \texttt{term\_premium}.
-
-Outputs compose via \texttt{rbind()} into panel data.
+Some add columns, e.g.\ \texttt{path}, \texttt{qe} (UKMPD); \texttt{action}, \texttt{path}, \texttt{term\_premium} (AU); \texttt{shadow\_rate}, \texttt{effr} (Wu-Xia).
 \end{block}
 
 :::
 :::
 
 ::: notes
-Two columns. Left lists the series by country. Right highlights the
-output schema in the blue block. The consistency is the pitch. 45
-seconds.
+Left lists the series by country. Right shows the common core columns
+and the extra factor columns. 45 seconds.
 :::
 
 
@@ -249,46 +226,43 @@ seconds.
 library(mpshock)
 
 # Three US identifications on a common monthly sample
-ns  <- mp_shock("nakamura_steinsson", start = "2000-02-01")
-bs  <- mp_shock("bauer_swanson",      start = "2000-02-01")
-jk  <- mp_shock("jarocinski_karadi_mp", start = "2000-02-01")
+s <- "2000-02-01"; e <- "2014-03-01"
+ns <- mp_shock("nakamura_steinsson",   start = s, end = e)
+bs <- mp_shock("bauer_swanson",        start = s, end = e)
+jk <- mp_shock("jarocinski_karadi_mp", start = s, end = e)
 
-# Compose into a panel for plotting or modelling
-panel <- rbind(ns, bs, jk)
+# Stack the core columns into one long panel
+core  <- c("date", "shock", "series")
+panel <- rbind(ns[core], bs[core], jk[core])
 
-# Hand off to downstream IRF estimation
-lpirfs::lp_lin_iv(endog_data, shock = panel$shock)
+# Left-join onto monthly macro data by date, e.g. for lpirfs
+dat <- mp_align(bs, macro)
 ```
 
-\footnotesize
-All three calls share the same three-column schema, so `rbind()` works
-without reshaping or renaming.
-
 ::: notes
-Live-read the code. Three calls, three data frames, one rbind, one
-handoff to lpirfs. That is the entire user experience before you start
-doing identification-robustness IRFs. 60 seconds.
+Live-read the code. Three calls, one stacked panel, one join onto the
+user's macro data. Then hand off to lpirfs, BVAR, or vars. 60 seconds.
 :::
 
 
 
-## Cross-country monetary policy shocks, 2005 to 2022
+## Case study: cross-country shocks, 2005 to 2022
 
-**Data.** `bauer_swanson` (US MPS_ORTH), `ukmpd` Target factor (UK), `hambur_haque_au` action factor (AU). Each standardised by full-sample standard deviation of nonzero shocks before cumulating.
+**Data.** `bauer_swanson` (US, MPS\_ORTH), `ukmpd` Target factor (UK), `hambur_haque_au` action factor (Australia). Each is divided by its standard deviation of nonzero shocks, then cumulated.
 
-**Question.** *Do identified monetary policy shocks in the US, UK, and Australia move together around major global events, or does country-specific identification dominate?*
+**Question.** *Do monetary policy surprises in the US, UK, and Australia cluster around the same global episodes?*
 
-**Why this case.** First published cross-country cumulative shock chart from a single R pipeline\footnote{\scriptsize No prior R package bundles shock series for more than one country. See paper section on cross-country shocks for full discussion.}. Covers GFC, 2013 taper tantrum, COVID-19, and 2022-23 tightening cycle. Standardisation makes scales comparable despite different native units.
+**Why this case.** Three central banks, one call each. Standardising makes scales comparable despite different native units (percentage points for the US and UK, a unit-variance score for Australia).
 
 ::: notes
-Setup only. No results on this slide. Point forward: hero figure is
-next. Name the three series, the standardisation, and why the
-comparison is novel. 45 seconds.
+Setup only. Name the three series and the standardisation. The
+Australian series ends in December 2019, so 2020 and 2022 compare the
+US and UK only. 45 seconds.
 :::
 
 
 
-## Hero result: US, UK, and AU shocks move together through global shocks
+## Common moves in the crisis, divergence after
 
 ```{=latex}
 \begin{center}
@@ -297,36 +271,33 @@ comparison is novel. 45 seconds.
 
 \vspace{-0.4em}
 
-{\footnotesize\itshape Cumulative standardised monetary policy shocks for the US, UK, and Australia. Shaded bands: GFC (Sep 2008 to Jun 2009) and COVID-19 (Mar to Jun 2020). Sources: Bauer-Swanson (US), UKMPD Target (UK), Hambur-Haque action (AU).}
+{\footnotesize\itshape Shading: GFC (Sep 2008 to Jun 2009) and COVID-19 (Mar to Jun 2020). Australia ends in December 2019.}
 ```
 
 ::: notes
-The money slide. Ninety seconds. Walk through the three traces: all
-three central banks share the direction of policy around major global
-events but differ sharply in timing and magnitude. US shock variance
-compresses through the 2009-2015 ZLB period. UK target factor is
-nonzero throughout. AU moves later and shallower. Pause before moving
-on.
+The money slide. All three series move sharply around the global
+financial crisis, when the largest surprises in each sample occur.
+From 2010 to 2015, with Bank Rate at 0.5 per cent, the UK target factor
+is nearly flat while the US series drifts down. In 2022 the Fed and the
+Bank of England tightened at different speeds and the traces diverge
+again. This is a descriptive device: it shows when surprises happen,
+not the stance of policy. 90 seconds.
 :::
 
 
 
-## What mpshock does not yet do
+## What mpshock does not do
 
-- **Three countries only**: Euro-area (Jarocinski-Karadi ECB, Altavilla EA-MPD) is the v0.2.0 priority
-- **Monthly aggregation sums event surprises**: Bu, Rogers, and Wu (2021) argue for `NA`-coding in LP-IV estimation
-- **No new identification**: mpshock is a data-curation project, not a new econometric method
-- **Licences vary**: users cite the underlying paper for any series used in academic work
-
-\vspace{0.5em}
-
-**v0.2.0 roadmap**: Euro-area shocks (Altavilla EA-MPD, JK ECB), Romer-Romer US narrative series, Bolhuis-Das-Yao cross-country panel subject to licence.
+- **Data curation, not new econometrics**: no new identification, aggregation rule, or test
+- **Three countries**: euro-area series (Jarocinski-Karadi ECB, Altavilla et al.) are the v0.2.0 priority
+- **Monthly sums of event surprises**, no-meeting months coded zero; Bu, Rogers and Wu (2021) argue for `NA` in LP-IV
+- **Identification is contested**: information effects, sign-restriction critiques, shadow-rate sensitivity
+- **Cut-off dates differ**: four series are static at their published end dates
+- **Licences vary**: cite the underlying paper for any series used
 
 ::: notes
-Honest limitations. Name each one. Frame v0.2.0 as a commitment: the
-Euro-area additions will take the panel from 3 to 4 currency areas.
-Bu-Rogers-Wu NA-aggregation is already documented in each help file.
-45 seconds.
+Honest limitations. The Bu-Rogers-Wu recoding is one line after
+loading. 45 seconds.
 :::
 
 
@@ -344,7 +315,7 @@ Bu-Rogers-Wu NA-aggregation is already documented in each help file.
 \texttt{charlescoverdale.github.io/publications}
 \vspace{0.9em}
 
-\textbf{Acknowledgements.} I thank the authors of each bundled series for making their data publicly available: Nakamura, Steinsson, Bauer, Swanson, Gürkaynak, Sack, Jarocinski, Karadi, Miranda-Agrippino, Ricco, Wu, Xia, Braun, Saha, Cesa-Bianchi, Thwaites, Vicondoa, Cloyne, Hürtgen, Hambur, Haque, and Beckers.
+{\small\textbf{Acknowledgements.} Thanks to the authors of each bundled series for making their data public: Nakamura, Steinsson, Bauer, Swanson, Gürkaynak, Sack, Jarociński, Karadi, Miranda-Agrippino, Ricco, Wu, Xia, Braun, Saha, Cesa-Bianchi, Thwaites, Vicondoa, Cloyne, Hürtgen, Hambur, Haque, and Beckers.\par}
 ```
 
 :::
@@ -363,5 +334,5 @@ Bu-Rogers-Wu NA-aggregation is already documented in each help file.
 
 ::: notes
 Close cleanly. Name, email, GitHub, publications. Point at the QR
-code. Acknowledge every author. Open for questions.
+code. Open for questions.
 :::
