@@ -133,6 +133,7 @@ for (s in us_series) {
 }
 
 cor_mat <- cor(panel[, us_series], use = "pairwise.complete.obs")
+print(round(cor_mat, 2))
 cor_long <- as.data.frame(as.table(cor_mat))
 names(cor_long) <- c("series_x", "series_y", "rho")
 
