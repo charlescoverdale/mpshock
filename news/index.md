@@ -2,6 +2,8 @@
 
 ## mpshock 0.1.2
 
+CRAN release: 2026-11-06
+
 Data refresh. No code changes.
 
 - `jarocinski_karadi_mp` and `jarocinski_karadi_cbi` now run to
