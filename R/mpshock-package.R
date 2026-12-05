@@ -24,7 +24,8 @@
 #' * [jarocinski_karadi_mp]: pure MP shock, 1990-02 to 2026-09.
 #' * [jarocinski_karadi_cbi]: CB information shock, 1990-02 to 2026-09.
 #' * [miranda_agrippino_ricco]: informationally-robust MP shock, 1991-01 to 2019-06.
-#' * [wu_xia]: shadow federal funds rate, 1960-01 to 2022-02.
+#' * [wu_xia]: shadow federal funds rate, 1990-01 to 2022-02 (shock from
+#'   1990-02); the companion effective federal funds rate runs from 1960-01.
 #'
 #' United Kingdom:
 #' * [ukmpd]: three-factor UK event-study database (Target / Path / QE),

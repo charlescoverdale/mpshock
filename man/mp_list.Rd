@@ -16,9 +16,10 @@ A data frame with one row per series and columns:
 \item \code{type}: \code{"shock"} for identified monetary policy shocks,
 \code{"shadow_rate"} for shadow-rate stance measures, \code{"surprise"} for
 high-frequency event-window surprises.
-\item \code{start}, \code{end}: coverage span as \code{Date} (first and last bundled
-observation).
-\item \code{n}: number of non-missing shock observations.
+\item \code{start}, \code{end}: coverage span as \code{Date}: the first and last month
+with a non-missing \code{shock}. Extra columns can reach further back (the
+\code{effr} column of \link{wu_xia} starts in 1960).
+\item \code{n}: number of non-missing shock observations in that span.
 \item \code{doi}: DOI of the source paper.
 \item \code{source_url}: canonical URL for the published series.
 \item \code{description}: short prose description.

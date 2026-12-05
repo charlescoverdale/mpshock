@@ -66,3 +66,16 @@ test_that("mp_list frequency covers monthly and quarterly", {
   expect_true("quarterly" %in% m$frequency)
   expect_equal(m$frequency[m$series == "beckers_au"], "quarterly")
 })
+
+test_that("mp_list spans the months that carry a shock", {
+  m <- mp_list()
+  for (i in seq_len(nrow(m))) {
+    d <- mp_shock(m$series[i])
+    dates <- d$date[!is.na(d$shock)]
+    expect_equal(m$start[i], min(dates), info = m$series[i])
+    expect_equal(m$end[i], max(dates), info = m$series[i])
+    expect_equal(m$n[i], length(dates), info = m$series[i])
+  }
+  # wu_xia's effr column starts in 1960 but its shock starts in 1990
+  expect_equal(m$start[m$series == "wu_xia"], as.Date("1990-02-01"))
+})

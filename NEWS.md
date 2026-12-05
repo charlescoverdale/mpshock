@@ -1,3 +1,14 @@
+# mpshock (development version)
+
+* `mp_list()` reported `wu_xia` as starting in January 1960 with 385
+  observations. The 1960 date came from the `effr` companion column, which
+  runs back further than the shadow rate; the shock itself, the first
+  difference of the shadow rate, starts in February 1990, and that is what
+  the 385 counts. `start` and `end` now span the months with a non-missing
+  `shock`, the same rows `n` counts, so the three columns agree for every
+  series. Only `wu_xia` changes. The bundled data are unchanged, and
+  `mp_shock("wu_xia")` still returns the full `effr` history.
+
 # mpshock 0.1.2
 
 Data refresh. No code changes.
