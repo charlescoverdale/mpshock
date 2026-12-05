@@ -9,7 +9,7 @@ package."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">mpshock</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -54,9 +54,10 @@ package.</p>
 <li><p><code>type</code>: <code>"shock"</code> for identified monetary policy shocks,
 <code>"shadow_rate"</code> for shadow-rate stance measures, <code>"surprise"</code> for
 high-frequency event-window surprises.</p></li>
-<li><p><code>start</code>, <code>end</code>: coverage span as <code>Date</code> (first and last bundled
-observation).</p></li>
-<li><p><code>n</code>: number of non-missing shock observations.</p></li>
+<li><p><code>start</code>, <code>end</code>: coverage span as <code>Date</code>: the first and last month
+with a non-missing <code>shock</code>. Extra columns can reach further back (the
+<code>effr</code> column of <a href="wu_xia.html">wu_xia</a> starts in 1960).</p></li>
+<li><p><code>n</code>: number of non-missing shock observations in that span.</p></li>
 <li><p><code>doi</code>: DOI of the source paper.</p></li>
 <li><p><code>source_url</code>: canonical URL for the published series.</p></li>
 <li><p><code>description</code>: short prose description.</p></li>
@@ -87,7 +88,7 @@ observation).</p></li>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 5       US   monthly       shock 1990-02-01 2026-09-01 440</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6       US   monthly information 1990-02-01 2026-09-01 440</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 7       US   monthly       shock 1991-01-01 2019-06-01 342</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8       US   monthly shadow_rate 1960-01-01 2022-02-01 385</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8       US   monthly shadow_rate 1990-02-01 2022-02-01 385</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 9       UK   monthly       shock 1997-06-01 2026-04-01 347</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 10      UK   monthly       shock 1997-06-01 2015-01-01 212</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 11      UK   monthly   narrative 1997-06-01 2009-02-01 141</span>

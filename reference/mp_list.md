@@ -26,10 +26,13 @@ A data frame with one row per series and columns:
   `"shadow_rate"` for shadow-rate stance measures, `"surprise"` for
   high-frequency event-window surprises.
 
-- `start`, `end`: coverage span as `Date` (first and last bundled
-  observation).
+- `start`, `end`: coverage span as `Date`: the first and last month with
+  a non-missing `shock`. Extra columns can reach further back (the
+  `effr` column of
+  [wu_xia](https://charlescoverdale.github.io/mpshock/reference/wu_xia.md)
+  starts in 1960).
 
-- `n`: number of non-missing shock observations.
+- `n`: number of non-missing shock observations in that span.
 
 - `doi`: DOI of the source paper.
 
@@ -63,7 +66,7 @@ mp_list()
 #> 5       US   monthly       shock 1990-02-01 2026-09-01 440
 #> 6       US   monthly information 1990-02-01 2026-09-01 440
 #> 7       US   monthly       shock 1991-01-01 2019-06-01 342
-#> 8       US   monthly shadow_rate 1960-01-01 2022-02-01 385
+#> 8       US   monthly shadow_rate 1990-02-01 2022-02-01 385
 #> 9       UK   monthly       shock 1997-06-01 2026-04-01 347
 #> 10      UK   monthly       shock 1997-06-01 2015-01-01 212
 #> 11      UK   monthly   narrative 1997-06-01 2009-02-01 141

@@ -83,7 +83,7 @@ mp_list()[, c("series", "type", "start", "end", "n")]
 #>     jarocinski_karadi_mp       shock 1990-02-01 2026-09-01 440
 #>    jarocinski_karadi_cbi information 1990-02-01 2026-09-01 440
 #>  miranda_agrippino_ricco       shock 1991-01-01 2019-06-01 342
-#>                   wu_xia shadow_rate 1960-01-01 2022-02-01 385
+#>                   wu_xia shadow_rate 1990-02-01 2022-02-01 385
 #>                    ukmpd       shock 1997-06-01 2026-04-01 347
 #>          cesa_bianchi_uk       shock 1997-06-01 2015-01-01 212
 #>        cloyne_hurtgen_uk   narrative 1997-06-01 2009-02-01 141
@@ -265,7 +265,7 @@ series for robustness (Brennan, Jacobson, Matthes, and Walker 2024, FEDS
 | `jarocinski_karadi_mp` | Jarocinski and Karadi (2020) | Pure MP shock | Monthly | 1990-02 to 2026-09 |
 | `jarocinski_karadi_cbi` | Jarocinski and Karadi (2020) | CB information shock | Monthly | 1990-02 to 2026-09 |
 | `miranda_agrippino_ricco` | Miranda-Agrippino and Ricco (2021) | Info-robust MP shock | Monthly | 1991-01 to 2019-06 |
-| `wu_xia` | Wu and Xia (2016) | Shadow rate (stance) | Monthly | 1960-01 to 2022-02 |
+| `wu_xia` | Wu and Xia (2016) | Shadow rate (stance) | Monthly | 1990-01 to 2022-02 |
 
 ### United Kingdom
 

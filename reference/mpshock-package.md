@@ -51,7 +51,8 @@ United States:
   informationally-robust MP shock, 1991-01 to 2019-06.
 
 - [wu_xia](https://charlescoverdale.github.io/mpshock/reference/wu_xia.md):
-  shadow federal funds rate, 1960-01 to 2022-02.
+  shadow federal funds rate, 1990-01 to 2022-02 (shock from 1990-02);
+  the companion effective federal funds rate runs from 1960-01.
 
 United Kingdom:
 
