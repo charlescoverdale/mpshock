@@ -20,3 +20,10 @@ paper/paper.pdf
 paper/rj/RJwrapper.pdf
 paper/rj/paper.tex
 paper/rj/paper.R
+paper/**/*.log
+paper/**/*.aux
+paper/**/*.out
+paper/**/*.blg
+paper/**/*.fls
+paper/**/*.fdb_latexmk
+paper/**/*.synctex.gz
