@@ -2,7 +2,8 @@ Package: mpshock
 Title: Monetary Policy Shock Series for Empirical Macroeconomics
 Version: 0.1.2.9000
 Authors@R: person("Charles", "Coverdale", email = "charlesfcoverdale@gmail.com",
-    role = c("aut", "cre", "cph"))
+    role = c("aut", "cre", "cph"),
+    comment = c(ORCID = "0009-0005-0405-6153"))
 Description: Provides a curated multi-country collection of monetary
     policy shock and stance series from the empirical macroeconomics
     literature, bundled as tidy data frames with provenance metadata.
