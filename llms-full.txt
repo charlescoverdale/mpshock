@@ -2,7 +2,7 @@
 
 > Provides a curated multi-country collection of monetary policy shock and stance series from the empirical macroeconomics literature, bundled as tidy data frames with provenance metadata.
 
-- Version: 0.1.2
+- Version: 0.1.2.9000
 - Install: `install.packages("mpshock")`
 - CRAN: https://CRAN.R-project.org/package=mpshock
 - GitHub: https://github.com/charlescoverdale/mpshock
@@ -96,7 +96,18 @@ mp_list()
 
 **Returns**
 
-A data frame with one row per series and columns: `series`: identifier used with `mp_shock()`. `author`: short author string, e.g. "Nakamura and Steinsson (2018)". `country`: ISO country code or "EA" for Euro area. `frequency`: `"monthly"`, `"quarterly"`, or `"event"`. `type`: `"shock"` for identified monetary policy shocks, `"shadow_rate"` for shadow-rate stance measures, `"surprise"` for high-frequency event-window surprises. `start`, `end`: coverage span as `Date` (first and last bundled observation). `n`: number of non-missing shock observations. `doi`: DOI of the source paper. `source_url`: canonical URL for the published series. `description`: short prose description.
+A data frame with one row per series and columns:
+
+- `series`: identifier used with `mp_shock()`.
+- `author`: short author string, e.g. "Nakamura and Steinsson (2018)".
+- `country`: ISO country code or "EA" for Euro area.
+- `frequency`: `"monthly"`, `"quarterly"`, or `"event"`.
+- `type`: `"shock"` for identified monetary policy shocks, `"shadow_rate"` for shadow-rate stance measures, `"surprise"` for high-frequency event-window surprises.
+- `start`, `end`: coverage span as `Date`: the first and last month with a non-missing `shock`. Extra columns can reach further back (the `effr` column of wu_xia starts in 1960).
+- `n`: number of non-missing shock observations in that span.
+- `doi`: DOI of the source paper.
+- `source_url`: canonical URL for the published series.
+- `description`: short prose description.
 
 **Example**
 
@@ -125,7 +136,13 @@ mp_shock(series, start = NULL, end = NULL)
 
 **Returns**
 
-A data frame with class `c("mp_shock", "data.frame")` and columns: `date`: `Date`, first day of the observation month. `shock`: `numeric`, the shock value in the units published by the source (see `mp_source()` and the per-series help files for units and scaling conventions). `series`: `character`, the series identifier. Some series carry additional columns. bauer_swanson returns `mps_raw` alongside `shock` (the orthogonalised surprise); miranda_agrippino_ricco returns `info`; wu_xia returns `shadow_rate` and `effr`.
+A data frame with class `c("mp_shock", "data.frame")` and columns:
+
+- `date`: `Date`, first day of the observation month.
+- `shock`: `numeric`, the shock value in the units published by the source (see `mp_source()` and the per-series help files for units and scaling conventions).
+- `series`: `character`, the series identifier.
+
+Some series carry additional columns. bauer_swanson returns `mps_raw` alongside `shock` (the orthogonalised surprise); miranda_agrippino_ricco returns `info`; wu_xia returns `shadow_rate` and `effr`.
 
 **Example**
 
