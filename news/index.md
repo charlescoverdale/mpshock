@@ -2,6 +2,14 @@
 
 ## mpshock (development version)
 
+- `ukmpd` now runs to September 2026 (previously April 2026), rebuilt
+  from the Bank of England’s UKMPD workbook updated on 18 December 2026.
+  It adds the June, July and September 2026 MPC announcements. The
+  Target, Path and QE factors are re-estimated on the longer sample, so
+  earlier months revise slightly: by at most 0.00007 percentage points
+  for `shock` and 0.0009 for `path` and `qe`, against standard
+  deviations of 0.03 to 0.05.
+
 - [`mp_list()`](https://charlescoverdale.github.io/mpshock/reference/mp_list.md)
   reported `wu_xia` as starting in January 1960 with 385 observations.
   The 1960 date came from the `effr` companion column, which runs back

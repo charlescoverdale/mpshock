@@ -84,7 +84,7 @@ mp_list()[, c("series", "type", "start", "end", "n")]
 #>    jarocinski_karadi_cbi information 1990-02-01 2026-09-01 440
 #>  miranda_agrippino_ricco       shock 1991-01-01 2019-06-01 342
 #>                   wu_xia shadow_rate 1990-02-01 2022-02-01 385
-#>                    ukmpd       shock 1997-06-01 2026-04-01 347
+#>                    ukmpd       shock 1997-06-01 2026-09-01 352
 #>          cesa_bianchi_uk       shock 1997-06-01 2015-01-01 212
 #>        cloyne_hurtgen_uk   narrative 1997-06-01 2009-02-01 141
 #>          hambur_haque_au       shock 2001-04-01 2019-12-01 225
@@ -271,7 +271,7 @@ series for robustness (Brennan, Jacobson, Matthes, and Walker 2024, FEDS
 
 | Series | Author(s) | Type | Frequency | Span |
 |----|----|----|----|----|
-| `ukmpd` | Braun, Miranda-Agrippino, Saha (2025) | Three-factor HFI (Target / Path / QE) | Monthly | 1997-06 to 2026-04 (BoE-maintained) |
+| `ukmpd` | Braun, Miranda-Agrippino, Saha (2025) | Three-factor HFI (Target / Path / QE) | Monthly | 1997-06 to 2026-09 (BoE-maintained) |
 | `cesa_bianchi_uk` | Cesa-Bianchi, Thwaites, Vicondoa (2020) | High-frequency surprise | Monthly | 1997-06 to 2015-01 |
 | `cloyne_hurtgen_uk` | Cloyne and Hurtgen (2016) | Narrative shock | Monthly | 1997-06 to 2009-02 |
 

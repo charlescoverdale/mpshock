@@ -67,7 +67,7 @@ mp_list()
 #> 6       US   monthly information 1990-02-01 2026-09-01 440
 #> 7       US   monthly       shock 1991-01-01 2019-06-01 342
 #> 8       US   monthly shadow_rate 1990-02-01 2022-02-01 385
-#> 9       UK   monthly       shock 1997-06-01 2026-04-01 347
+#> 9       UK   monthly       shock 1997-06-01 2026-09-01 352
 #> 10      UK   monthly       shock 1997-06-01 2015-01-01 212
 #> 11      UK   monthly   narrative 1997-06-01 2009-02-01 141
 #> 12      AU   monthly       shock 2001-04-01 2019-12-01 225
