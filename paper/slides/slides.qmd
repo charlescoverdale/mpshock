@@ -3,7 +3,7 @@ title: "mpshock"
 subtitle: "Cross-country monetary policy shocks in R"
 author: "Charles Coverdale"
 institute: "London, United Kingdom"
-date: "2026-12-05"
+date: "2026-12-26"
 date-format: "MMMM YYYY"
 format:
   beamer:
@@ -66,7 +66,7 @@ identification discussion starts. 60 seconds.
 ## What is already out there
 
 - **Replication archives**: Nakamura-Steinsson on Harvard Dataverse, Bauer-Swanson at the San Francisco Fed, Jarocinski-Karadi in a GitHub repository
-- **`hfdshocks`** (GitHub): single-country and unmaintained
+- **`hfdshocks`** (R package on GitHub): estimates euro-area surprises only
 - **Bank of England UKMPD**: live-maintained, UK only, spreadsheet format
 - **Central-bank pages**: Atlanta Fed (Wu-Xia), RBA discussion papers (Hambur-Haque, Beckers)
 
@@ -89,7 +89,7 @@ stitches them together. 45 seconds.
 
 \vspace{0.5em}
 
-Version 0.1.2 on CRAN. Feeds `lpirfs`, `BVAR`, and `vars`\footnote{\scriptsize Adammer (2019) \textit{lpirfs}, Kuschnig and Vashold (2021) \textit{BVAR}, Pfaff (2008) \textit{vars}: R packages for impulse response estimation.}.
+On CRAN; results here use corrected data in development version 0.1.2.9000. Feeds `lpirfs`, `BVAR`, and `vars`\footnote{\scriptsize Adammer (2019) \textit{lpirfs}, Kuschnig and Vashold (2021) \textit{BVAR}, Pfaff (2008) \textit{vars}: R packages for impulse response estimation.}.
 
 ::: notes
 Three selling points. Emphasise the cross-country coverage: that is
@@ -127,16 +127,16 @@ constraint for cross-country work. 25 seconds.
 
 \vspace{-0.4em}
 
-{\footnotesize\itshape Common sample 2000-02 to 2014-03. By 2014 JK sits near $-1.2$ pp; the other three are within 0.3 of zero.}
+{\footnotesize\itshape Common sample 2000-02 to 2014-03. By 2014 JK sits near $-1.2$ pp; the other three are within 0.3 of zero. Gaps in NS: meetings the authors leave out.}
 ```
 
 ::: notes
-The four series move together through the 2001 easing cycle but
-diverge after 2008. Each is one mp\_shock() call. 25 seconds.
+All four fall over 2001. In the crisis JK falls by 0.35 points while
+BS and MAR rise by 0.3 and 0.2. Each is one mp\_shock() call. 25 seconds.
 :::
 
 
-## US shock correlations: 0.43 to 0.75
+## US shock correlations: 0.47 to 0.81
 
 ```{=latex}
 \begin{center}
@@ -145,12 +145,12 @@ diverge after 2008. Each is one mp\_shock() call. 25 seconds.
 
 \vspace{-0.4em}
 
-{\footnotesize\itshape Pairwise Pearson correlations, seven US series, common monthly sample 2000-02 to 2014-03.}
+{\footnotesize\itshape Pairwise Pearson correlations, seven US series, on the 159 months between 2000-02 and 2014-03 with a value for all seven.}
 ```
 
 ::: notes
 The empirical punchline. Among the four identified shocks (NS, BS,
-JK-MP, MAR) correlations run from 0.43 to 0.75: related but far from
+JK-MP, MAR) correlations run from 0.47 to 0.81: related but far from
 interchangeable. Report results under several identifications rather
 than selecting one. 25 seconds.
 :::
@@ -172,14 +172,14 @@ than selecting one. 25 seconds.
 
 \textbf{Informationally-robust shock} (Miranda-Agrippino-Ricco), schematic:
 \begin{equation*}
-u_t = \mathrm{FF4}_t - \textstyle\sum_{h=0}^{4} \gamma_h \, \Delta \mathbb{E}_t^{\mathrm{GB}}[y_{t+h}]
+u_t = \mathrm{FF4}_t - \textstyle\sum_{h=-1}^{3} \theta_h \, \mathbb{E}_t^{\mathrm{GB}}[y_{t+h}] - \sum_{h=-1}^{2} \gamma_h \, \Delta \mathbb{E}_t^{\mathrm{GB}}[y_{t+h}]
 \end{equation*}
 
 ::: notes
 Three identification strategies. Do not read them aloud. The HFS is
 the primitive; Bauer-Swanson removes predictable pre-announcement
-variation; MAR projects the surprise on Greenbook forecast revisions to
-address the information effect. 60 seconds.
+variation; MAR projects the surprise on Greenbook forecasts and forecast
+revisions (and its own lags, not shown) to address the information effect. 60 seconds.
 :::
 
 
@@ -252,7 +252,7 @@ user's macro data. Then hand off to lpirfs, BVAR, or vars. 60 seconds.
 
 **Question.** *Do monetary policy surprises in the US, UK, and Australia cluster around the same global episodes?*
 
-**Why this case.** Three central banks, one call each. Standardising makes scales comparable despite different native units (percentage points for the US and UK, a unit-variance score for Australia).
+**Why this case.** Three central banks, one call each. Standardising makes the lines comparable, because the usual size of a surprise differs between countries.
 
 ::: notes
 Setup only. Name the three series and the standardisation. The
@@ -262,7 +262,7 @@ US and UK only. 45 seconds.
 
 
 
-## Common moves in the crisis, divergence after
+## Easing surprises in the UK and Australia, not in the US
 
 ```{=latex}
 \begin{center}
@@ -271,16 +271,18 @@ US and UK only. 45 seconds.
 
 \vspace{-0.4em}
 
-{\footnotesize\itshape Shading: GFC (Sep 2008 to Jun 2009) and COVID-19 (Mar to Jun 2020). Australia ends in December 2019.}
+{\footnotesize\itshape Shading: GFC (Sep 2008 to Jun 2009) and COVID-19 (Mar to Jun 2020). Australia ends in December 2019. A fall means easier than markets expected.}
 ```
 
 ::: notes
-The money slide. All three series move sharply around the global
-financial crisis, when the largest surprises in each sample occur.
-From 2010 to 2015, with Bank Rate at 0.5 per cent, the UK target factor
-is nearly flat while the US series drifts down. In 2022 the Fed and the
-Bank of England tightened at different speeds and the traces diverge
-again. This is a descriptive device: it shows when surprises happen,
+The money slide. The crisis brings the largest UK and Australian
+surprises, and both are easings: 8 standard deviations each, in November
+and October 2008. The orthogonalised US series goes the other way, with
+a tightening surprise of 3 in September 2008. From 2010 to 2015, with
+Bank Rate at 0.5 per cent, the UK target factor is nearly flat. In 2022
+the US surprises add up to a tightening and the UK ones to an easing,
+although both banks were raising rates. The source advises care with the
+US value for March 2020. This is a descriptive device: it shows when surprises happen,
 not the stance of policy. 90 seconds.
 :::
 
@@ -290,7 +292,7 @@ not the stance of policy. 90 seconds.
 
 - **Data curation, not new econometrics**: no new identification, aggregation rule, or test
 - **Three countries**: euro-area series (Jarocinski-Karadi ECB, Altavilla et al.) are the v0.2.0 priority
-- **Monthly sums of event surprises**, no-meeting months coded zero; Bu, Rogers and Wu (2021) argue for `NA` in LP-IV
+- **Monthly sums of event surprises**, no-meeting months coded zero, missing meetings `NA`; Bu, Rogers and Wu (2021) argue for `NA` in LP-IV
 - **Identification is contested**: information effects, sign-restriction critiques, shadow-rate sensitivity
 - **Cut-off dates differ**: four series are static at their published end dates
 - **Licences vary**: cite the underlying paper for any series used

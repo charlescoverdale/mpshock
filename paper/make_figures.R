@@ -142,8 +142,13 @@ for (s in us_series) {
   panel[[s]] <- d$shock[match(panel$date, d$date)]
 }
 
-cor_mat <- cor(panel[, us_series], use = "pairwise.complete.obs")
+# Same months for every pair: those in which all seven series have a value
+used <- complete.cases(panel)
+cat("Months in the correlation sample:", sum(used), "of", nrow(panel), "\n")
+cor_mat <- cor(panel[used, us_series])
 print(round(cor_mat, 2))
+cat("All months available to each pair:\n")
+print(round(cor(panel[, us_series], use = "pairwise.complete.obs"), 2))
 cor_long <- as.data.frame(as.table(cor_mat))
 names(cor_long) <- c("series_x", "series_y", "rho")
 
@@ -187,8 +192,8 @@ cum_df <- do.call(rbind, lapply(
   function(s) {
     d <- mp_shock(s, start = as.character(window_start),
                      end = as.character(window_end))
-    d$shock[is.na(d$shock)] <- 0
-    data.frame(date = d$date, series = s, shock_cum = cumsum(d$shock))
+    # NA where the source has no value for a meeting: a gap in the line
+    data.frame(date = d$date, series = s, shock_cum = mp_cumulate(d)$shock_cum)
   }
 ))
 cum_df$series <- factor(cum_df$series,
@@ -218,17 +223,15 @@ ggsave(file.path(fig_dir, "cumulative_us.pdf"),
 # ---- 4. Cross-country cumulative shocks --------------------------------------
 
 standardise_and_cumulate <- function(series, country, from, to) {
-  # Z-score using the FULL-sample standard deviation of nonzero obs, so
-  # the normalisation is consistent across the plotted window. Cross-
-  # country comparison requires scale-free series because the bundled
-  # factors use different native units (pp-equivalent for US and UK,
-  # unit-variance PC score for AU).
+  # Divide by the FULL-sample standard deviation of nonzero obs, so the
+  # normalisation is consistent across the plotted window. All three series
+  # are in percentage points, but on different interest rates, and the
+  # usual size of a surprise differs between countries.
   full <- mp_shock(series)
   sd_full <- sd(full$shock[!is.na(full$shock) & full$shock != 0])
   d <- mp_shock(series, start = from, end = to)
-  z <- ifelse(is.na(d$shock), 0, d$shock) / sd_full
   data.frame(date = d$date, country = country,
-             shock_cum = cumsum(z))
+             shock_cum = mp_cumulate(d)$shock_cum / sd_full)
 }
 
 cross_country <- rbind(
@@ -239,7 +242,7 @@ cross_country <- rbind(
 cross_country$country <- factor(cross_country$country,
   levels = c("United States", "United Kingdom", "Australia"))
 
-y_top <- max(cross_country$shock_cum)
+y_top <- max(cross_country$shock_cum, na.rm = TRUE)
 
 p_cross <- ggplot(cross_country, aes(date, shock_cum,
                                      colour = country, linetype = country)) +
@@ -247,10 +250,10 @@ p_cross <- ggplot(cross_country, aes(date, shock_cum,
            ymin = -Inf, ymax = Inf, alpha = 0.10, fill = "grey50") +
   annotate("rect", xmin = as.Date("2020-03-01"), xmax = as.Date("2020-06-01"),
            ymin = -Inf, ymax = Inf, alpha = 0.10, fill = "grey50") +
-  annotate("text", x = as.Date("2009-01-15"), y = y_top * 0.95,
+  annotate("text", x = as.Date("2009-01-15"), y = y_top + 1.5,
            label = "GFC", size = 2.9, family = fam,
            colour = "grey35", fontface = "italic") +
-  annotate("text", x = as.Date("2020-04-15"), y = y_top * 0.95,
+  annotate("text", x = as.Date("2020-04-15"), y = y_top + 1.5,
            label = "COVID-19", size = 2.9, family = fam,
            colour = "grey35", fontface = "italic") +
   geom_hline(yintercept = 0, linewidth = 0.3, colour = "grey50") +
