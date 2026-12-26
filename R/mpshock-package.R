@@ -44,9 +44,9 @@
 #' For general background on shock identification, see Ramey (2016),
 #' "Macroeconomic Shocks and Their Propagation," *Handbook of
 #' Macroeconomics* 2: 71-162. For a recent cross-series comparison of
-#' the identification strategies bundled here, see Aeberhardt, Bruno,
-#' and Fidora (2024), "Monetary Policy Shocks: Data or Methods?" *FEDS
-#' Working Paper* 2024-011.
+#' the identification strategies bundled here, see Brennan, Jacobson,
+#' Matthes, and Walker (2024), "Monetary Policy Shocks: Data or Methods?"
+#' *FEDS Working Paper* 2024-011.
 #'
 #' @keywords internal
 "_PACKAGE"
