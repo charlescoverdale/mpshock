@@ -224,7 +224,7 @@ From February 2000 to March 2014 the correlations between the four US shock seri
 
 | Series | Author(s) | Type | Frequency | Span |
 |---|---|---|---|---|
-| `hambur_haque_au` | Hambur and Haque (2023) | Three-component HFI (action / path / term premium) | Monthly | 2001-04 to 2019-12 |
+| `hambur_haque_au` | Hambur and Haque (2024) | Three-component HFI (action / path / term premium) | Monthly | 2001-04 to 2019-12 |
 | `beckers_au` | Beckers (2020) | Narrative shock (Bishop-Tulip + credit spreads) | Quarterly | 1994-Q1 to 2018-Q4 |
 
 The Wu-Xia series ends in February 2022 because the Atlanta Fed paused the update once policy rates normalised. The series remains the standard reference for the two zero-lower-bound episodes (2008-12 to 2015-12 and 2020-03 to 2022-02). The UKMPD is live-maintained by the Bank of England and is the flagship UK source for post-1997 work.
@@ -279,7 +279,7 @@ Series citations:
 | `ukmpd` | Braun, Miranda-Agrippino, and Saha (2025). *Journal of Monetary Economics* 149. | [10.1016/j.jmoneco.2024.103645](https://doi.org/10.1016/j.jmoneco.2024.103645) |
 | `cesa_bianchi_uk` | Cesa-Bianchi, Thwaites, and Vicondoa (2020). *European Economic Review* 123: 103375. | [10.1016/j.euroecorev.2020.103375](https://doi.org/10.1016/j.euroecorev.2020.103375) |
 | `cloyne_hurtgen_uk` | Cloyne and Hurtgen (2016). *AEJ: Macroeconomics* 8(4): 75-102. | [10.1257/mac.20150093](https://doi.org/10.1257/mac.20150093) |
-| `hambur_haque_au` | Hambur and Haque (2023, RDP 2023-04); published in *Economic Record* 2024. | [10.1111/1475-4932.12786](https://doi.org/10.1111/1475-4932.12786) |
+| `hambur_haque_au` | Hambur and Haque (2024). *Economic Record* 100(328): 3-43. First issued as RBA Research Discussion Paper 2023-04. | [10.1111/1475-4932.12786](https://doi.org/10.1111/1475-4932.12786) |
 | `beckers_au` | Beckers (2020). RBA Research Discussion Paper 2020-01. | [link](https://www.rba.gov.au/publications/rdp/2020/2020-01/) |
 
 Original two-factor GSS: Gurkaynak, Sack, and Swanson (2005), *International Journal of Central Banking* 1(1): 55-93.

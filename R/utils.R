@@ -35,7 +35,7 @@
       "Braun, Miranda-Agrippino, Saha (2025)",
       "Cesa-Bianchi, Thwaites, Vicondoa (2020)",
       "Cloyne and Hurtgen (2016)",
-      "Hambur and Haque (2023)",
+      "Hambur and Haque (2024)",
       "Beckers (2020)"
     ),
     country = c(
