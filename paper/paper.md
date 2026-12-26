@@ -18,8 +18,7 @@ abstract: |
   directly into the dominant downstream R packages for impulse response
   estimation: `lpirfs`, `BVAR`, `vars`.
 
-  I demonstrate the package by replicating cross-series comparisons in
-  the spirit of Aeberhardt, Bruno, and Fidora (2024), and by producing
+  I demonstrate the package by replicating cross-series comparisons in the spirit of Brennan, Jacobson, Matthes, and Walker (2024), and by producing
   the first published cross-country cumulative monetary-shock chart from
   a single R pipeline. The package is available on CRAN and GitHub.
 
@@ -65,7 +64,7 @@ header-includes:
 
 Every paper that runs an impulse response function, local projection, proxy-SVAR, or event study of monetary policy transmission begins with the same question: *which shock series do I use as the identifying input?* Over the last three decades, the answer has multiplied. @romer2004new opened the modern literature with narrative identification of Federal Reserve policy. @kuttner2001monetary and @gurkaynak2005actions extended identification to high-frequency intraday windows around FOMC announcements, using futures surprises to isolate the unexpected component of policy moves. @nakamura2018high refined the factor structure and provided the first widely-used "policy news shock" series. @jarocinski2020deconstructing split the surprise into a "pure monetary policy" component and a "central bank information" component via sign restrictions on the joint response of short rates and stock prices. @miranda2021transmission orthogonalised high-frequency surprises against the Fed's own Greenbook information set. @bauer2023alternative made the same move against a tighter basket of pre-announcement public data and challenged the information-effect interpretation directly. @wu2016measuring estimated a shadow federal funds rate via a three-factor term-structure model. @swanson2021measuring extended the original two-factor Gürkaynak-Sack-Swanson decomposition with an LSAP factor to cover the zero-lower-bound era.
 
-These series are not interchangeable. Their correlations range from around 0.4 to 0.7 on common samples. Researchers who care about the identification of monetary policy's causal effects are increasingly expected to report impulse responses under several strategies as a robustness check [@aeberhardt2024monetary].
+These series are not interchangeable. Their correlations range from around 0.4 to 0.7 on common samples. Researchers who care about the identification of monetary policy's causal effects are increasingly expected to report impulse responses under several strategies as a robustness check [@brennan2024monetary].
 
 Running those robustness checks requires wrangling data from eight to ten sources. An XLSX on the San Francisco Fed's research-data page. A maintained GitHub repository. An openICPSR replication archive. A Harvard Dataverse zip. An author's personal site. Each source has its own date format, column naming convention, aggregation choice, and update cadence. A graduate student can easily spend a weekend just assembling the raw inputs to a simple cross-comparison.
 
@@ -177,7 +176,7 @@ Figure 1 plots cumulative Federal Reserve monetary policy shocks over the common
 \label{fig:correlations}
 \end{figure}
 
-Figure 2 presents the pairwise correlation matrix across all seven bundled US series on their common sample. The diagonal block across the four shock-type series (Nakamura-Steinsson, Bauer-Swanson, Jarociński-Karadi pure MP, and Miranda-Agrippino-Ricco) shows correlations in the 0.4-0.7 range. This is consistent with the cross-series comparison in @aeberhardt2024monetary, who argue that once coding and sample choices are harmonised, the alternative identification strategies deliver qualitatively similar impulse responses for output and prices. Users should therefore report robustness across series as the default empirical practice rather than selecting a single "preferred" shock.
+Figure 2 presents the pairwise correlation matrix across all seven bundled US series on their common sample. The diagonal block across the four shock-type series (Nakamura-Steinsson, Bauer-Swanson, Jarociński-Karadi pure MP, and Miranda-Agrippino-Ricco) shows correlations in the 0.4-0.7 range. This is consistent with the cross-series comparison in @brennan2024monetary, who argue that once coding and sample choices are harmonised, the alternative identification strategies deliver qualitatively similar impulse responses for output and prices. Users should therefore report robustness across series as the default empirical practice rather than selecting a single "preferred" shock.
 
 ```{.r caption="Reproducing Figure 1 using mpshock"}
 library(mpshock)
