@@ -60,7 +60,7 @@ mp_list()
 #> 9                    ukmpd            Braun, Miranda-Agrippino, Saha (2025)
 #> 10         cesa_bianchi_uk          Cesa-Bianchi, Thwaites, Vicondoa (2020)
 #> 11       cloyne_hurtgen_uk                        Cloyne and Hurtgen (2016)
-#> 12         hambur_haque_au                          Hambur and Haque (2023)
+#> 12         hambur_haque_au                          Hambur and Haque (2024)
 #> 13              beckers_au                                   Beckers (2020)
 #>    country frequency        type      start        end   n
 #> 1       US   monthly       shock 2000-02-01 2014-03-01 159
