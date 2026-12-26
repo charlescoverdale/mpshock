@@ -49,9 +49,10 @@ should prefer an event-study series (\link{nakamura_steinsson},
 for characterising the zero-lower-bound policy stance.
 
 \strong{Model sensitivity.} Krippner (2020, \emph{Journal of Money, Credit and
-Banking} 52(4)) documents that shadow-rate estimates are sensitive
-to the choice of effective lower bound, the number of factors (two
-versus three), and the set of yield maturities used in estimation.
+Banking} 52(4), \doi{10.1111/jmcb.12613}) shows that estimates from the
+Wu-Xia model are sensitive to minor choices in estimation. In the working
+paper version those are the lower bound and whether 30-year rates are
+included.
 Wu-Xia's three-factor shadow-rate term-structure model (SRTSM) and
 Krippner's two-factor SSR can differ by 50 to 150 basis points at the
 2014 and 2021 troughs. Results that rely on Wu-Xia alone should be

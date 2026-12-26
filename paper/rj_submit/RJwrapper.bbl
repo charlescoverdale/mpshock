@@ -1,14 +1,15 @@
-\begin{thebibliography}{25}
+\begin{thebibliography}{24}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-\bibitem[Acosta(2024)]{acosta2023perceived}
+\bibitem[Acosta(2021)]{acosta2021perceived}
 M.~Acosta.
 \newblock The perceived causes of monetary policy surprises.
-\newblock Working paper, University of Wisconsin-Madison. Revise and resubmit, \textit{Journal of Political Economy}, 2024.
+\newblock Working paper, Columbia University, version of 8 December 2021, 2021.
+\newblock URL \url{https://sites.asit.columbia.edu/wp-content/uploads/sites/18/2021/09/acosta_jmp.pdf}.
 
 \bibitem[Ad{\"a}mmer(2019)]{adammer2019lpirfs}
 P.~Ad{\"a}mmer.
@@ -52,12 +53,6 @@ R.~Braun, S.~Miranda-Agrippino, and T.~Saha.
 C.~M. Brennan, M.~M. Jacobson, C.~Matthes, and T.~B. Walker.
 \newblock Monetary policy shocks: Data or methods?
 \newblock Finance and Economics Discussion Series 2024-011, Board of Governors of the Federal Reserve System, 2024.
-
-\bibitem[Bu et~al.(2021)Bu, Rogers, and Wu]{bu2021unified}
-C.~Bu, J.~Rogers, and W.~Wu.
-\newblock A unified measure of {Fed} monetary policy shocks.
-\newblock \emph{Journal of Monetary Economics}, 118:\penalty0 331--349, 2021.
-\newblock \doi{10.1016/j.jmoneco.2020.11.002}.
 
 \bibitem[Cesa-Bianchi et~al.(2020)Cesa-Bianchi, Thwaites, and Vicondoa]{cesabianchi2020monetary}
 A.~Cesa-Bianchi, G.~Thwaites, and A.~Vicondoa.

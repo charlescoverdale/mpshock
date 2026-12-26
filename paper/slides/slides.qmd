@@ -292,7 +292,7 @@ not the stance of policy. 90 seconds.
 
 - **Data curation, not new econometrics**: no new identification, aggregation rule, or test
 - **Three countries**: euro-area series (Jarocinski-Karadi ECB, Altavilla et al.) are the v0.2.0 priority
-- **Monthly sums of event surprises**, no-meeting months coded zero, missing meetings `NA`; Bu, Rogers and Wu (2021) argue for `NA` in LP-IV
+- **Monthly sums of event surprises**, no-meeting months coded zero, missing meetings `NA`
 - **Identification is contested**: information effects, sign-restriction critiques, shadow-rate sensitivity
 - **Cut-off dates differ**: four series are static at their published end dates
 - **Licences vary**: cite the underlying paper for any series used

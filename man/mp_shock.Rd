@@ -54,11 +54,8 @@ month. \code{NA} means that there was one but the source has no value for it.
 monthly series are published by their authors as monthly files, and any
 zeros in them are the authors' own.
 
-Bu, Rogers, and Wu (2021, \emph{Journal of Monetary Economics} 118) argue
-that no-meeting months should be coded \code{NA} rather than zero when
-estimating proxy-SVAR or LP-IV models, to avoid downward-biased
-variance in weak-instrument F-statistics. \code{mpshock} does not apply
-this adjustment; recode after loading if needed.
+To leave months without a meeting out of an estimation, recode their
+zeros as \code{NA} after loading.
 
 \strong{Scaling.} Units differ across series. \link{nakamura_steinsson} is
 rescaled to one-year nominal Treasury-yield equivalents; \link{gss_target}

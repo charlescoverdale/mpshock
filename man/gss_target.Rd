@@ -55,8 +55,8 @@ in v0.1.0; see Swanson's website for the full three-factor panel).
 \strong{Monthly aggregation.} Event-level factors are summed within
 calendar months. Months with no FOMC announcement are coded 0. September
 2001 and May 2010 are \code{NA}: the FOMC met and issued a statement, but
-Swanson's file has no row for it. Users who want to distinguish "no news" from "news = 0" should recode
-no-meeting months as \code{NA} before estimation (Bu, Rogers, and Wu 2021,
-\emph{Journal of Monetary Economics} 118).
+Swanson's file has no row for it. To tell "no meeting"
+from "a meeting with no surprise", recode the months without a meeting as
+\code{NA} before estimation.
 }
 \keyword{datasets}

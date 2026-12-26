@@ -43,17 +43,11 @@ from the previous quarter to three quarters ahead, with the revisions to
 those forecasts (Miranda-Agrippino and Ricco 2021). The
 residual is the informationally-robust monetary policy shock.
 
-\strong{Extension past 2013.} The published paper covers 1991 to 2009; the
-Degasperi-Ricco maintained update extends to June 2019. Because the
-Fed's Tealbook is subject to a five-year release embargo, post-2013
-observations use real-time SPF and Greenbook-equivalent series
-instead. These are not strictly on the same information basis as the
-published 1991 to 2009 series.
-
-\strong{Ramey critique.} Ramey (2018, discussion of Miranda-Agrippino-Ricco
-at the NBER Summer Institute) notes that orthogonalisation is with
-respect to the Fed's information set, not the market's. Any news
-markets infer from the announcement beyond the Tealbook remains in
-the residual. Weak-instrument F-statistics drop materially after 2007.
+\strong{Extension to 2019.} The published series covers 1991 to 2009.
+Degasperi and Ricco (2021), whose note is in the same repository as the
+data, extend it by the same method. Greenbook forecasts are released with
+a lag of about five years, so the series can only run to the last released
+Greenbook: December 2015 when the note was written, and June 2019 in the
+file bundled here.
 }
 \keyword{datasets}

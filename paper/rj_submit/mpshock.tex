@@ -26,11 +26,11 @@ A monetary policy shock is the component of a central bank's policy decision ort
 
 \textbf{High-frequency identification.} \citet{kuttner2001monetary} identifies the unexpected component of policy moves from daily changes in federal funds futures on FOMC announcement days. \citet{gurkaynak2005actions} narrow the window to 30 minutes and decompose several futures surprises into two factors: a target factor capturing the current-meeting move and a path factor capturing guidance about future rates. \citet{nakamura2018high} refine this using five interest-rate futures and rescaling to one-year Treasury-yield equivalents. \citet{cesabianchi2020monetary} produce the UK analogue from three-month sterling futures. \citet{hambur2023monetary} produce the Australian equivalent from OIS and AGS yields around RBA board meetings.
 
-\textbf{Sign restrictions.} \citet{jarocinski2020deconstructing} exploit the joint response of short-term interest rates and stock prices. A positive pure monetary policy shock raises rates and lowers stocks; a positive central bank information shock raises both. The identification is set-valued, so the package bundles the median rotation. \citet{acosta2023perceived} shows that the rate-stock sign pattern is a weak discriminator between the two shock types.
+\textbf{Sign restrictions.} \citet{jarocinski2020deconstructing} exploit the joint response of short-term interest rates and stock prices. A positive pure monetary policy shock raises rates and lowers stocks; a positive central bank information shock raises both. The identification is set-valued, so the package bundles the median rotation. \citet{acosta2021perceived} notes that stock returns and rate surprises are negatively correlated at high frequency, which leaves a limited role for stock prices in separating the two shocks.
 
 \textbf{Informationally-robust.} \citet{miranda2021transmission} project monthly high-frequency FF4 surprises onto their own lags and onto the Fed's Greenbook forecasts for output, unemployment, and inflation, from the previous quarter to three quarters ahead, together with the revisions to those forecasts. The residual addresses the information effect directly.
 
-\textbf{Shadow-rate term-structure models.} \citet{wu2016measuring} estimate a three-factor affine model for Treasury yields in which the observed short rate equals \(\max(r^*_t, r^{\mathrm{ELB}})\). The latent shadow rate \(r^*_t\) can go negative during zero-lower-bound episodes. Shadow rates are stance measures, not shocks; first differences are a reasonable proxy \citep{krippner2020comparison}.
+\textbf{Shadow-rate term-structure models.} \citet{wu2016measuring} estimate a three-factor affine model for Treasury yields in which the observed short rate equals \(\max(r^*_t, r^{\mathrm{ELB}})\). The latent shadow rate \(r^*_t\) can go negative during zero-lower-bound episodes. Shadow rates are stance measures, not shocks. The package supplies the first difference as \texttt{shock} for convenience, and it is not an identified shock.
 
 \section{Package design}\label{package-design}
 
@@ -62,7 +62,7 @@ The package ships a \texttt{data-raw/} directory containing an R script per bund
 
 \texttt{nakamura\_steinsson} \citep{nakamura2018high}: policy news shock, first principal component of five interest-rate futures in a 30-minute FOMC window, rescaled to one-year Treasury-yield equivalents. 2000-02 to 2014-03, 170 months, of which 11 are \texttt{NA}: the authors' baseline sample of 106 scheduled meetings leaves out unscheduled meetings and the peak of the financial crisis, July 2008 to June 2009. Harvard Dataverse replication archive, CC0 1.0.
 
-The series \texttt{bauer\_swanson} \citep{bauer2023reassessment} is the orthogonalised monetary policy surprise (MPS\_ORTH), computed as the OLS residual of the raw MPS on six pre-announcement predictors: nonfarm payrolls surprise, trailing 12-month employment growth, log S\&P 500 change over the prior three months, 10y-2y Treasury slope change, log commodity-price-index change, and Bauer-Chernov option-implied 10-year Treasury yield skewness. 1988-02 to 2023-12, 431 observations. Maintained by the San Francisco Fed, whose notes advise against using MPS\_ORTH from March to December 2020.
+The series \texttt{bauer\_swanson} \citep{bauer2023reassessment} is the orthogonalised monetary policy surprise (MPS\_ORTH), computed as the OLS residual of the raw MPS on six pre-announcement predictors: nonfarm payrolls surprise, trailing 12-month employment growth, log S\&P 500 change over the prior three months, change in the slope of the yield curve (the second principal component of zero-coupon yields), log commodity-price-index change, and option-implied skewness of the 10-year Treasury yield. 1988-02 to 2023-12, 431 observations. Maintained by the San Francisco Fed, whose notes advise against using MPS\_ORTH from March to December 2020.
 
 \texttt{gss\_target} and \texttt{gss\_path} \citep{gurkaynak2005actions, swanson2021measuring}: the target (federal funds rate) factor and path (forward guidance) factor from the Gürkaynak-Sack-Swanson two-factor decomposition, as extended and updated by Swanson (2021). The full three-factor Swanson extension adds a large-scale-asset-purchase factor; only the two-factor subset is bundled here. Both are in standard deviations, not percentage points. 1991-07 to 2015-10, 292 months each, of which two are \texttt{NA}.
 
@@ -88,7 +88,7 @@ The series \texttt{bauer\_swanson} \citep{bauer2023reassessment} is the orthogon
 
 \section{Aggregation convention}\label{aggregation-convention}
 
-All event-study series are bundled at monthly frequency by summing event-level surprises within each calendar month. Zero means that there was no announcement in the month. \texttt{NA} means that there was one but the source has no value for it, so that a missing meeting is not read as ``no surprise''. Unweighted monthly sums follow \citet{miranda2021transmission} and the monthly files that Jarocinski and Karadi publish. \citet{gertler2015monetary} do something different: they spread each surprise over the following month according to the day of the meeting. \citet{bu2021unified} argue for \texttt{NA}-coding of no-meeting months in proxy-SVAR or LP-IV estimation. Users who want this can recode after loading.
+All event-study series are bundled at monthly frequency by summing event-level surprises within each calendar month. Zero means that there was no announcement in the month. \texttt{NA} means that there was one but the source has no value for it, so that a missing meeting is not read as ``no surprise''. Unweighted monthly sums follow \citet{miranda2021transmission} and the monthly files that Jarocinski and Karadi publish. \citet{gertler2015monetary} do something different: they spread each surprise over the following month according to the day of the meeting. To leave months without an announcement out of an estimation, recode their zeros after loading.
 
 \section{Cross-series replication}\label{cross-series-replication}
 
@@ -141,9 +141,9 @@ Six limitations apply.
 \item
   The package covers three countries. Euro-area shocks (Jarocinski-Karadi ECB, Altavilla Event-Study Database) are the v0.2.0 priority. The cross-country panel of \citet{bolhuis2024new} is a candidate for v0.3.0 subject to licence.
 \item
-  Monthly aggregation sums event-level surprises within each calendar month and codes no-meeting months zero. \citet{bu2021unified} argue for \texttt{NA}-coding in LP-IV estimation. Five series also have \texttt{NA} in months whose announcements are missing at source, and estimation code will drop those months.
+  Monthly aggregation sums event-level surprises within each calendar month and codes no-meeting months zero. Five series have \texttt{NA} in months whose announcements are missing at source, and estimation code will drop those months.
 \item
-  Identification itself is contested. The Nakamura-Steinsson information-effect interpretation is challenged by \citet{bauer2023alternative} and \citet{miranda2021transmission}. The Jarocinski-Karadi sign restrictions are critiqued by \citet{acosta2023perceived}. Wu-Xia shadow rate estimates are sensitive to the lower-bound choice, number of factors, and yield maturities \citep{krippner2020comparison}.
+  Identification itself is contested. The Nakamura-Steinsson information-effect interpretation is challenged by \citet{bauer2023alternative}, and the use of stock prices to separate the two shocks is questioned by \citet{acosta2021perceived}. Estimates from the Wu-Xia model are sensitive to minor choices in estimation \citep{krippner2020comparison}.
 \item
   Series cut-off dates differ. UKMPD and Jarocinski-Karadi are maintained by their authors and refreshed in package updates. The bundled Bauer-Swanson series is the San Francisco Fed's 2023 update. Nakamura-Steinsson, Cesa-Bianchi-Thwaites-Vicondoa, Cloyne-Hurtgen, and Wu-Xia are static at their published end dates.
 \item
@@ -170,6 +170,8 @@ This version replaces the one dated 5 December 2026. An audit of the package aga
 \end{itemize}
 
 Meetings with no value at source were coded zero in five series and are now \texttt{NA}. The correlations in Figure \ref{fig:correlations} use only the months for which all seven series have a value. The earlier version also said that the largest surprises in all three countries fell in the financial crisis and that the US line drifted down from 2010 to 2015. The first is not true of the US series, and by the end of 2015 the US line had recovered what it lost up to early 2014. It described the surprises in \citet{kuttner2001monetary} as 30-minute jumps; they are daily changes.
+
+It also credited three papers with things they do not say. Bu, Rogers and Wu (2021) do not argue for coding months without a meeting as \texttt{NA}: they set those observations to zero. \citet{miranda2021transmission} do not dispute the information effect: their method is built to remove it. \citet{krippner2020comparison} works with the three-factor Wu-Xia model throughout, so it says nothing about the number of factors, and it does not support using first differences of a shadow rate as a shock.
 
 \section*{Acknowledgements}\label{acknowledgements}
 \addcontentsline{toc}{section}{Acknowledgements}

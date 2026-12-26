@@ -63,11 +63,13 @@
 #' **Orthogonalisation.** MPS_ORTH is the OLS residual from regressing
 #' the raw MPS on six pre-announcement predictors: surprise in the most
 #' recent nonfarm payrolls release, trailing 12-month employment growth,
-#' log S&P 500 change over the prior three months, change in the 10-year
-#' minus 2-year Treasury slope over the same window, log commodity-price-
-#' index change, and Bauer-Chernov option-implied 10-year Treasury
-#' skewness. See Bauer and Swanson (2023) Appendix Table A.1 for exact
-#' predictor definitions and data sources.
+#' log S&P 500 change over the prior three months, change in the slope of
+#' the Treasury yield curve over the same window (the second principal
+#' component of 1-to-10-year zero-coupon yields), log change in the
+#' Bloomberg Commodity Spot Price index over the same window, and the
+#' option-implied skewness of the 10-year Treasury yield, averaged over the
+#' month before. Bauer and Swanson (2023) define each one next to their
+#' equation 14.
 #'
 #' **Relation to [nakamura_steinsson].** Both series use a first
 #' principal component of tight-window futures surprises. MPS_ORTH
@@ -75,10 +77,11 @@
 #' Swanson argue isolates the policy shock from the "Fed response to
 #' news" that NS attribute to a Fed information effect.
 #'
-#' **Critique.** Hoesch, Rossi, and Sekhposyan (2023) show alternative
-#' orthogonalisation choices yield different residuals. If the Fed has
-#' any informational advantage, the orthogonalisation throws it away by
-#' construction.
+#' **What stays in.** The six predictors are public data. Anything the
+#' announcement reveals that they do not predict, including any private
+#' information of the Fed's, stays in MPS_ORTH. Hoesch, Rossi, and
+#' Sekhposyan (2023, \doi{10.1257/mac.20200068}) find that this information
+#' channel was important historically and is much weaker in recent years.
 #'
 #' **March to December 2020.** The notes in the source workbook recommend
 #' leaving these months out, or using the raw MPS (`mps_raw`) for them,
@@ -137,9 +140,9 @@
 #' **Monthly aggregation.** Event-level factors are summed within
 #' calendar months. Months with no FOMC announcement are coded 0. September
 #' 2001 and May 2010 are `NA`: the FOMC met and issued a statement, but
-#' Swanson's file has no row for it. Users who want to distinguish "no news" from "news = 0" should recode
-#' no-meeting months as `NA` before estimation (Bu, Rogers, and Wu 2021,
-#' *Journal of Monetary Economics* 118).
+#' Swanson's file has no row for it. To tell "no meeting"
+#' from "a meeting with no surprise", recode the months without a meeting as
+#' `NA` before estimation.
 #'
 #' @format A data frame with columns:
 #' \describe{
@@ -222,14 +225,15 @@
 #' the two shocks therefore do not add up to the month's interest rate
 #' surprise.
 #'
-#' **Critical follow-up.** Acosta (2023, "Perceived Causes of Monetary
-#' Policy Surprises") argues that the rate-stock sign pattern is a weak
-#' discriminator between policy and information shocks because the two
-#' are typically negatively correlated at high frequency regardless of
-#' shock type. Bauer and Swanson (2023) argue the information shock
-#' reflects omitted pre-announcement data rather than genuine Fed private
-#' information. Users estimating information-effect IRFs should report
-#' robustness to these critiques.
+#' **Critiques.** Acosta (2021, "The Perceived Causes of Monetary Policy
+#' Surprises", working paper) notes that stock
+#' returns and interest rate surprises are negatively correlated at high
+#' frequency, which he says leaves a limited role for stock prices in
+#' telling the two shocks apart. Using newspaper text instead, he finds
+#' information shocks about as important as monetary shocks. Bauer and
+#' Swanson (2023, \doi{10.1257/aer.20201220}) argue instead that what looks
+#' like an information effect is the Fed and private forecasters responding
+#' to the same public news.
 #'
 #' @format A data frame with columns:
 #' \describe{
@@ -262,12 +266,9 @@
 #' interpret a hawkish rate surprise as a sign the Fed has seen positive
 #' economic news, stocks rise rather than fall.
 #'
-#' **Controversy.** Bauer-Swanson (2023) and Acosta (2023) argue the
-#' information shock is largely artefactual: an omitted-variables problem
-#' (Fed and markets reacting to the same pre-meeting public data) plus a
-#' weak sign-restriction identifier. Interpret with caution; if the
-#' information-effect literature is central to your result, read both
-#' critiques before citing.
+#' **Controversy.** Whether announcements move beliefs about the economy in
+#' this way is disputed: see the critiques in [jarocinski_karadi_mp], which
+#' point in opposite directions.
 #'
 #' @format A data frame with columns:
 #' \describe{
@@ -303,18 +304,12 @@
 #' those forecasts (Miranda-Agrippino and Ricco 2021). The
 #' residual is the informationally-robust monetary policy shock.
 #'
-#' **Extension past 2013.** The published paper covers 1991 to 2009; the
-#' Degasperi-Ricco maintained update extends to June 2019. Because the
-#' Fed's Tealbook is subject to a five-year release embargo, post-2013
-#' observations use real-time SPF and Greenbook-equivalent series
-#' instead. These are not strictly on the same information basis as the
-#' published 1991 to 2009 series.
-#'
-#' **Ramey critique.** Ramey (2018, discussion of Miranda-Agrippino-Ricco
-#' at the NBER Summer Institute) notes that orthogonalisation is with
-#' respect to the Fed's information set, not the market's. Any news
-#' markets infer from the announcement beyond the Tealbook remains in
-#' the residual. Weak-instrument F-statistics drop materially after 2007.
+#' **Extension to 2019.** The published series covers 1991 to 2009.
+#' Degasperi and Ricco (2021), whose note is in the same repository as the
+#' data, extend it by the same method. Greenbook forecasts are released with
+#' a lag of about five years, so the series can only run to the last released
+#' Greenbook: December 2015 when the note was written, and June 2019 in the
+#' file bundled here.
 #'
 #' @format A data frame with columns:
 #' \describe{
@@ -355,9 +350,10 @@
 #' for characterising the zero-lower-bound policy stance.
 #'
 #' **Model sensitivity.** Krippner (2020, *Journal of Money, Credit and
-#' Banking* 52(4)) documents that shadow-rate estimates are sensitive
-#' to the choice of effective lower bound, the number of factors (two
-#' versus three), and the set of yield maturities used in estimation.
+#' Banking* 52(4), \doi{10.1111/jmcb.12613}) shows that estimates from the
+#' Wu-Xia model are sensitive to minor choices in estimation. In the working
+#' paper version those are the lower bound and whether 30-year rates are
+#' included.
 #' Wu-Xia's three-factor shadow-rate term-structure model (SRTSM) and
 #' Krippner's two-factor SSR can differ by 50 to 150 basis points at the
 #' 2014 and 2021 troughs. Results that rely on Wu-Xia alone should be

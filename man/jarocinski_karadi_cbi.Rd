@@ -38,11 +38,8 @@ caveats. The information shock is the companion component: if markets
 interpret a hawkish rate surprise as a sign the Fed has seen positive
 economic news, stocks rise rather than fall.
 
-\strong{Controversy.} Bauer-Swanson (2023) and Acosta (2023) argue the
-information shock is largely artefactual: an omitted-variables problem
-(Fed and markets reacting to the same pre-meeting public data) plus a
-weak sign-restriction identifier. Interpret with caution; if the
-information-effect literature is central to your result, read both
-critiques before citing.
+\strong{Controversy.} Whether announcements move beliefs about the economy in
+this way is disputed: see the critiques in \link{jarocinski_karadi_mp}, which
+point in opposite directions.
 }
 \keyword{datasets}
