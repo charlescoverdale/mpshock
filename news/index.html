@@ -35,6 +35,18 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="mpshock-development-version">mpshock (development version)<a class="anchor" aria-label="anchor" href="#mpshock-development-version"></a></h2>
 <div class="section level3">
+<h3 id="corrected-claims-about-other-papers-development-version">Corrected claims about other papers<a class="anchor" aria-label="anchor" href="#corrected-claims-about-other-papers-development-version"></a></h3>
+<p>Every paper cited in the help was looked up, and the papers behind specific claims were read. These claims were wrong:</p>
+<ul><li>Bu, Rogers and Wu (2021) do not argue that months without a meeting should be <code>NA</code>. They set those observations to zero.</li>
+<li>The post-2013 values of <code>miranda_agrippino_ricco</code> do not use Survey of Professional Forecasters data. Degasperi and Ricco extend the series with the Fed’s own forecasts, by the original method.</li>
+<li>Acosta does not argue that information shocks are an artefact: he finds that they matter about as much as monetary shocks. His doubt is about using stock prices to tell the two apart.</li>
+<li>Hoesch, Rossi and Sekhposyan (2023) find that the information channel has weakened in recent years, not that other orthogonalisations differ.</li>
+<li>Krippner (2020) works with the three-factor Wu-Xia model throughout, so it does not show that shadow rates depend on the number of factors.</li>
+<li>A 2018 discussion by Ramey could not be traced and is gone.</li>
+<li>
+<code>bauer_swanson</code>: the slope predictor is the second principal component of Treasury yields, not the 10-year yield minus the 2-year.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
 <p>These came from an audit of every exported function and every bundled series against the authors’ own files. Three series held wrong values, signs or dates: <code>nakamura_steinsson</code>, <code>hambur_haque_au</code> and <code>beckers_au</code>. Rerun any work that used them.</p>
 <ul><li><p><code>nakamura_steinsson</code> is now the policy news shock that Nakamura and Steinsson publish, measured over 30 minutes. It held their one-day-window version. <strong>Results change</strong> at every meeting: March 2008 was 0.2044 and is now 0.0381. The two versions correlate at 0.81 and have opposite signs at 19 of the 106 meetings.</p></li>

@@ -79,11 +79,8 @@ have such months; each help page lists them. The other monthly series
 are published by their authors as monthly files, and any zeros in them
 are the authors' own.
 
-Bu, Rogers, and Wu (2021, *Journal of Monetary Economics* 118) argue
-that no-meeting months should be coded `NA` rather than zero when
-estimating proxy-SVAR or LP-IV models, to avoid downward-biased variance
-in weak-instrument F-statistics. `mpshock` does not apply this
-adjustment; recode after loading if needed.
+To leave months without a meeting out of an estimation, recode their
+zeros as `NA` after loading.
 
 **Scaling.** Units differ across series.
 [nakamura_steinsson](https://charlescoverdale.github.io/mpshock/reference/nakamura_steinsson.md)

@@ -2,6 +2,28 @@
 
 ## mpshock (development version)
 
+### Corrected claims about other papers
+
+Every paper cited in the help was looked up, and the papers behind
+specific claims were read. These claims were wrong:
+
+- Bu, Rogers and Wu (2021) do not argue that months without a meeting
+  should be `NA`. They set those observations to zero.
+- The post-2013 values of `miranda_agrippino_ricco` do not use Survey of
+  Professional Forecasters data. Degasperi and Ricco extend the series
+  with the Fed’s own forecasts, by the original method.
+- Acosta does not argue that information shocks are an artefact: he
+  finds that they matter about as much as monetary shocks. His doubt is
+  about using stock prices to tell the two apart.
+- Hoesch, Rossi and Sekhposyan (2023) find that the information channel
+  has weakened in recent years, not that other orthogonalisations
+  differ.
+- Krippner (2020) works with the three-factor Wu-Xia model throughout,
+  so it does not show that shadow rates depend on the number of factors.
+- A 2018 discussion by Ramey could not be traced and is gone.
+- `bauer_swanson`: the slope predictor is the second principal component
+  of Treasury yields, not the 10-year yield minus the 2-year.
+
 ### Bug fixes
 
 These came from an audit of every exported function and every bundled

@@ -256,9 +256,10 @@ From February 2000 to March 2014 the correlations between the four US
 shock series (`nakamura_steinsson`, `bauer_swanson`,
 `jarocinski_karadi_mp` and `miranda_agrippino_ricco`) run from 0.58 to
 0.81: they agree on the biggest FOMC surprises but diverge on the
-harder-to-classify meetings. Papers should report IRF results under at
-least two shock series for robustness (Brennan, Jacobson, Matthes, and
-Walker 2024, FEDS 2024-011).
+harder-to-classify meetings. Brennan, Jacobson, Matthes, and Walker
+(2024, FEDS 2024-011) find that estimates mostly agree across published
+shocks, though some conclusions change with the data and method, so
+check results with a second series.
 
 ## Series included
 
@@ -312,25 +313,23 @@ etc.) discusses these in more depth.
   consult each series’ docs for what the underlying object is.
 - **Information-effect debate.** The Nakamura-Steinsson (2018) “Fed
   information effect” interpretation is challenged by Bauer and Swanson
-  (2023, AER) and Miranda-Agrippino and Ricco (2021). When estimating
-  macro IRFs, MPS_ORTH (`bauer_swanson`) and the informationally-robust
-  shock (`miranda_agrippino_ricco`) are the current methodological
-  leaders; NS and JK-MP remain widely cited.
+  (2023, AER), who argue that the Fed and forecasters respond to the
+  same public news. MPS_ORTH (`bauer_swanson`) removes what public data
+  predict; the informationally-robust shock (`miranda_agrippino_ricco`)
+  removes what the Fed’s own forecasts predict.
 - **Monthly aggregation.** All event-study series are aggregated to
   calendar-month by summation; months with no FOMC announcement are
   coded zero, and months with an announcement that the source has no
-  value for are `NA`. Bu, Rogers, and Wu (2021, JME) recommend coding
-  no-meeting months as `NA` for proxy-SVAR/LP-IV to avoid
-  downward-biased variance. `mpshock` does not apply this; apply post
-  hoc if needed.
+  value for are `NA`. To leave the zeros out of an estimation, recode
+  them as `NA` after loading.
 - **Units.** Most series are in percentage points. `gss_target` and
   `gss_path` are in standard deviations, as Swanson publishes them.
   `hambur_haque_au` is converted from the authors’ component scores to
   percentage points; its help page gives the factors.
-- **Wu-Xia sensitivity.** Shadow-rate estimates depend on the
-  lower-bound choice, number of factors, and yield maturities (Krippner
-  2020, JMCB). Robustness to Krippner’s alternative SSR is recommended
-  for any result that relies on the shadow-rate level.
+- **Wu-Xia sensitivity.** Estimates from the Wu-Xia model are sensitive
+  to minor choices in estimation (Krippner 2020, JMCB), so check any
+  result that relies on the level of the shadow rate against another
+  series.
 
 ## Planned for future versions
 

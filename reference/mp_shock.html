@@ -92,11 +92,8 @@ month. <code>NA</code> means that there was one but the source has no value for 
 <a href="hambur_haque_au.html">hambur_haque_au</a> have such months; each help page lists them. The other
 monthly series are published by their authors as monthly files, and any
 zeros in them are the authors' own.</p>
-<p>Bu, Rogers, and Wu (2021, <em>Journal of Monetary Economics</em> 118) argue
-that no-meeting months should be coded <code>NA</code> rather than zero when
-estimating proxy-SVAR or LP-IV models, to avoid downward-biased
-variance in weak-instrument F-statistics. <code>mpshock</code> does not apply
-this adjustment; recode after loading if needed.</p>
+<p>To leave months without a meeting out of an estimation, recode their
+zeros as <code>NA</code> after loading.</p>
 <p><strong>Scaling.</strong> Units differ across series. <a href="nakamura_steinsson.html">nakamura_steinsson</a> is
 rescaled to one-year nominal Treasury-yield equivalents; <a href="gss_target.html">gss_target</a>
 and <a href="gss_path.html">gss_path</a> are in standard deviations; <a href="bauer_swanson.html">bauer_swanson</a> and most
