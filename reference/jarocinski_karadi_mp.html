@@ -80,12 +80,14 @@ Economic Journal: Macroeconomics</em> 12(2): 1-43.
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p><strong>Identification.</strong> Two high-frequency surprises enter: the 3-month
-fed-funds futures and the S&amp;P 500, both in 30-minute windows around
-FOMC announcements. A 2-shock SVAR is identified by sign restrictions:
-a positive MP shock raises rates and lowers stocks (negative
-co-movement); a positive CB-information shock raises both (positive
-co-movement).</p>
+    <p><strong>Identification.</strong> Two high-frequency surprises enter, both in
+30-minute windows around FOMC announcements: an interest rate surprise
+and the S&amp;P 500. In the maintained update the interest rate surprise is
+the first principal component of five futures surprises at horizons from
+one month to one year (MP1, FF4 and ED2 to ED4). A 2-shock SVAR is
+identified by sign restrictions: a positive MP shock raises rates and
+lowers stocks (negative co-movement); a positive CB-information shock
+raises both (positive co-movement).</p>
 <p><strong>Median vs poor-man's decomposition.</strong> The "poor-man's" variant sorts
 events by sign pattern and assigns each surprise wholly to one shock.
 The median variant solves the set-identified problem and picks the
@@ -94,6 +96,10 @@ rotations; both shocks can co-occur at every event. <code>mpshock</code> uses
 the median version (<code>MP_median</code>, <code>CBI_median</code>). Results are
 set-identified, not point-identified: users should report robustness
 across rotations.</p>
+<p><strong>Dropped announcements.</strong> The update leaves out an announcement with no
+S&amp;P 500 reading. In January 2008, October 2008, May 2010 and March 2020
+the two shocks therefore do not add up to the month's interest rate
+surprise.</p>
 <p><strong>Critical follow-up.</strong> Acosta (2023, "Perceived Causes of Monetary
 Policy Surprises") argues that the rate-stock sign pattern is a weak
 discriminator between policy and information shocks because the two

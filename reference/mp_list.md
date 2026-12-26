@@ -18,13 +18,14 @@ A data frame with one row per series and columns:
 
 - `author`: short author string, e.g. "Nakamura and Steinsson (2018)".
 
-- `country`: ISO country code or "EA" for Euro area.
+- `country`: `"US"`, `"UK"` or `"AU"`.
 
-- `frequency`: `"monthly"`, `"quarterly"`, or `"event"`.
+- `frequency`: `"monthly"` or `"quarterly"`.
 
-- `type`: `"shock"` for identified monetary policy shocks,
-  `"shadow_rate"` for shadow-rate stance measures, `"surprise"` for
-  high-frequency event-window surprises.
+- `type`: `"shock"` for high-frequency monetary policy shocks and
+  surprises, `"information"` for the central bank information shock,
+  `"narrative"` for shocks measured against the central bank's own
+  forecasts, `"shadow_rate"` for shadow-rate stance measures.
 
 - `start`, `end`: coverage span as `Date`: the first and last month with
   a non-missing `shock`. Extra columns can reach further back (the
@@ -32,7 +33,10 @@ A data frame with one row per series and columns:
   [wu_xia](https://charlescoverdale.github.io/mpshock/reference/wu_xia.md)
   starts in 1960).
 
-- `n`: number of non-missing shock observations in that span.
+- `n`: number of non-missing shock observations in that span. It is
+  smaller than the number of months where the source has no value for a
+  meeting (see
+  [`mp_shock()`](https://charlescoverdale.github.io/mpshock/reference/mp_shock.md)).
 
 - `doi`: DOI of the source paper.
 
@@ -59,19 +63,19 @@ mp_list()
 #> 12         hambur_haque_au                          Hambur and Haque (2023)
 #> 13              beckers_au                                   Beckers (2020)
 #>    country frequency        type      start        end   n
-#> 1       US   monthly       shock 2000-02-01 2014-03-01 170
+#> 1       US   monthly       shock 2000-02-01 2014-03-01 159
 #> 2       US   monthly       shock 1988-02-01 2023-12-01 431
-#> 3       US   monthly       shock 1991-07-01 2015-10-01 292
-#> 4       US   monthly       shock 1991-07-01 2015-10-01 292
+#> 3       US   monthly       shock 1991-07-01 2015-10-01 290
+#> 4       US   monthly       shock 1991-07-01 2015-10-01 290
 #> 5       US   monthly       shock 1990-02-01 2026-09-01 440
 #> 6       US   monthly information 1990-02-01 2026-09-01 440
 #> 7       US   monthly       shock 1991-01-01 2019-06-01 342
 #> 8       US   monthly shadow_rate 1990-02-01 2022-02-01 385
-#> 9       UK   monthly       shock 1997-06-01 2026-09-01 352
+#> 9       UK   monthly       shock 1997-06-01 2026-09-01 346
 #> 10      UK   monthly       shock 1997-06-01 2015-01-01 212
 #> 11      UK   monthly   narrative 1997-06-01 2009-02-01 141
-#> 12      AU   monthly       shock 2001-04-01 2019-12-01 225
-#> 13      AU quarterly   narrative 1994-03-01 2018-11-01 100
+#> 12      AU   monthly       shock 2001-04-01 2019-12-01 217
+#> 13      AU quarterly   narrative 1994-01-01 2018-10-01 100
 #>                                 doi
 #> 1                10.1093/qje/qjy004
 #> 2                    10.1086/723574

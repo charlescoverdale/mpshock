@@ -49,15 +49,18 @@ package.</p>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A data frame with one row per series and columns:</p><ul><li><p><code>series</code>: identifier used with <code><a href="mp_shock.html">mp_shock()</a></code>.</p></li>
 <li><p><code>author</code>: short author string, e.g. "Nakamura and Steinsson (2018)".</p></li>
-<li><p><code>country</code>: ISO country code or "EA" for Euro area.</p></li>
-<li><p><code>frequency</code>: <code>"monthly"</code>, <code>"quarterly"</code>, or <code>"event"</code>.</p></li>
-<li><p><code>type</code>: <code>"shock"</code> for identified monetary policy shocks,
-<code>"shadow_rate"</code> for shadow-rate stance measures, <code>"surprise"</code> for
-high-frequency event-window surprises.</p></li>
+<li><p><code>country</code>: <code>"US"</code>, <code>"UK"</code> or <code>"AU"</code>.</p></li>
+<li><p><code>frequency</code>: <code>"monthly"</code> or <code>"quarterly"</code>.</p></li>
+<li><p><code>type</code>: <code>"shock"</code> for high-frequency monetary policy shocks and
+surprises, <code>"information"</code> for the central bank information shock,
+<code>"narrative"</code> for shocks measured against the central bank's own
+forecasts, <code>"shadow_rate"</code> for shadow-rate stance measures.</p></li>
 <li><p><code>start</code>, <code>end</code>: coverage span as <code>Date</code>: the first and last month
 with a non-missing <code>shock</code>. Extra columns can reach further back (the
 <code>effr</code> column of <a href="wu_xia.html">wu_xia</a> starts in 1960).</p></li>
-<li><p><code>n</code>: number of non-missing shock observations in that span.</p></li>
+<li><p><code>n</code>: number of non-missing shock observations in that span. It is
+smaller than the number of months where the source has no value for a
+meeting (see <code><a href="mp_shock.html">mp_shock()</a></code>).</p></li>
 <li><p><code>doi</code>: DOI of the source paper.</p></li>
 <li><p><code>source_url</code>: canonical URL for the published series.</p></li>
 <li><p><code>description</code>: short prose description.</p></li>
@@ -81,19 +84,19 @@ with a non-missing <code>shock</code>. Extra columns can reach further back (the
 <span class="r-out co"><span class="r-pr">#&gt;</span> 12         hambur_haque_au                          Hambur and Haque (2023)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 13              beckers_au                                   Beckers (2020)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    country frequency        type      start        end   n</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1       US   monthly       shock 2000-02-01 2014-03-01 170</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1       US   monthly       shock 2000-02-01 2014-03-01 159</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2       US   monthly       shock 1988-02-01 2023-12-01 431</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3       US   monthly       shock 1991-07-01 2015-10-01 292</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4       US   monthly       shock 1991-07-01 2015-10-01 292</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3       US   monthly       shock 1991-07-01 2015-10-01 290</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4       US   monthly       shock 1991-07-01 2015-10-01 290</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 5       US   monthly       shock 1990-02-01 2026-09-01 440</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6       US   monthly information 1990-02-01 2026-09-01 440</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 7       US   monthly       shock 1991-01-01 2019-06-01 342</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 8       US   monthly shadow_rate 1990-02-01 2022-02-01 385</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9       UK   monthly       shock 1997-06-01 2026-09-01 352</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9       UK   monthly       shock 1997-06-01 2026-09-01 346</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 10      UK   monthly       shock 1997-06-01 2015-01-01 212</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 11      UK   monthly   narrative 1997-06-01 2009-02-01 141</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12      AU   monthly       shock 2001-04-01 2019-12-01 225</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13      AU quarterly   narrative 1994-03-01 2018-11-01 100</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12      AU   monthly       shock 2001-04-01 2019-12-01 217</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13      AU quarterly   narrative 1994-01-01 2018-10-01 100</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                 doi</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1                10.1093/qje/qjy004</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2                    10.1086/723574</span>

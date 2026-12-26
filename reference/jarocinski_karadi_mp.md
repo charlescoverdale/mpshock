@@ -38,11 +38,14 @@ Updated data: <https://github.com/marekjarocinski/jkshocks_update_fed>.
 
 ## Details
 
-**Identification.** Two high-frequency surprises enter: the 3-month
-fed-funds futures and the S&P 500, both in 30-minute windows around FOMC
-announcements. A 2-shock SVAR is identified by sign restrictions: a
-positive MP shock raises rates and lowers stocks (negative co-movement);
-a positive CB-information shock raises both (positive co-movement).
+**Identification.** Two high-frequency surprises enter, both in
+30-minute windows around FOMC announcements: an interest rate surprise
+and the S&P 500. In the maintained update the interest rate surprise is
+the first principal component of five futures surprises at horizons from
+one month to one year (MP1, FF4 and ED2 to ED4). A 2-shock SVAR is
+identified by sign restrictions: a positive MP shock raises rates and
+lowers stocks (negative co-movement); a positive CB-information shock
+raises both (positive co-movement).
 
 **Median vs poor-man's decomposition.** The "poor-man's" variant sorts
 events by sign pattern and assigns each surprise wholly to one shock.
@@ -51,6 +54,11 @@ rotation whose impulse responses lie at the median of admissible
 rotations; both shocks can co-occur at every event. `mpshock` uses the
 median version (`MP_median`, `CBI_median`). Results are set-identified,
 not point-identified: users should report robustness across rotations.
+
+**Dropped announcements.** The update leaves out an announcement with no
+S&P 500 reading. In January 2008, October 2008, May 2010 and March 2020
+the two shocks therefore do not add up to the month's interest rate
+surprise.
 
 **Critical follow-up.** Acosta (2023, "Perceived Causes of Monetary
 Policy Surprises") argues that the rate-stock sign pattern is a weak

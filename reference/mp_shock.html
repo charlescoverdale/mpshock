@@ -56,7 +56,8 @@ available series.</p></dd>
 
 <dt id="arg-start-end">start, end<a class="anchor" aria-label="anchor" href="#arg-start-end"></a></dt>
 <dd><p>Optional <code>Date</code> or character (YYYY-MM-DD) filters on
-the returned series. If <code>NULL</code>, returns the full bundled span.</p></dd>
+the returned series. If <code>NULL</code>, returns the full bundled span. Text
+that puts the day or month first is an error.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -70,7 +71,9 @@ and scaling conventions).</p></li>
 </ul><p>Some series carry additional columns. <a href="bauer_swanson.html">bauer_swanson</a> returns
 <code>mps_raw</code> alongside <code>shock</code> (the orthogonalised surprise);
 <a href="miranda_agrippino_ricco.html">miranda_agrippino_ricco</a> returns <code>info</code>; <a href="wu_xia.html">wu_xia</a> returns
-<code>shadow_rate</code> and <code>effr</code>.</p>
+<code>shadow_rate</code> and <code>effr</code>; <a href="ukmpd.html">ukmpd</a> returns <code>path</code> and <code>qe</code>;
+<a href="hambur_haque_au.html">hambur_haque_au</a> returns <code>action</code>, <code>path</code> and <code>term_premium</code>;
+<a href="beckers_au.html">beckers_au</a> returns <code>bt</code> and <code>rate_chg</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -78,18 +81,26 @@ and scaling conventions).</p></li>
 <a href="bauer_swanson.html">bauer_swanson</a>, <a href="gss_target.html">gss_target</a>, <a href="gss_path.html">gss_path</a>, <a href="jarocinski_karadi_mp.html">jarocinski_karadi_mp</a>,
 <a href="jarocinski_karadi_cbi.html">jarocinski_karadi_cbi</a>, <a href="miranda_agrippino_ricco.html">miranda_agrippino_ricco</a>) are bundled at
 monthly frequency by summing FOMC-event-level surprises within each
-calendar month. Months with no scheduled FOMC meeting are coded zero,
-matching the convention in Gertler and Karadi (2015) and the authors'
-own maintained releases.</p>
+calendar month. Months with no FOMC announcement are coded zero, as in
+the monthly files that Jarocinski and Karadi publish. Gertler and Karadi
+(2015) do something different: they spread each surprise over the
+following month according to the day of the meeting, then average within
+the month.</p>
+<p><strong>Missing meetings.</strong> Zero means that there was no announcement in the
+month. <code>NA</code> means that there was one but the source has no value for it.
+<a href="nakamura_steinsson.html">nakamura_steinsson</a>, <a href="gss_target.html">gss_target</a>, <a href="gss_path.html">gss_path</a>, <a href="ukmpd.html">ukmpd</a> and
+<a href="hambur_haque_au.html">hambur_haque_au</a> have such months; each help page lists them. The other
+monthly series are published by their authors as monthly files, and any
+zeros in them are the authors' own.</p>
 <p>Bu, Rogers, and Wu (2021, <em>Journal of Monetary Economics</em> 118) argue
 that no-meeting months should be coded <code>NA</code> rather than zero when
 estimating proxy-SVAR or LP-IV models, to avoid downward-biased
 variance in weak-instrument F-statistics. <code>mpshock</code> does not apply
 this adjustment; recode after loading if needed.</p>
 <p><strong>Scaling.</strong> Units differ across series. <a href="nakamura_steinsson.html">nakamura_steinsson</a> is
-rescaled to one-year nominal Treasury-yield equivalents;
-<a href="bauer_swanson.html">bauer_swanson</a> and most others are in raw percentage-point
-surprises. See each series' help file.</p>
+rescaled to one-year nominal Treasury-yield equivalents; <a href="gss_target.html">gss_target</a>
+and <a href="gss_path.html">gss_path</a> are in standard deviations; <a href="bauer_swanson.html">bauer_swanson</a> and most
+others are in percentage points. See each series' help file.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -102,11 +113,11 @@ surprises. See each series' help file.</p>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">ns</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> &lt;mp_shock&gt; nakamura_steinsson [monthly, 6 obs, 2000-02-01 to 2000-07-01]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        date      shock</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2000-02-01  0.0215744</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2000-03-01 -0.0028683</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2000-02-01  0.0008308</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2000-03-01  0.0056992</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  2000-04-01  0.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2000-05-01  0.0335943</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2000-06-01 -0.0061341</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2000-05-01  0.0430389</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2000-06-01 -0.0126322</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  2000-07-01  0.0000000</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Filter to a specific window</span></span></span>

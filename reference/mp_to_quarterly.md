@@ -19,10 +19,10 @@ mp_to_quarterly(shock, method = c("sum", "mean", "end"))
 
 - method:
 
-  Character(1). One of `"sum"` (the default, usual choice for additive
-  shocks), `"mean"` (arithmetic mean of months in the quarter), or
-  `"end"` (last month's value, useful for stock-like measures such as
-  shadow rates).
+  Character(1). How to aggregate the shock columns. One of `"sum"` (the
+  default, usual choice for additive shocks), `"mean"` (arithmetic mean
+  of months in the quarter), or `"end"` (last month's value). Interest
+  rate levels are averaged whatever the method.
 
 ## Value
 
@@ -38,15 +38,30 @@ series identifier. Class `c("mp_shock", "data.frame")`.
 [jarocinski_karadi_mp](https://charlescoverdale.github.io/mpshock/reference/jarocinski_karadi_mp.md),
 [miranda_agrippino_ricco](https://charlescoverdale.github.io/mpshock/reference/miranda_agrippino_ricco.md)),
 `"sum"` is the standard choice because the underlying objects are
-additive surprises at FOMC events. For the shadow rate
-([wu_xia](https://charlescoverdale.github.io/mpshock/reference/wu_xia.md)),
-`"end"` returns end-of-quarter stance and matches the convention used in
-most zero-lower-bound regressions. `"mean"` is appropriate when the
+additive surprises at FOMC events. `"mean"` is appropriate when the
 dependent variable is itself a quarterly-average interest rate.
 
-**NA handling.** Missing monthly values are dropped within each quarter
-before aggregation. If a whole quarter is missing, the result is zero
-under `"sum"` / `"mean"` and `NA` under `"end"`.
+**Levels.** `method` applies to shocks. Columns that hold a level, which
+are `shadow_rate` and `effr` in
+[wu_xia](https://charlescoverdale.github.io/mpshock/reference/wu_xia.md)
+and the running totals from
+[`mp_cumulate()`](https://charlescoverdale.github.io/mpshock/reference/mp_cumulate.md),
+are averaged over the quarter whatever the method, because a sum of
+three interest rates is not an interest rate. For the end-of-quarter
+shadow rate, keep the March, June, September and December rows of the
+monthly series.
+
+**NA handling.** A quarter is `NA` if any of its months is `NA` (under
+`"end"`, if its last month is). `NA` in a shock marks a meeting with no
+value at source (see
+[`mp_shock()`](https://charlescoverdale.github.io/mpshock/reference/mp_shock.md)),
+so the quarter's total is not known: the
+[nakamura_steinsson](https://charlescoverdale.github.io/mpshock/reference/nakamura_steinsson.md)
+shock is `NA` from 2008 Q3 to 2009 Q2, for example. To add up the
+observed months instead, set the missing months to zero first. Months
+before the start or after the end of the series are not counted as
+missing, so the first and last quarters may cover fewer than three
+months.
 
 ## Examples
 
@@ -55,10 +70,10 @@ ns_q <- mp_to_quarterly(mp_shock("nakamura_steinsson"), method = "sum")
 head(ns_q)
 #> <mp_shock> nakamura_steinsson [quarterly, 6 obs, 2000-01-01 to 2001-04-01]
 #>        date      shock
-#>  2000-01-01  0.0187061
-#>  2000-04-01  0.0274602
-#>  2000-07-01  0.0126884
-#>  2000-10-01  0.0537947
-#>  2001-01-01 -0.1058595
-#>  2001-04-01  0.0328807
+#>  2000-01-01  0.0065300
+#>  2000-04-01  0.0304067
+#>  2000-07-01  0.0149640
+#>  2000-10-01  0.0646717
+#>  2001-01-01 -0.0684769
+#>  2001-04-01         NA
 ```

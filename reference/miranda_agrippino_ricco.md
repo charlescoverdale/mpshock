@@ -1,11 +1,11 @@
 # Miranda-Agrippino-Ricco informationally-robust MP shock
 
 The informationally-robust monetary policy shock from Miranda- Agrippino
-and Ricco (2021), constructed as the component of FF4 (fourth Eurodollar
-futures) high-frequency surprises orthogonal to the Fed's Greenbook
-information set. Isolates exogenous policy moves from shifts in the
-central bank's private information about the economy. Monthly US series
-from the Degasperi and Ricco maintained extension.
+and Ricco (2021), constructed as the component of FF4 (fourth federal
+funds futures) high-frequency surprises orthogonal to the Fed's
+Greenbook information set. Isolates exogenous policy moves from shifts
+in the central bank's private information about the economy. Monthly US
+series from the Degasperi and Ricco maintained extension.
 
 ## Usage
 

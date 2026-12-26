@@ -4,7 +4,7 @@ The Forward Guidance factor from Swanson's (2021) three-factor
 decomposition of high-frequency FOMC surprises, the direct extension of
 the original "path" factor in Gurkaynak, Sack, and Swanson (2005).
 Event-level factor values are summed within calendar months; months with
-no scheduled FOMC meeting are coded as zero.
+no FOMC announcement are coded as zero.
 
 ## Usage
 
@@ -22,7 +22,7 @@ A data frame with columns:
 
 - shock:
 
-  `numeric`. GSS path factor, percentage points.
+  `numeric`. GSS path factor, standard deviations.
 
 - series:
 
@@ -40,12 +40,11 @@ Economics* 118: 32-53.
 
 See
 [gss_target](https://charlescoverdale.github.io/mpshock/reference/gss_target.md)
-for identification, rotation sensitivity, and aggregation details; the
-same caveats apply to both factors since they come from a joint
-rotation.
+for units, identification, rotation sensitivity, and aggregation
+details; the same caveats apply to both factors since they come from a
+joint rotation. September 2001 and May 2010 are `NA` here too.
 
-**Regime coverage.** The path factor picks up forward-guidance surprises
-and is the most informative Swanson factor during the zero-lower-bound
-period (2009 to 2015). Its variance rises sharply in that window
-relative to the pre-ZLB sample, consistent with forward guidance
-becoming the dominant policy tool.
+**Regime coverage.** The path factor picks up forward-guidance
+surprises. Over the bundled meetings its standard deviation is 1.03:
+1.09 before 2009 and 0.85 from 2009 to 2015, when the policy rate was at
+its lower bound.

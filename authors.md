@@ -11,14 +11,14 @@ Source:
 [`inst/CITATION`](https://github.com/charlescoverdale/mpshock/blob/main/inst/CITATION)
 
 Coverdale C (2026). *mpshock: Monetary Policy Shock Series for Empirical
-Macroeconomics*. R package version 0.1.0,
+Macroeconomics*. R package version 0.1.2.9000,
 <https://github.com/charlescoverdale/mpshock>.
 
     @Manual{,
       title = {mpshock: Monetary Policy Shock Series for Empirical Macroeconomics},
       author = {Charles Coverdale},
       year = {2026},
-      note = {R package version 0.1.0},
+      note = {R package version 0.1.2.9000},
       url = {https://github.com/charlescoverdale/mpshock},
     }
 

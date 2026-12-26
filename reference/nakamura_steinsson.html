@@ -4,14 +4,14 @@ Each monthly observation is the sum of high-frequency FOMC-event
 surprises occurring within the month. The surprise at each FOMC
 announcement is the first principal component of changes in five
 interest-rate futures (Fed Funds and Eurodollar) in a 30-minute window
-bracketing the announcement. Months with no scheduled FOMC meeting are
-coded as zero."><meta property="og:description" content="The monthly policy news shock series from Nakamura and Steinsson (2018).
+bracketing the announcement. Months with no FOMC announcement are coded
+as zero; months with an announcement the authors leave out are NA."><meta property="og:description" content="The monthly policy news shock series from Nakamura and Steinsson (2018).
 Each monthly observation is the sum of high-frequency FOMC-event
 surprises occurring within the month. The surprise at each FOMC
 announcement is the first principal component of changes in five
 interest-rate futures (Fed Funds and Eurodollar) in a 30-minute window
-bracketing the announcement. Months with no scheduled FOMC meeting are
-coded as zero."></head><body>
+bracketing the announcement. Months with no FOMC announcement are coded
+as zero; months with an announcement the authors leave out are NA."></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -51,8 +51,8 @@ Each monthly observation is the sum of high-frequency FOMC-event
 surprises occurring within the month. The surprise at each FOMC
 announcement is the first principal component of changes in five
 interest-rate futures (Fed Funds and Eurodollar) in a 30-minute window
-bracketing the announcement. Months with no scheduled FOMC meeting are
-coded as zero.</p>
+bracketing the announcement. Months with no FOMC announcement are coded
+as zero; months with an announcement the authors leave out are <code>NA</code>.</p>
     </div>
 
     <div class="section level2">
@@ -99,9 +99,16 @@ forecasters reacting to the same pre-meeting public data ("Fed
 response to news"). Users estimating causal macro effects of policy
 should consider <a href="bauer_swanson.html">bauer_swanson</a> (MPS_ORTH) or
 <a href="miranda_agrippino_ricco.html">miranda_agrippino_ricco</a> as alternatives that address this bias.</p>
-<p><strong>Unscheduled meetings.</strong> Inter-meeting cuts (notably 22 January 2008
-and 8 October 2008) are included in the series and drive a large
-share of sample variance.</p>
+<p><strong>Meetings left out.</strong> This is the authors' baseline sample of 106
+scheduled meetings. It leaves out every unscheduled meeting and the peak
+of the financial crisis, July 2008 to June 2009. The shock is <code>NA</code> in the
+11 months whose announcements are all left out: April 2001, September
+2001, August, September, October and December 2008, January, March, April
+and June 2009, and May 2010. A month that also had a scheduled meeting
+holds the value for that meeting alone: January 2008, for example, does
+not include the cut of 22 January. The authors' file
+<code>PolicyNewsShocksWeb.xlsx</code>, on Jon Steinsson's page at Berkeley, has a
+second series from 1995 that includes most of these meetings.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

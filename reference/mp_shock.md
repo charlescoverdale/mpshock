@@ -20,7 +20,8 @@ mp_shock(series, start = NULL, end = NULL)
 - start, end:
 
   Optional `Date` or character (YYYY-MM-DD) filters on the returned
-  series. If `NULL`, returns the full bundled span.
+  series. If `NULL`, returns the full bundled span. Text that puts the
+  day or month first is an error.
 
 ## Value
 
@@ -41,7 +42,13 @@ returns `mps_raw` alongside `shock` (the orthogonalised surprise);
 [miranda_agrippino_ricco](https://charlescoverdale.github.io/mpshock/reference/miranda_agrippino_ricco.md)
 returns `info`;
 [wu_xia](https://charlescoverdale.github.io/mpshock/reference/wu_xia.md)
-returns `shadow_rate` and `effr`.
+returns `shadow_rate` and `effr`;
+[ukmpd](https://charlescoverdale.github.io/mpshock/reference/ukmpd.md)
+returns `path` and `qe`;
+[hambur_haque_au](https://charlescoverdale.github.io/mpshock/reference/hambur_haque_au.md)
+returns `action`, `path` and `term_premium`;
+[beckers_au](https://charlescoverdale.github.io/mpshock/reference/beckers_au.md)
+returns `bt` and `rate_chg`.
 
 ## Details
 
@@ -54,9 +61,23 @@ returns `shadow_rate` and `effr`.
 [jarocinski_karadi_cbi](https://charlescoverdale.github.io/mpshock/reference/jarocinski_karadi_cbi.md),
 [miranda_agrippino_ricco](https://charlescoverdale.github.io/mpshock/reference/miranda_agrippino_ricco.md))
 are bundled at monthly frequency by summing FOMC-event-level surprises
-within each calendar month. Months with no scheduled FOMC meeting are
-coded zero, matching the convention in Gertler and Karadi (2015) and the
-authors' own maintained releases.
+within each calendar month. Months with no FOMC announcement are coded
+zero, as in the monthly files that Jarocinski and Karadi publish.
+Gertler and Karadi (2015) do something different: they spread each
+surprise over the following month according to the day of the meeting,
+then average within the month.
+
+**Missing meetings.** Zero means that there was no announcement in the
+month. `NA` means that there was one but the source has no value for it.
+[nakamura_steinsson](https://charlescoverdale.github.io/mpshock/reference/nakamura_steinsson.md),
+[gss_target](https://charlescoverdale.github.io/mpshock/reference/gss_target.md),
+[gss_path](https://charlescoverdale.github.io/mpshock/reference/gss_path.md),
+[ukmpd](https://charlescoverdale.github.io/mpshock/reference/ukmpd.md)
+and
+[hambur_haque_au](https://charlescoverdale.github.io/mpshock/reference/hambur_haque_au.md)
+have such months; each help page lists them. The other monthly series
+are published by their authors as monthly files, and any zeros in them
+are the authors' own.
 
 Bu, Rogers, and Wu (2021, *Journal of Monetary Economics* 118) argue
 that no-meeting months should be coded `NA` rather than zero when
@@ -67,9 +88,12 @@ adjustment; recode after loading if needed.
 **Scaling.** Units differ across series.
 [nakamura_steinsson](https://charlescoverdale.github.io/mpshock/reference/nakamura_steinsson.md)
 is rescaled to one-year nominal Treasury-yield equivalents;
+[gss_target](https://charlescoverdale.github.io/mpshock/reference/gss_target.md)
+and
+[gss_path](https://charlescoverdale.github.io/mpshock/reference/gss_path.md)
+are in standard deviations;
 [bauer_swanson](https://charlescoverdale.github.io/mpshock/reference/bauer_swanson.md)
-and most others are in raw percentage-point surprises. See each series'
-help file.
+and most others are in percentage points. See each series' help file.
 
 ## See also
 
@@ -85,11 +109,11 @@ ns <- mp_shock("nakamura_steinsson")
 head(ns)
 #> <mp_shock> nakamura_steinsson [monthly, 6 obs, 2000-02-01 to 2000-07-01]
 #>        date      shock
-#>  2000-02-01  0.0215744
-#>  2000-03-01 -0.0028683
+#>  2000-02-01  0.0008308
+#>  2000-03-01  0.0056992
 #>  2000-04-01  0.0000000
-#>  2000-05-01  0.0335943
-#>  2000-06-01 -0.0061341
+#>  2000-05-01  0.0430389
+#>  2000-06-01 -0.0126322
 #>  2000-07-01  0.0000000
 
 # Filter to a specific window

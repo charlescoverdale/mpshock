@@ -54,10 +54,10 @@ of three aggregation methods.</p>
 
 
 <dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
-<dd><p>Character(1). One of <code>"sum"</code> (the default, usual choice
-for additive shocks), <code>"mean"</code> (arithmetic mean of months in the
-quarter), or <code>"end"</code> (last month's value, useful for stock-like
-measures such as shadow rates).</p></dd>
+<dd><p>Character(1). How to aggregate the shock columns. One of
+<code>"sum"</code> (the default, usual choice for additive shocks), <code>"mean"</code>
+(arithmetic mean of months in the quarter), or <code>"end"</code> (last month's
+value). Interest rate levels are averaged whatever the method.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -71,13 +71,22 @@ column, and the series identifier. Class <code>c("mp_shock", "data.frame")</code
     <p><strong>Method selection.</strong> For identified shocks (<a href="nakamura_steinsson.html">nakamura_steinsson</a>,
 <a href="bauer_swanson.html">bauer_swanson</a>, <a href="jarocinski_karadi_mp.html">jarocinski_karadi_mp</a>, <a href="miranda_agrippino_ricco.html">miranda_agrippino_ricco</a>),
 <code>"sum"</code> is the standard choice because the underlying objects are
-additive surprises at FOMC events. For the shadow rate (<a href="wu_xia.html">wu_xia</a>),
-<code>"end"</code> returns end-of-quarter stance and matches the convention used
-in most zero-lower-bound regressions. <code>"mean"</code> is appropriate when
-the dependent variable is itself a quarterly-average interest rate.</p>
-<p><strong>NA handling.</strong> Missing monthly values are dropped within each
-quarter before aggregation. If a whole quarter is missing, the result
-is zero under <code>"sum"</code> / <code>"mean"</code> and <code>NA</code> under <code>"end"</code>.</p>
+additive surprises at FOMC events. <code>"mean"</code> is appropriate when the
+dependent variable is itself a quarterly-average interest rate.</p>
+<p><strong>Levels.</strong> <code>method</code> applies to shocks. Columns that hold a level, which
+are <code>shadow_rate</code> and <code>effr</code> in <a href="wu_xia.html">wu_xia</a> and the running totals from
+<code><a href="mp_cumulate.html">mp_cumulate()</a></code>, are averaged over the quarter whatever the method,
+because a sum of three interest rates is not an interest rate. For the
+end-of-quarter shadow rate, keep the March, June, September and December
+rows of the monthly series.</p>
+<p><strong>NA handling.</strong> A quarter is <code>NA</code> if any of its months is <code>NA</code> (under
+<code>"end"</code>, if its last month is). <code>NA</code> in a shock marks a meeting with no
+value at source (see <code><a href="mp_shock.html">mp_shock()</a></code>), so the quarter's total is not known: the
+<a href="nakamura_steinsson.html">nakamura_steinsson</a> shock is <code>NA</code> from 2008 Q3 to 2009 Q2, for example.
+To add up the observed months instead, set the missing months to zero
+first. Months before the start or after the end of the series are not
+counted as missing, so the first and last quarters may cover fewer than
+three months.</p>
     </div>
 
     <div class="section level2">
@@ -86,12 +95,12 @@ is zero under <code>"sum"</code> / <code>"mean"</code> and <code>NA</code> under
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">ns_q</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> &lt;mp_shock&gt; nakamura_steinsson [quarterly, 6 obs, 2000-01-01 to 2001-04-01]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        date      shock</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2000-01-01  0.0187061</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2000-04-01  0.0274602</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2000-07-01  0.0126884</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2000-10-01  0.0537947</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2001-01-01 -0.1058595</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2001-04-01  0.0328807</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2000-01-01  0.0065300</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2000-04-01  0.0304067</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2000-07-01  0.0149640</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2000-10-01  0.0646717</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2001-01-01 -0.0684769</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2001-04-01         NA</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

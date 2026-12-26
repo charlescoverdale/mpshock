@@ -33,7 +33,9 @@ A data frame with columns:
 
 - rate_chg:
 
-  `numeric`. Raw quarterly cash-rate change, percentage points.
+  `numeric`. Cash-rate change at that one meeting, percentage points. It
+  is not the change over the quarter: 2008 Q4 is -0.75, while the cash
+  rate fell by 2.75 over the quarter.
 
 - series:
 
@@ -59,6 +61,11 @@ policy shock.
 currently bundled in `mpshock`.
 [`mp_to_quarterly()`](https://charlescoverdale.github.io/mpshock/reference/mp_to_quarterly.md)
 is unnecessary; pass `beckers_au` directly into quarterly VARs or LPs.
+
+**One meeting per quarter.** Beckers measures the shock and the rate
+change at one Board meeting in each quarter: March, June, September and
+December to 1999, then February, May, August and November. Changes at
+the quarter's other meetings are not in the series.
 
 **Licence.** RBA research output under Creative Commons Attribution 4.0
 International.

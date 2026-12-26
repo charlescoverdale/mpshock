@@ -76,19 +76,19 @@ library(mpshock)
 # (we select a subset of columns here for a readable display)
 mp_list()[, c("series", "type", "start", "end", "n")]
 #>                   series        type      start        end   n
-#>       nakamura_steinsson       shock 2000-02-01 2014-03-01 170
+#>       nakamura_steinsson       shock 2000-02-01 2014-03-01 159
 #>            bauer_swanson       shock 1988-02-01 2023-12-01 431
-#>               gss_target       shock 1991-07-01 2015-10-01 292
-#>                 gss_path       shock 1991-07-01 2015-10-01 292
+#>               gss_target       shock 1991-07-01 2015-10-01 290
+#>                 gss_path       shock 1991-07-01 2015-10-01 290
 #>     jarocinski_karadi_mp       shock 1990-02-01 2026-09-01 440
 #>    jarocinski_karadi_cbi information 1990-02-01 2026-09-01 440
 #>  miranda_agrippino_ricco       shock 1991-01-01 2019-06-01 342
 #>                   wu_xia shadow_rate 1990-02-01 2022-02-01 385
-#>                    ukmpd       shock 1997-06-01 2026-09-01 352
+#>                    ukmpd       shock 1997-06-01 2026-09-01 346
 #>          cesa_bianchi_uk       shock 1997-06-01 2015-01-01 212
 #>        cloyne_hurtgen_uk   narrative 1997-06-01 2009-02-01 141
-#>          hambur_haque_au       shock 2001-04-01 2019-12-01 225
-#>               beckers_au   narrative 1994-03-01 2018-11-01 100
+#>          hambur_haque_au       shock 2001-04-01 2019-12-01 217
+#>               beckers_au   narrative 1994-01-01 2018-10-01 100
 ```
 
 ### 2. Load a series
@@ -102,19 +102,20 @@ ns <- mp_shock("nakamura_steinsson")
 head(ns)
 #> <mp_shock> nakamura_steinsson [monthly, 6 obs, 2000-02-01 to 2000-07-01]
 #>        date      shock
-#>  2000-02-01  0.0215744
-#>  2000-03-01 -0.0028683
+#>  2000-02-01  0.0008308
+#>  2000-03-01  0.0056992
 #>  2000-04-01  0.0000000
-#>  2000-05-01  0.0335943
-#>  2000-06-01 -0.0061341
+#>  2000-05-01  0.0430389
+#>  2000-06-01 -0.0126322
 #>  2000-07-01  0.0000000
 ```
 
 `ns` is an `mp_shock` object (inherits from `data.frame`). It has a
 `date` column set to the first day of each month and a `shock` column in
-percentage points. Months with no FOMC meeting are coded zero, matching
-the convention in Gertler-Karadi (2015) and the authors’ maintained
-releases.
+percentage points. Months with no FOMC announcement are coded zero.
+Months with an announcement that the source has no value for are `NA`:
+in this series that is 11 months, because the authors leave out
+unscheduled meetings and July 2008 to June 2009.
 
 ### 3. Check the citation
 
@@ -145,16 +146,16 @@ crisis <- mp_shock("nakamura_steinsson",
 head(crisis)
 #> <mp_shock> nakamura_steinsson [monthly, 6 obs, 2008-01-01 to 2008-06-01]
 #>        date      shock
-#>  2008-01-01 -0.0692382
+#>  2008-01-01 -0.0731878
 #>  2008-02-01  0.0000000
-#>  2008-03-01  0.2043770
-#>  2008-04-01 -0.0755810
+#>  2008-03-01  0.0381265
+#>  2008-04-01 -0.0500443
 #>  2008-05-01  0.0000000
-#>  2008-06-01 -0.0252113
+#>  2008-06-01 -0.0219068
 ```
 
-The January and March 2008 rows capture the inter-meeting 75-basis-point
-cuts that stand out as the largest surprises of the GFC window.
+January is the scheduled meeting of 30 January. The unscheduled cut of
+22 January is not in the series.
 
 ### 5. Aggregate to quarterly
 
@@ -166,17 +167,19 @@ ns_q <- mp_to_quarterly(ns, method = "sum")
 head(ns_q)
 #> <mp_shock> nakamura_steinsson [quarterly, 6 obs, 2000-01-01 to 2001-04-01]
 #>        date      shock
-#>  2000-01-01  0.0187061
-#>  2000-04-01  0.0274602
-#>  2000-07-01  0.0126884
-#>  2000-10-01  0.0537947
-#>  2001-01-01 -0.1058595
-#>  2001-04-01  0.0328807
+#>  2000-01-01  0.0065300
+#>  2000-04-01  0.0304067
+#>  2000-07-01  0.0149640
+#>  2000-10-01  0.0646717
+#>  2001-01-01 -0.0684769
+#>  2001-04-01         NA
 ```
 
-`method = "mean"` (arithmetic mean within the quarter) and
-`method = "end"` (last month’s value, used for stock-like series such as
-the Wu-Xia shadow rate) are also supported.
+A quarter is `NA` if one of its months is: here April 2001, when the
+only announcement was an unscheduled cut. `method = "mean"` (arithmetic
+mean within the quarter) and `method = "end"` (last month’s value) are
+also supported. Interest rate levels, such as the Wu-Xia shadow rate,
+are averaged over the quarter whatever the method.
 
 ### 6. Compute a running cumulative shock
 
@@ -187,15 +190,17 @@ ns_cum <- mp_cumulate(ns)
 head(ns_cum)
 #> <mp_shock> nakamura_steinsson [monthly, 6 obs, 2000-02-01 to 2000-07-01]
 #>        date      shock shock_cum
-#>  2000-02-01  0.0215744 0.0215744
-#>  2000-03-01 -0.0028683 0.0187061
-#>  2000-04-01  0.0000000 0.0187061
-#>  2000-05-01  0.0335943 0.0523004
-#>  2000-06-01 -0.0061341 0.0461663
-#>  2000-07-01  0.0000000 0.0461663
+#>  2000-02-01  0.0008308 0.0008308
+#>  2000-03-01  0.0056992 0.0065300
+#>  2000-04-01  0.0000000 0.0065300
+#>  2000-05-01  0.0430389 0.0495689
+#>  2000-06-01 -0.0126322 0.0369367
+#>  2000-07-01  0.0000000 0.0369367
 ```
 
-Pass `window = 12L` for a rolling 12-month sum instead.
+Pass `window = 12L` for a rolling 12-month sum instead. The cumulative
+sum skips months that are `NA`; a rolling sum is `NA` if its window
+contains one.
 
 ### 7. Multi-column series (Wu-Xia)
 
@@ -244,13 +249,16 @@ head(panel)
 
 # Pearson correlation of the two shock series over the common sample
 cor(panel$shock_ns, panel$shock_bs, use = "pairwise.complete.obs")
+#> [1] 0.8404293
 ```
 
-A correlation in the 0.4 to 0.7 range is typical: the series agree on
-the biggest FOMC surprises but diverge on the harder-to-classify
-meetings. Papers should report IRF results under at least two shock
-series for robustness (Brennan, Jacobson, Matthes, and Walker 2024, FEDS
-2024-011).
+From February 2000 to March 2014 the correlations between the four US
+shock series (`nakamura_steinsson`, `bauer_swanson`,
+`jarocinski_karadi_mp` and `miranda_agrippino_ricco`) run from 0.58 to
+0.81: they agree on the biggest FOMC surprises but diverge on the
+harder-to-classify meetings. Papers should report IRF results under at
+least two shock series for robustness (Brennan, Jacobson, Matthes, and
+Walker 2024, FEDS 2024-011).
 
 ## Series included
 
@@ -309,10 +317,16 @@ etc.) discusses these in more depth.
   shock (`miranda_agrippino_ricco`) are the current methodological
   leaders; NS and JK-MP remain widely cited.
 - **Monthly aggregation.** All event-study series are aggregated to
-  calendar-month by summation; months with no FOMC meeting are coded
-  zero. Bu, Rogers, and Wu (2021, JME) recommend coding no-meeting
-  months as `NA` for proxy-SVAR/LP-IV to avoid downward-biased variance.
-  `mpshock` does not apply this; apply post hoc if needed.
+  calendar-month by summation; months with no FOMC announcement are
+  coded zero, and months with an announcement that the source has no
+  value for are `NA`. Bu, Rogers, and Wu (2021, JME) recommend coding
+  no-meeting months as `NA` for proxy-SVAR/LP-IV to avoid
+  downward-biased variance. `mpshock` does not apply this; apply post
+  hoc if needed.
+- **Units.** Most series are in percentage points. `gss_target` and
+  `gss_path` are in standard deviations, as Swanson publishes them.
+  `hambur_haque_au` is converted from the authors’ component scores to
+  percentage points; its help page gives the factors.
 - **Wu-Xia sensitivity.** Shadow-rate estimates depend on the
   lower-bound choice, number of factors, and yield maturities (Krippner
   2020, JMCB). Robustness to Krippner’s alternative SSR is recommended
