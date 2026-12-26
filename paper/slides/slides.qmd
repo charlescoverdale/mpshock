@@ -72,7 +72,7 @@ identification discussion starts. 60 seconds.
 
 \vspace{0.5em}
 
-The gap: **no R package bundles shock series for more than one country in a common schema**.\footnote{\scriptsize Brennan, Jacobson, Matthes and Walker (2024), \textit{Monetary policy shocks: data or methods?}, examine why published US shock series disagree.}
+The gap: **I know of no other R package that bundles shock series for more than one country in a common schema**.\footnote{\scriptsize Brennan, Jacobson, Matthes and Walker (2024), \textit{Monetary policy shocks: data or methods?}, examine why published US shock series disagree.}
 
 ::: notes
 Respect existing archives. Each works for its own series but nothing
