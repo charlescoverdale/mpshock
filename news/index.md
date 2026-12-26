@@ -84,12 +84,13 @@ signs or dates: `nakamura_steinsson`, `hambur_haque_au` and
 - Corrected help pages: `nakamura_steinsson` leaves unscheduled meetings
   out; `gss_path` varied less, not more, at the lower bound;
   `cesa_bianchi_uk` uses three-month sterling futures in a 30-minute
-  window; `miranda_agrippino_ricco` starts from fed funds futures;
-  `jarocinski_karadi_mp` uses five interest rate surprises, not one;
-  `ukmpd` leaves press conferences out; the `hambur_haque_au` paper had
-  the wrong title; FEDS 2024-011 is by Brennan, Jacobson, Matthes and
-  Walker; and Gertler and Karadi (2015) do not code months without a
-  meeting as zero.
+  window; `miranda_agrippino_ricco` starts from fed funds futures and
+  removes both the forecasts and their revisions, not only the
+  revisions; `jarocinski_karadi_mp` uses five interest rate surprises,
+  not one; `ukmpd` leaves press conferences out; the `hambur_haque_au`
+  paper had the wrong title; FEDS 2024-011 is by Brennan, Jacobson,
+  Matthes and Walker; and Gertler and Karadi (2015) do not code months
+  without a meeting as zero.
 
 - The `source_doi` attribute of `bauer_swanson` points to the paper the
   series comes from (10.1086/723574). `citation("mpshock")` gives the
