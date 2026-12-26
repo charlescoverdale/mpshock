@@ -1,22 +1,39 @@
 #' Align a shock series to a target data frame by date
 #'
-#' Left-joins a shock series onto a target data frame by its date column.
-#' Non-matching target rows receive `NA` in the shock column. Use this to
-#' line a shock series up with a macro panel before running impulse
-#' responses or local projections.
+#' Left-joins a shock series onto a target data frame by the month of its
+#' date column, so a panel dated at the end of the month lines up as well
+#' as one dated at the start. Target rows with no match receive `NA` in the
+#' shock column. Use this to line a shock series up with a macro panel
+#' before running impulse responses or local projections.
 #'
 #' @param shock An `mp_shock` object from [mp_shock()].
 #' @param target A data frame containing a date column.
-#' @param by Character(1). The name of the date column in `target`.
-#'   Defaults to `"date"`.
-#' @param fill_zero Logical(1). If `TRUE`, non-matching target rows get
-#'   `0` in the shock column instead of `NA`. Useful when the target is a
-#'   complete monthly panel and missing shocks should be treated as
-#'   zero-surprise months. Defaults to `FALSE`.
+#' @param by Character(1). The name of the date column in `target`: a
+#'   `Date`, a date-time, or text in YYYY-MM-DD format. Defaults to
+#'   `"date"`.
+#' @param fill_zero Logical(1). If `TRUE`, target rows that fall inside the
+#'   span of the series but have no observation get `0` in the shock columns
+#'   instead of `NA`. This happens when you join a quarterly series to a
+#'   monthly panel, or have dropped months from the series. Defaults to
+#'   `FALSE`. See Details for what is never filled.
 #'
-#' @return A data frame with the same rows as `target` plus a `shock`
-#'   column (and any other numeric columns from the shock series, prefixed
-#'   with the series name).
+#' @details
+#' **Matching.** Every target row in a month gets that month's value.
+#' [beckers_au] and the output of [mp_to_quarterly()] are dated by the first
+#' month of the quarter, so date a quarterly panel the same way. If no
+#' target row matches, the function warns.
+#'
+#' **What `fill_zero` leaves as `NA`.** Rows outside the span of the series;
+#' months the series itself records as `NA`, because the source has no value
+#' for that meeting (see [mp_shock()]); columns that are not shocks
+#' (`shadow_rate` and `effr` in [wu_xia], `rate_chg` in [beckers_au] and the
+#' running totals from [mp_cumulate()]); and every column already in
+#' `target`.
+#'
+#' @return `target`, with its rows and their order unchanged, plus a `shock`
+#'   column and any other numeric columns of the series under their own names.
+#'   If `target` already has a column of that name, the new one is prefixed
+#'   with the series name, for example `gss_target_shock`.
 #'
 #' @examples
 #' panel <- data.frame(
@@ -25,6 +42,9 @@
 #' )
 #' aligned <- mp_align(mp_shock("nakamura_steinsson"), panel)
 #' head(aligned)
+#'
+#' # A second series does not overwrite the first
+#' mp_align(mp_shock("bauer_swanson"), aligned)
 #'
 #' @export
 mp_align <- function(shock, target, by = "date", fill_zero = FALSE) {
@@ -37,25 +57,53 @@ mp_align <- function(shock, target, by = "date", fill_zero = FALSE) {
   if (!by %in% names(target)) {
     cli::cli_abort("Column {.val {by}} not found in {.arg target}.")
   }
+  if (nrow(shock) == 0L) {
+    cli::cli_abort("{.arg shock} has no rows.")
+  }
   target[[by]] <- validate_date(target[[by]], by)
 
-  shock_df <- as.data.frame(shock)
-  shock_df[[by]] <- shock_df$date
-  if (by != "date") shock_df$date <- NULL
-  shock_df$series <- NULL
-
-  out <- merge(target, shock_df, by = by, all.x = TRUE, sort = FALSE)
-  out <- out[order(out[[by]]), , drop = FALSE]
-  row.names(out) <- NULL
-
-  if (isTRUE(fill_zero)) {
-    new_cols <- setdiff(names(out), names(target))
-    for (col in new_cols) {
-      if (is.numeric(out[[col]])) {
-        out[[col]][is.na(out[[col]])] <- 0
-      }
-    }
+  month_id <- function(x) {
+    x <- as.POSIXlt(x)
+    12L * x$year + x$mon
+  }
+  shock_month <- month_id(shock$date)
+  target_month <- month_id(target[[by]])
+  if (anyDuplicated(shock_month)) {
+    cli::cli_abort("{.arg shock} must have one row per month.")
   }
 
-  out
+  row <- match(target_month, shock_month)
+  if (length(row) > 0L && all(is.na(row))) {
+    cli::cli_warn(c(
+      "No row of {.arg target} matches a month in {.arg shock}.",
+      "i" = "The series has observations from {min(shock$date)} to {max(shock$date)}.",
+      "i" = "Quarterly series are dated by the first month of the quarter."
+    ))
+  }
+
+  # A quarterly observation covers three months, so the span of the series
+  # runs past the month of its last row
+  step <- if (length(shock_month) > 1L) min(diff(sort(shock_month))) else 1L
+  gap <- is.na(row) & !is.na(target_month) &
+    target_month >= min(shock_month) &
+    target_month <= max(shock_month) + step - 1L
+
+  cols <- setdiff(names(shock), c("date", "series"))
+  new_names <- cols
+  clash <- cols %in% names(target)
+  prefix <- attr(shock, "series") %||% shock$series[1L]
+  new_names[clash] <- paste0(prefix, "_", cols[clash])
+  new_names <- make.unique(c(names(target), new_names), sep = "_")
+  new_names <- new_names[-seq_along(target)]
+
+  not_shocks <- c(.mp_level_cols, "rate_chg")
+  for (i in seq_along(cols)) {
+    value <- shock[[cols[i]]][row]
+    if (isTRUE(fill_zero) && is.numeric(value) && !cols[i] %in% not_shocks) {
+      value[gap] <- 0
+    }
+    target[[new_names[i]]] <- value
+  }
+
+  target
 }

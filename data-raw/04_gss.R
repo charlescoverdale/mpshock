@@ -20,7 +20,9 @@
 #   original GSS 2005 "path" factor capturing forward-guidance surprises)
 #
 # Both are returned at monthly frequency by summing event-level values
-# within each calendar month (zero in months with no FOMC meeting).
+# within each calendar month (zero in months with no FOMC announcement).
+# Swanson scales the factors to standard deviations, not percentage points:
+# the target factor has standard deviation 1 from 1991-07 to 2008-12.
 
 library(readxl)
 
@@ -38,7 +40,14 @@ d$ffr <- as.numeric(d$ffr)
 d$fg  <- as.numeric(d$fg)
 d <- d[!is.na(d$date), c("date", "ffr", "fg"), drop = FALSE]
 
-# Aggregate to monthly: sum within calendar month; zero if no meeting
+stopifnot(abs(sd(d$ffr[d$date < as.Date("2009-01-01")]) - 1) < 1e-4)
+
+# The FOMC also met and issued statements on 17 September 2001 and 9 May 2010.
+# The file has no row for either, and neither month has another meeting.
+no_value <- as.Date(c("2001-09-01", "2010-05-01"))
+stopifnot(!format(d$date, "%Y-%m") %in% format(no_value, "%Y-%m"))
+
+# Aggregate to monthly: sum within calendar month; zero if no announcement
 monthly_span <- seq(
   as.Date(format(min(d$date), "%Y-%m-01")),
   as.Date(format(max(d$date), "%Y-%m-01")),
@@ -51,6 +60,7 @@ agg_fg  <- aggregate(fg  ~ month_start, data = d, FUN = sum, na.rm = TRUE)
 
 build_one <- function(series_id, values_df, value_col) {
   out <- data.frame(date = monthly_span, shock = 0, stringsAsFactors = FALSE)
+  out$shock[out$date %in% no_value] <- NA_real_
   m <- match(values_df$month_start, out$date)
   out$shock[m] <- values_df[[value_col]]
   out$series <- series_id
@@ -58,11 +68,11 @@ build_one <- function(series_id, values_df, value_col) {
   class(out) <- c("mp_shock", "data.frame")
   attr(out, "series") <- series_id
   attr(out, "frequency") <- "monthly"
-  attr(out, "units") <- "percentage points"
+  attr(out, "units") <- "standard deviations"
   attr(out, "source_doi") <- "10.1016/j.jmoneco.2020.09.003"
   attr(out, "source_url") <- "https://sites.socsci.uci.edu/~swanson2/"
   attr(out, "license") <- "Academic research data; cite Swanson (2021)"
-  attr(out, "downloaded") <- Sys.Date()
+  attr(out, "downloaded") <- as.Date("2026-04-18") # date of the workbook
   out
 }
 

@@ -8,7 +8,7 @@
 A data frame with columns:
 \describe{
 \item{date}{\code{Date}. First day of the observation month.}
-\item{shock}{\code{numeric}. GSS target factor, percentage points.}
+\item{shock}{\code{numeric}. GSS target factor, standard deviations.}
 \item{series}{\code{character}. Series identifier \code{"gss_target"}.}
 }
 }
@@ -29,9 +29,13 @@ The Federal Funds Rate factor from Swanson's (2021) three-factor
 decomposition of high-frequency FOMC surprises, the direct extension
 of the original "target" factor in Gurkaynak, Sack, and Swanson (2005).
 Event-level factor values are summed within calendar months; months
-with no scheduled FOMC meeting are coded as zero.
+with no FOMC announcement are coded as zero.
 }
 \details{
+\strong{Units.} Swanson scales the factors to standard deviations, not
+percentage points. A value of 1 is one standard deviation of the target
+factor over the meetings from July 1991 to December 2008.
+
 \strong{Identification.} Swanson (2021) computes the first three principal
 components of high-frequency futures surprises, then rotates them by
 (i) zero loading of factor 3 on the current-month fed-funds-rate
@@ -49,8 +53,9 @@ announcements are absorbed by a distinct LSAP factor (not bundled
 in v0.1.0; see Swanson's website for the full three-factor panel).
 
 \strong{Monthly aggregation.} Event-level factors are summed within
-calendar months. Months with no scheduled FOMC meeting are coded 0.
-Users who want to distinguish "no news" from "news = 0" should recode
+calendar months. Months with no FOMC announcement are coded 0. September
+2001 and May 2010 are \code{NA}: the FOMC met and issued a statement, but
+Swanson's file has no row for it. Users who want to distinguish "no news" from "news = 0" should recode
 no-meeting months as \code{NA} before estimation (Bu, Rogers, and Wu 2021,
 \emph{Journal of Monetary Economics} 118).
 }

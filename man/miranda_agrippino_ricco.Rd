@@ -29,7 +29,7 @@ miranda_agrippino_ricco
 \description{
 The informationally-robust monetary policy shock from Miranda-
 Agrippino and Ricco (2021), constructed as the component of FF4
-(fourth Eurodollar futures) high-frequency surprises orthogonal to
+(fourth federal funds futures) high-frequency surprises orthogonal to
 the Fed's Greenbook information set. Isolates exogenous policy moves
 from shifts in the central bank's private information about the
 economy. Monthly US series from the Degasperi and Ricco maintained

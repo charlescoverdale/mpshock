@@ -3,18 +3,13 @@
 # from the source data. A failure here indicates either upstream data
 # change or a build-script regression.
 
-test_that("NS has a large 2008 shock from the intermeeting cut episodes", {
+test_that("the largest NS shock of 2008 is the 30 January meeting", {
   ns <- mp_shock("nakamura_steinsson",
                  start = "2008-01-01", end = "2008-12-31")
-  # Jan 2008, March 2008, and Oct 2008 saw inter-meeting or unusually
-  # large FOMC moves; at least one of these months should host the
-  # biggest absolute 2008 shock in the sample.
-  biggest_month <- format(ns$date[which.max(abs(ns$shock))], "%Y-%m")
-  expect_true(biggest_month %in% c("2008-01", "2008-03", "2008-10", "2008-12"),
-              info = paste("biggest 2008 NS month:", biggest_month))
-  # And the biggest absolute shock is non-trivial (> 5 bp on the
-  # one-year-yield scale).
-  expect_gt(max(abs(ns$shock)), 0.05)
+  # The baseline sample stops in June 2008 and leaves out unscheduled cuts
+  expect_equal(format(ns$date[which.max(abs(ns$shock))], "%Y-%m"), "2008-01")
+  # Non-trivial: more than 5 bp on the one-year-yield scale
+  expect_gt(max(abs(ns$shock), na.rm = TRUE), 0.05)
 })
 
 test_that("Wu-Xia shadow rate hits its historic trough in 2014", {
@@ -52,7 +47,7 @@ test_that("NS and Bauer-Swanson agree on the broad shape of the shock series", {
                  by = "date", suffixes = c("_ns", "_bs"))
   r <- cor(panel$shock_ns, panel$shock_bs, use = "pairwise.complete.obs")
   # Low but positive correlation across alternative identification
-  # strategies is the expected pattern (Aeberhardt et al. 2024 FEDS
+  # strategies is the expected pattern (Brennan et al. 2024 FEDS
   # cross-series comparison).
   expect_gt(r, 0.25)
   expect_lt(r, 0.95)
@@ -85,8 +80,8 @@ test_that("GSS target and path come from the same event-level source", {
   expect_identical(gt$date, gp$date)
   # The two factors are rotations of the same PC decomposition; they
   # should not be identical but should both have non-trivial variance.
-  expect_gt(sd(gt$shock), 0.001)
-  expect_gt(sd(gp$shock), 0.001)
+  expect_gt(sd(gt$shock, na.rm = TRUE), 0.001)
+  expect_gt(sd(gp$shock, na.rm = TRUE), 0.001)
   expect_false(isTRUE(all.equal(gt$shock, gp$shock)))
 })
 

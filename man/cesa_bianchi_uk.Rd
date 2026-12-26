@@ -24,16 +24,17 @@ cesa_bianchi_uk
 }
 \description{
 High-frequency monetary policy surprise for the United Kingdom,
-constructed from tight-window changes in the three-month sterling
-interbank rate around Bank of England MPC announcements. Kuttner-style
+constructed from tight-window changes in three-month sterling futures
+around Bank of England MPC announcements. Kuttner-style
 identification adapted for the UK. Monthly frequency.
 }
 \details{
-\strong{Identification.} Surprises are extracted as the change in the
-three-month sterling interbank rate in a 60-minute window around each
-MPC announcement, isolating the unexpected component of the policy
-decision. Event-level values are aggregated to monthly by summation;
-months with no MPC meeting are coded zero.
+\strong{Identification.} Surprises are extracted as the change in the rate
+implied by three-month sterling futures in a 30-minute window around
+each MPC announcement, isolating the unexpected component of the policy
+decision. The authors publish the series monthly, and the zeros in it are
+theirs. One is October 2008, when the MPC cut Bank Rate at an unscheduled
+meeting on 8 October.
 
 \strong{Superseded.} For the same identification strategy with a richer
 asset-price menu and ongoing maintenance, use \link{ukmpd}. The CTV series

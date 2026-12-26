@@ -51,6 +51,12 @@ orthogonalisation choices yield different residuals. If the Fed has
 any informational advantage, the orthogonalisation throws it away by
 construction.
 
+\strong{March to December 2020.} The notes in the source workbook recommend
+leaving these months out, or using the raw MPS (\code{mps_raw}) for them,
+because the regression that produces MPS_ORTH excludes them. The
+workbook's monthly sheet still has MPS_ORTH values there, and \code{shock}
+carries them unchanged.
+
 \strong{Vintage.} Bundled from the FRBSF-maintained update covering through
 December 2023. For a frozen vintage, download directly from the source
 URL in \code{\link[=mp_source]{mp_source()}}.

@@ -6,15 +6,18 @@
 #' @return A data frame with one row per series and columns:
 #' * `series`: identifier used with [mp_shock()].
 #' * `author`: short author string, e.g. "Nakamura and Steinsson (2018)".
-#' * `country`: ISO country code or "EA" for Euro area.
-#' * `frequency`: `"monthly"`, `"quarterly"`, or `"event"`.
-#' * `type`: `"shock"` for identified monetary policy shocks,
-#'   `"shadow_rate"` for shadow-rate stance measures, `"surprise"` for
-#'   high-frequency event-window surprises.
+#' * `country`: `"US"`, `"UK"` or `"AU"`.
+#' * `frequency`: `"monthly"` or `"quarterly"`.
+#' * `type`: `"shock"` for high-frequency monetary policy shocks and
+#'   surprises, `"information"` for the central bank information shock,
+#'   `"narrative"` for shocks measured against the central bank's own
+#'   forecasts, `"shadow_rate"` for shadow-rate stance measures.
 #' * `start`, `end`: coverage span as `Date`: the first and last month
 #'   with a non-missing `shock`. Extra columns can reach further back (the
 #'   `effr` column of [wu_xia] starts in 1960).
-#' * `n`: number of non-missing shock observations in that span.
+#' * `n`: number of non-missing shock observations in that span. It is
+#'   smaller than the number of months where the source has no value for a
+#'   meeting (see [mp_shock()]).
 #' * `doi`: DOI of the source paper.
 #' * `source_url`: canonical URL for the published series.
 #' * `description`: short prose description.

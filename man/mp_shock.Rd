@@ -11,7 +11,8 @@ mp_shock(series, start = NULL, end = NULL)
 available series.}
 
 \item{start, end}{Optional \code{Date} or character (YYYY-MM-DD) filters on
-the returned series. If \code{NULL}, returns the full bundled span.}
+the returned series. If \code{NULL}, returns the full bundled span. Text
+that puts the day or month first is an error.}
 }
 \value{
 A data frame with class \code{c("mp_shock", "data.frame")} and
@@ -27,7 +28,9 @@ and scaling conventions).
 Some series carry additional columns. \link{bauer_swanson} returns
 \code{mps_raw} alongside \code{shock} (the orthogonalised surprise);
 \link{miranda_agrippino_ricco} returns \code{info}; \link{wu_xia} returns
-\code{shadow_rate} and \code{effr}.
+\code{shadow_rate} and \code{effr}; \link{ukmpd} returns \code{path} and \code{qe};
+\link{hambur_haque_au} returns \code{action}, \code{path} and \code{term_premium};
+\link{beckers_au} returns \code{bt} and \code{rate_chg}.
 }
 \description{
 Loads a named shock series bundled with the package as a tidy data frame
@@ -38,9 +41,18 @@ with class \code{mp_shock}. Optionally filters by date range.
 \link{bauer_swanson}, \link{gss_target}, \link{gss_path}, \link{jarocinski_karadi_mp},
 \link{jarocinski_karadi_cbi}, \link{miranda_agrippino_ricco}) are bundled at
 monthly frequency by summing FOMC-event-level surprises within each
-calendar month. Months with no scheduled FOMC meeting are coded zero,
-matching the convention in Gertler and Karadi (2015) and the authors'
-own maintained releases.
+calendar month. Months with no FOMC announcement are coded zero, as in
+the monthly files that Jarocinski and Karadi publish. Gertler and Karadi
+(2015) do something different: they spread each surprise over the
+following month according to the day of the meeting, then average within
+the month.
+
+\strong{Missing meetings.} Zero means that there was no announcement in the
+month. \code{NA} means that there was one but the source has no value for it.
+\link{nakamura_steinsson}, \link{gss_target}, \link{gss_path}, \link{ukmpd} and
+\link{hambur_haque_au} have such months; each help page lists them. The other
+monthly series are published by their authors as monthly files, and any
+zeros in them are the authors' own.
 
 Bu, Rogers, and Wu (2021, \emph{Journal of Monetary Economics} 118) argue
 that no-meeting months should be coded \code{NA} rather than zero when
@@ -49,9 +61,9 @@ variance in weak-instrument F-statistics. \code{mpshock} does not apply
 this adjustment; recode after loading if needed.
 
 \strong{Scaling.} Units differ across series. \link{nakamura_steinsson} is
-rescaled to one-year nominal Treasury-yield equivalents;
-\link{bauer_swanson} and most others are in raw percentage-point
-surprises. See each series' help file.
+rescaled to one-year nominal Treasury-yield equivalents; \link{gss_target}
+and \link{gss_path} are in standard deviations; \link{bauer_swanson} and most
+others are in percentage points. See each series' help file.
 }
 \examples{
 ns <- mp_shock("nakamura_steinsson")

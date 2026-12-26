@@ -14,7 +14,8 @@
 # around Bank of England MPC announcements. Factors are: Target (current
 # Bank Rate surprise), Path (short-term forward-rate guidance), and QE
 # (long-end asset-purchase effect). Event-level factors are aggregated to
-# monthly by summation; months with no MPC meeting are coded zero.
+# monthly by summation; months with no MPC announcement are coded zero, and
+# months whose only announcement has no data in the workbook are NA.
 
 library(readxl)
 
@@ -56,6 +57,15 @@ out <- data.frame(
 out$shock[match(agg_target$month_start, out$date)] <- agg_target$Target
 out$path[match(agg_path$month_start,   out$date)]  <- agg_path$Path
 out$qe[match(agg_qe$month_start,       out$date)]  <- agg_qe$QE
+
+# The workbook's readme sheet lists MPC announcements it has no data for:
+# 9 July 1998, 8 March 2001, 10 April 2003, 11 March 2020 and the May, August
+# and November 2020 announcements. March 2020 has two others, so it keeps
+# their sum; the rest have no other announcement in the month.
+no_value <- as.Date(c("1998-07-01", "2001-03-01", "2003-04-01",
+                      "2020-05-01", "2020-08-01", "2020-11-01"))
+stopifnot(!no_value %in% mpc$month_start)
+out[out$date %in% no_value, c("shock", "path", "qe")] <- NA_real_
 out$series <- "ukmpd"
 
 class(out) <- c("mp_shock", "data.frame")
@@ -65,7 +75,7 @@ attr(out, "units") <- "percentage points"
 attr(out, "source_doi") <- "10.1016/j.jmoneco.2024.103645"
 attr(out, "source_url") <- "https://www.bankofengland.co.uk/working-paper/2023/measuring-monetary-policy-in-the-uk-ukmpd"
 attr(out, "license") <- "Bank of England staff working paper supplement"
-attr(out, "downloaded") <- Sys.Date()
+attr(out, "downloaded") <- as.Date("2026-12-19") # date of the workbook
 
 ukmpd <- out
 

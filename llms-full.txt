@@ -17,7 +17,7 @@ function with its signature, arguments, return value, and example.
 
 **Align a shock series to a target data frame by date**
 
-Left-joins a shock series onto a target data frame by its date column. Non-matching target rows receive `NA` in the shock column. Use this to line a shock series up with a macro panel before running impulse responses or local projections.
+Left-joins a shock series onto a target data frame by the month of its date column, so a panel dated at the end of the month lines up as well as one dated at the start. Target rows with no match receive `NA` in the shock column. Use this to line a shock series up with a macro panel before running impulse responses or local projections.
 
 **Usage**
 
@@ -29,12 +29,12 @@ mp_align(shock, target, by = "date", fill_zero = FALSE)
 
 - `shock`: An `mp_shock` object from `mp_shock()`.
 - `target`: A data frame containing a date column.
-- `by`: Character(1). The name of the date column in `target`. Defaults to `"date"`.
-- `fill_zero`: Logical(1). If `TRUE`, non-matching target rows get `0` in the shock column instead of `NA`. Useful when the target is a complete monthly panel and missing shocks should be treated as zero-surprise months. Defaults to `FALSE`.
+- `by`: Character(1). The name of the date column in `target`: a `Date`, a date-time, or text in YYYY-MM-DD format. Defaults to `"date"`.
+- `fill_zero`: Logical(1). If `TRUE`, target rows that fall inside the span of the series but have no observation get `0` in the shock columns instead of `NA`. This happens when you join a quarterly series to a monthly panel, or have dropped months from the series. Defaults to `FALSE`. See Details for what is never filled.
 
 **Returns**
 
-A data frame with the same rows as `target` plus a `shock` column (and any other numeric columns from the shock series, prefixed with the series name).
+`target`, with its rows and their order unchanged, plus a `shock` column and any other numeric columns of the series under their own names. If `target` already has a column of that name, the new one is prefixed with the series name, for example `gss_target_shock`.
 
 **Example**
 
@@ -45,6 +45,9 @@ panel <- data.frame(
 )
 aligned <- mp_align(mp_shock("nakamura_steinsson"), panel)
 head(aligned)
+
+# A second series does not overwrite the first
+mp_align(mp_shock("bauer_swanson"), aligned)
 ```
 
 ---
@@ -100,11 +103,11 @@ A data frame with one row per series and columns:
 
 - `series`: identifier used with `mp_shock()`.
 - `author`: short author string, e.g. "Nakamura and Steinsson (2018)".
-- `country`: ISO country code or "EA" for Euro area.
-- `frequency`: `"monthly"`, `"quarterly"`, or `"event"`.
-- `type`: `"shock"` for identified monetary policy shocks, `"shadow_rate"` for shadow-rate stance measures, `"surprise"` for high-frequency event-window surprises.
+- `country`: `"US"`, `"UK"` or `"AU"`.
+- `frequency`: `"monthly"` or `"quarterly"`.
+- `type`: `"shock"` for high-frequency monetary policy shocks and surprises, `"information"` for the central bank information shock, `"narrative"` for shocks measured against the central bank's own forecasts, `"shadow_rate"` for shadow-rate stance measures.
 - `start`, `end`: coverage span as `Date`: the first and last month with a non-missing `shock`. Extra columns can reach further back (the `effr` column of wu_xia starts in 1960).
-- `n`: number of non-missing shock observations in that span.
+- `n`: number of non-missing shock observations in that span. It is smaller than the number of months where the source has no value for a meeting (see `mp_shock()`).
 - `doi`: DOI of the source paper.
 - `source_url`: canonical URL for the published series.
 - `description`: short prose description.
@@ -132,7 +135,7 @@ mp_shock(series, start = NULL, end = NULL)
 **Arguments**
 
 - `series`: Character(1). Name of the series. See `mp_list()` for available series.
-- `start, end`: Optional `Date` or character (YYYY-MM-DD) filters on the returned series. If `NULL`, returns the full bundled span.
+- `start, end`: Optional `Date` or character (YYYY-MM-DD) filters on the returned series. If `NULL`, returns the full bundled span. Text that puts the day or month first is an error.
 
 **Returns**
 
@@ -142,7 +145,7 @@ A data frame with class `c("mp_shock", "data.frame")` and columns:
 - `shock`: `numeric`, the shock value in the units published by the source (see `mp_source()` and the per-series help files for units and scaling conventions).
 - `series`: `character`, the series identifier.
 
-Some series carry additional columns. bauer_swanson returns `mps_raw` alongside `shock` (the orthogonalised surprise); miranda_agrippino_ricco returns `info`; wu_xia returns `shadow_rate` and `effr`.
+Some series carry additional columns. bauer_swanson returns `mps_raw` alongside `shock` (the orthogonalised surprise); miranda_agrippino_ricco returns `info`; wu_xia returns `shadow_rate` and `effr`; ukmpd returns `path` and `qe`; hambur_haque_au returns `action`, `path` and `term_premium`; beckers_au returns `bt` and `rate_chg`.
 
 **Example**
 
@@ -200,7 +203,7 @@ mp_to_quarterly(shock, method = c("sum", "mean", "end"))
 **Arguments**
 
 - `shock`: An `mp_shock` object from `mp_shock()` at monthly frequency.
-- `method`: Character(1). One of `"sum"` (the default, usual choice for additive shocks), `"mean"` (arithmetic mean of months in the quarter), or `"end"` (last month's value, useful for stock-like measures such as shadow rates).
+- `method`: Character(1). How to aggregate the shock columns. One of `"sum"` (the default, usual choice for additive shocks), `"mean"` (arithmetic mean of months in the quarter), or `"end"` (last month's value). Interest rate levels are averaged whatever the method.
 
 **Returns**
 

@@ -4,23 +4,33 @@
 #' of three aggregation methods.
 #'
 #' @param shock An `mp_shock` object from [mp_shock()] at monthly frequency.
-#' @param method Character(1). One of `"sum"` (the default, usual choice
-#'   for additive shocks), `"mean"` (arithmetic mean of months in the
-#'   quarter), or `"end"` (last month's value, useful for stock-like
-#'   measures such as shadow rates).
+#' @param method Character(1). How to aggregate the shock columns. One of
+#'   `"sum"` (the default, usual choice for additive shocks), `"mean"`
+#'   (arithmetic mean of months in the quarter), or `"end"` (last month's
+#'   value). Interest rate levels are averaged whatever the method.
 #'
 #' @details
 #' **Method selection.** For identified shocks ([nakamura_steinsson],
 #' [bauer_swanson], [jarocinski_karadi_mp], [miranda_agrippino_ricco]),
 #' `"sum"` is the standard choice because the underlying objects are
-#' additive surprises at FOMC events. For the shadow rate ([wu_xia]),
-#' `"end"` returns end-of-quarter stance and matches the convention used
-#' in most zero-lower-bound regressions. `"mean"` is appropriate when
-#' the dependent variable is itself a quarterly-average interest rate.
+#' additive surprises at FOMC events. `"mean"` is appropriate when the
+#' dependent variable is itself a quarterly-average interest rate.
 #'
-#' **NA handling.** Missing monthly values are dropped within each
-#' quarter before aggregation. If a whole quarter is missing, the result
-#' is zero under `"sum"` / `"mean"` and `NA` under `"end"`.
+#' **Levels.** `method` applies to shocks. Columns that hold a level, which
+#' are `shadow_rate` and `effr` in [wu_xia] and the running totals from
+#' [mp_cumulate()], are averaged over the quarter whatever the method,
+#' because a sum of three interest rates is not an interest rate. For the
+#' end-of-quarter shadow rate, keep the March, June, September and December
+#' rows of the monthly series.
+#'
+#' **NA handling.** A quarter is `NA` if any of its months is `NA` (under
+#' `"end"`, if its last month is). `NA` in a shock marks a meeting with no
+#' value at source (see [mp_shock()]), so the quarter's total is not known: the
+#' [nakamura_steinsson] shock is `NA` from 2008 Q3 to 2009 Q2, for example.
+#' To add up the observed months instead, set the missing months to zero
+#' first. Months before the start or after the end of the series are not
+#' counted as missing, so the first and last quarters may cover fewer than
+#' three months.
 #'
 #' @return A data frame with one row per quarter, containing a `date`
 #'   column set to the first day of the quarter, the aggregated `shock`
@@ -54,15 +64,22 @@ mp_to_quarterly <- function(shock, method = c("sum", "mean", "end")) {
     )
   )
 
-  out <- stats::aggregate(
-    shock[, numeric_cols, drop = FALSE],
-    by = list(date = quarter_start),
-    FUN = switch(method,
-      sum  = function(x) sum(x, na.rm = TRUE),
-      mean = function(x) mean(x, na.rm = TRUE),
-      end  = function(x) if (length(x) == 0L) NA_real_ else x[length(x)]
-    )
-  )
+  # Sort by date so that "end" picks the last month, not the last row
+  monthly <- as.data.frame(shock)[order(shock$date), , drop = FALSE]
+  quarter_start <- sort(quarter_start)
+  aggregate_cols <- function(cols, fun) {
+    stats::aggregate(monthly[, cols, drop = FALSE],
+                     by = list(date = quarter_start), FUN = fun)
+  }
+  out <- aggregate_cols(numeric_cols, switch(method,
+    sum  = sum,
+    mean = mean,
+    end  = function(x) x[length(x)]
+  ))
+  level_cols <- intersect(numeric_cols, .mp_level_cols)
+  if (length(level_cols) > 0L) {
+    out[level_cols] <- aggregate_cols(level_cols, mean)[level_cols]
+  }
   out$series <- attr(shock, "series") %||% shock$series[1L]
   out <- out[, c("date", numeric_cols, "series"), drop = FALSE]
   row.names(out) <- NULL

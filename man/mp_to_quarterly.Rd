@@ -9,10 +9,10 @@ mp_to_quarterly(shock, method = c("sum", "mean", "end"))
 \arguments{
 \item{shock}{An \code{mp_shock} object from \code{\link[=mp_shock]{mp_shock()}} at monthly frequency.}
 
-\item{method}{Character(1). One of \code{"sum"} (the default, usual choice
-for additive shocks), \code{"mean"} (arithmetic mean of months in the
-quarter), or \code{"end"} (last month's value, useful for stock-like
-measures such as shadow rates).}
+\item{method}{Character(1). How to aggregate the shock columns. One of
+\code{"sum"} (the default, usual choice for additive shocks), \code{"mean"}
+(arithmetic mean of months in the quarter), or \code{"end"} (last month's
+value). Interest rate levels are averaged whatever the method.}
 }
 \value{
 A data frame with one row per quarter, containing a \code{date}
@@ -27,14 +27,24 @@ of three aggregation methods.
 \strong{Method selection.} For identified shocks (\link{nakamura_steinsson},
 \link{bauer_swanson}, \link{jarocinski_karadi_mp}, \link{miranda_agrippino_ricco}),
 \code{"sum"} is the standard choice because the underlying objects are
-additive surprises at FOMC events. For the shadow rate (\link{wu_xia}),
-\code{"end"} returns end-of-quarter stance and matches the convention used
-in most zero-lower-bound regressions. \code{"mean"} is appropriate when
-the dependent variable is itself a quarterly-average interest rate.
+additive surprises at FOMC events. \code{"mean"} is appropriate when the
+dependent variable is itself a quarterly-average interest rate.
 
-\strong{NA handling.} Missing monthly values are dropped within each
-quarter before aggregation. If a whole quarter is missing, the result
-is zero under \code{"sum"} / \code{"mean"} and \code{NA} under \code{"end"}.
+\strong{Levels.} \code{method} applies to shocks. Columns that hold a level, which
+are \code{shadow_rate} and \code{effr} in \link{wu_xia} and the running totals from
+\code{\link[=mp_cumulate]{mp_cumulate()}}, are averaged over the quarter whatever the method,
+because a sum of three interest rates is not an interest rate. For the
+end-of-quarter shadow rate, keep the March, June, September and December
+rows of the monthly series.
+
+\strong{NA handling.} A quarter is \code{NA} if any of its months is \code{NA} (under
+\code{"end"}, if its last month is). \code{NA} in a shock marks a meeting with no
+value at source (see \code{\link[=mp_shock]{mp_shock()}}), so the quarter's total is not known: the
+\link{nakamura_steinsson} shock is \code{NA} from 2008 Q3 to 2009 Q2, for example.
+To add up the observed months instead, set the missing months to zero
+first. Months before the start or after the end of the series are not
+counted as missing, so the first and last quarters may cover fewer than
+three months.
 }
 \examples{
 ns_q <- mp_to_quarterly(mp_shock("nakamura_steinsson"), method = "sum")

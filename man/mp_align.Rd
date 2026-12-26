@@ -11,24 +11,41 @@ mp_align(shock, target, by = "date", fill_zero = FALSE)
 
 \item{target}{A data frame containing a date column.}
 
-\item{by}{Character(1). The name of the date column in \code{target}.
-Defaults to \code{"date"}.}
+\item{by}{Character(1). The name of the date column in \code{target}: a
+\code{Date}, a date-time, or text in YYYY-MM-DD format. Defaults to
+\code{"date"}.}
 
-\item{fill_zero}{Logical(1). If \code{TRUE}, non-matching target rows get
-\code{0} in the shock column instead of \code{NA}. Useful when the target is a
-complete monthly panel and missing shocks should be treated as
-zero-surprise months. Defaults to \code{FALSE}.}
+\item{fill_zero}{Logical(1). If \code{TRUE}, target rows that fall inside the
+span of the series but have no observation get \code{0} in the shock columns
+instead of \code{NA}. This happens when you join a quarterly series to a
+monthly panel, or have dropped months from the series. Defaults to
+\code{FALSE}. See Details for what is never filled.}
 }
 \value{
-A data frame with the same rows as \code{target} plus a \code{shock}
-column (and any other numeric columns from the shock series, prefixed
-with the series name).
+\code{target}, with its rows and their order unchanged, plus a \code{shock}
+column and any other numeric columns of the series under their own names.
+If \code{target} already has a column of that name, the new one is prefixed
+with the series name, for example \code{gss_target_shock}.
 }
 \description{
-Left-joins a shock series onto a target data frame by its date column.
-Non-matching target rows receive \code{NA} in the shock column. Use this to
-line a shock series up with a macro panel before running impulse
-responses or local projections.
+Left-joins a shock series onto a target data frame by the month of its
+date column, so a panel dated at the end of the month lines up as well
+as one dated at the start. Target rows with no match receive \code{NA} in the
+shock column. Use this to line a shock series up with a macro panel
+before running impulse responses or local projections.
+}
+\details{
+\strong{Matching.} Every target row in a month gets that month's value.
+\link{beckers_au} and the output of \code{\link[=mp_to_quarterly]{mp_to_quarterly()}} are dated by the first
+month of the quarter, so date a quarterly panel the same way. If no
+target row matches, the function warns.
+
+\strong{What \code{fill_zero} leaves as \code{NA}.} Rows outside the span of the series;
+months the series itself records as \code{NA}, because the source has no value
+for that meeting (see \code{\link[=mp_shock]{mp_shock()}}); columns that are not shocks
+(\code{shadow_rate} and \code{effr} in \link{wu_xia}, \code{rate_chg} in \link{beckers_au} and the
+running totals from \code{\link[=mp_cumulate]{mp_cumulate()}}); and every column already in
+\code{target}.
 }
 \examples{
 panel <- data.frame(
@@ -37,5 +54,8 @@ panel <- data.frame(
 )
 aligned <- mp_align(mp_shock("nakamura_steinsson"), panel)
 head(aligned)
+
+# A second series does not overwrite the first
+mp_align(mp_shock("bauer_swanson"), aligned)
 
 }

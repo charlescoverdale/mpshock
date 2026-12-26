@@ -11,15 +11,18 @@ A data frame with one row per series and columns:
 \itemize{
 \item \code{series}: identifier used with \code{\link[=mp_shock]{mp_shock()}}.
 \item \code{author}: short author string, e.g. "Nakamura and Steinsson (2018)".
-\item \code{country}: ISO country code or "EA" for Euro area.
-\item \code{frequency}: \code{"monthly"}, \code{"quarterly"}, or \code{"event"}.
-\item \code{type}: \code{"shock"} for identified monetary policy shocks,
-\code{"shadow_rate"} for shadow-rate stance measures, \code{"surprise"} for
-high-frequency event-window surprises.
+\item \code{country}: \code{"US"}, \code{"UK"} or \code{"AU"}.
+\item \code{frequency}: \code{"monthly"} or \code{"quarterly"}.
+\item \code{type}: \code{"shock"} for high-frequency monetary policy shocks and
+surprises, \code{"information"} for the central bank information shock,
+\code{"narrative"} for shocks measured against the central bank's own
+forecasts, \code{"shadow_rate"} for shadow-rate stance measures.
 \item \code{start}, \code{end}: coverage span as \code{Date}: the first and last month
 with a non-missing \code{shock}. Extra columns can reach further back (the
 \code{effr} column of \link{wu_xia} starts in 1960).
-\item \code{n}: number of non-missing shock observations in that span.
+\item \code{n}: number of non-missing shock observations in that span. It is
+smaller than the number of months where the source has no value for a
+meeting (see \code{\link[=mp_shock]{mp_shock()}}).
 \item \code{doi}: DOI of the source paper.
 \item \code{source_url}: canonical URL for the published series.
 \item \code{description}: short prose description.

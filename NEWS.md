@@ -1,5 +1,93 @@
 # mpshock (development version)
 
+## Bug fixes
+
+These came from an audit of every exported function and every bundled series
+against the authors' own files. Three series held wrong values, signs or
+dates: `nakamura_steinsson`, `hambur_haque_au` and `beckers_au`. Rerun any
+work that used them.
+
+* `nakamura_steinsson` is now the policy news shock that Nakamura and
+  Steinsson publish, measured over 30 minutes. It held their one-day-window
+  version. **Results change** at every meeting: March 2008 was 0.2044 and is
+  now 0.0381. The two versions correlate at 0.81 and have opposite signs at
+  19 of the 106 meetings.
+
+* `hambur_haque_au` is now in percentage points with positive meaning
+  tightening, as its help page says. It held the authors' raw component
+  scores, on which a positive action or path value is an easing. **Results
+  change** in every column: the action shock for October 2008, when the RBA
+  cut by more than markets expected, was 7.90 and is now -0.58. The scale
+  factors come from Figure 5 of the paper and are listed on the help page.
+
+* `beckers_au` is dated by the first day of the quarter, as documented. It
+  was dated by the month of a Board meeting, so joining it to quarterly data
+  matched no rows. **Results change**: the first row was dated 1994-03-01
+  and is now 1994-01-01. The shocks are unchanged.
+
+* Meetings with no value at source are now `NA`. They were stored as zero,
+  which reads as "no surprise". **Results change** in 11 months of
+  `nakamura_steinsson` (eight of them from August 2008 to June 2009), 8 of
+  `hambur_haque_au`, 6 of `ukmpd`, and 2 each of `gss_target` and
+  `gss_path`. The help pages list them. `mp_list()` counts them out of `n`,
+  so `nakamura_steinsson` goes from 170 to 159.
+
+* `mp_to_quarterly()` returns `NA` for a quarter with a missing month under
+  `"sum"` and `"mean"`; it used to drop the month. **Results change**: the
+  `nakamura_steinsson` value for 2008 Q3 was 0 and is now `NA`.
+
+* `mp_to_quarterly()` averages interest rate levels whatever the method. The
+  default added them up. **Results change**: `effr` in `wu_xia` for 2019 Q4
+  was 4.69 and is now 1.56. `method = "end"` no longer returns the
+  end-of-quarter shadow rate; the help page says how to get it.
+
+* `mp_cumulate()` returns `NA` in a month whose shock is `NA`. The full sum
+  then carries on from the observed shocks; a rolling sum is `NA` while the
+  month is in its window. Both used to count the month as zero.
+
+* `mp_align()` matches on the month. A panel dated at the end of the month
+  got `NA` in every row, or zero with `fill_zero = TRUE`. **Results change**
+  for such panels: `bauer_swanson` on 2008-01-31 was `NA` and is now
+  -0.1428.
+  The function warns when nothing matches.
+
+* `mp_align(fill_zero = TRUE)` fills only gaps inside the span of the series,
+  and only in shock columns. It also wrote zeros before and after the series,
+  in the interest rate columns of `wu_xia`, and over missing values in your
+  own column if it was called `shock`.
+
+* `mp_align()` keeps the rows of your data in order. It sorted them by date.
+  A second series aligned to the same data arrives as, for example,
+  `gss_target_shock`; it used to rename both columns to `shock.x` and
+  `shock.y`. The help page said that extra columns always carry the series
+  name; they never did, and it now says so.
+
+* Dates given as text must put the year first. `start = "01/02/2008"` was
+  read as the year 1 and returned the whole series; it is now an error, as
+  are numbers and missing dates.
+
+* `gss_target` and `gss_path` are labelled as standard deviations, in the
+  help pages and the `units` attribute. They were labelled as percentage
+  points. The values are Swanson's own and have not changed.
+
+* `rate_chg` in `beckers_au` is documented as the change at one Board meeting
+  in the quarter, not over the whole quarter.
+
+* Corrected help pages: `nakamura_steinsson` leaves unscheduled meetings out;
+  `gss_path` varied less, not more, at the lower bound; `cesa_bianchi_uk`
+  uses three-month sterling futures in a 30-minute window;
+  `miranda_agrippino_ricco` starts from fed funds futures;
+  `jarocinski_karadi_mp` uses five interest rate surprises, not one; `ukmpd`
+  leaves press conferences out; the `hambur_haque_au` paper had the wrong
+  title; FEDS 2024-011 is by Brennan, Jacobson, Matthes and Walker; and
+  Gertler and Karadi (2015) do not code months without a meeting as zero.
+
+* The `source_doi` attribute of `bauer_swanson` points to the paper the
+  series comes from (10.1086/723574). `citation("mpshock")` gives the
+  installed version; it always said 0.1.0.
+
+## Other changes
+
 * `ukmpd` now runs to September 2026 (previously April 2026), rebuilt
   from the Bank of England's UKMPD workbook updated on 18 December 2026.
   It adds the June, July and September 2026 MPC announcements. The
@@ -14,7 +102,7 @@
   difference of the shadow rate, starts in February 1990, and that is what
   the 385 counts. `start` and `end` now span the months with a non-missing
   `shock`, the same rows `n` counts, so the three columns agree for every
-  series. Only `wu_xia` changes. The bundled data are unchanged, and
+  series. Only `wu_xia` is affected. Its data are unchanged, and
   `mp_shock("wu_xia")` still returns the full `effr` history.
 
 # mpshock 0.1.2
@@ -46,7 +134,7 @@ Data refresh. No code changes.
   (American Economic Review 113(3):664-700), which addresses the
   Fed-information-effect debate rather than the MPS_ORTH construction. Fixed in
   the package description, `inst/CITATION`, the series documentation, the
-  series metadata returned by `mp_series()`, and the README citation table.
+  series metadata returned by `mp_list()`, and the README citation table.
 
 * Added a URL-verification test covering the bundled DOIs, and advertised the
   pkgdown site in `DESCRIPTION`.

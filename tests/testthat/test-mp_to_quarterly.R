@@ -5,7 +5,7 @@ test_that("mp_to_quarterly returns quarter-start dates", {
 })
 
 test_that("quarterly sum equals sum of underlying monthly shocks", {
-  m <- mp_shock("nakamura_steinsson",
+  m <- mp_shock("bauer_swanson",
                 start = "2008-01-01", end = "2008-12-31")
   q <- mp_to_quarterly(m, method = "sum")
   expect_equal(nrow(q), 4L)
@@ -20,10 +20,13 @@ test_that("quarterly mean method gives sensible magnitudes", {
   expect_equal(q_mean$shock * 3, q_sum$shock, tolerance = 1e-8)
 })
 
-test_that("quarterly end method returns last monthly value in each quarter", {
+test_that("quarterly end method returns last monthly shock in each quarter", {
   wx <- mp_shock("wu_xia", start = "2010-01-01", end = "2010-06-30")
   q_end <- mp_to_quarterly(wx, method = "end")
   expect_equal(nrow(q_end), 2L)
+  expect_equal(q_end$shock,
+               wx$shock[wx$date %in% as.Date(c("2010-03-01", "2010-06-01"))])
+  # Levels are averaged whatever the method
   expect_equal(q_end$shadow_rate,
-               wx$shadow_rate[wx$date %in% as.Date(c("2010-03-01", "2010-06-01"))])
+               c(mean(wx$shadow_rate[1:3]), mean(wx$shadow_rate[4:6])))
 })

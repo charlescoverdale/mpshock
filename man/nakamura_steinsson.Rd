@@ -30,8 +30,8 @@ Each monthly observation is the sum of high-frequency FOMC-event
 surprises occurring within the month. The surprise at each FOMC
 announcement is the first principal component of changes in five
 interest-rate futures (Fed Funds and Eurodollar) in a 30-minute window
-bracketing the announcement. Months with no scheduled FOMC meeting are
-coded as zero.
+bracketing the announcement. Months with no FOMC announcement are coded
+as zero; months with an announcement the authors leave out are \code{NA}.
 }
 \details{
 \strong{Scaling.} The raw first principal component is rescaled so that a
@@ -49,8 +49,15 @@ response to news"). Users estimating causal macro effects of policy
 should consider \link{bauer_swanson} (MPS_ORTH) or
 \link{miranda_agrippino_ricco} as alternatives that address this bias.
 
-\strong{Unscheduled meetings.} Inter-meeting cuts (notably 22 January 2008
-and 8 October 2008) are included in the series and drive a large
-share of sample variance.
+\strong{Meetings left out.} This is the authors' baseline sample of 106
+scheduled meetings. It leaves out every unscheduled meeting and the peak
+of the financial crisis, July 2008 to June 2009. The shock is \code{NA} in the
+11 months whose announcements are all left out: April 2001, September
+2001, August, September, October and December 2008, January, March, April
+and June 2009, and May 2010. A month that also had a scheduled meeting
+holds the value for that meeting alone: January 2008, for example, does
+not include the cut of 22 January. The authors' file
+\code{PolicyNewsShocksWeb.xlsx}, on Jon Steinsson's page at Berkeley, has a
+second series from 1995 that includes most of these meetings.
 }
 \keyword{datasets}

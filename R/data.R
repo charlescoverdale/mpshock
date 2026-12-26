@@ -5,8 +5,8 @@
 #' surprises occurring within the month. The surprise at each FOMC
 #' announcement is the first principal component of changes in five
 #' interest-rate futures (Fed Funds and Eurodollar) in a 30-minute window
-#' bracketing the announcement. Months with no scheduled FOMC meeting are
-#' coded as zero.
+#' bracketing the announcement. Months with no FOMC announcement are coded
+#' as zero; months with an announcement the authors leave out are `NA`.
 #'
 #' @details
 #' **Scaling.** The raw first principal component is rescaled so that a
@@ -24,9 +24,16 @@
 #' should consider [bauer_swanson] (MPS_ORTH) or
 #' [miranda_agrippino_ricco] as alternatives that address this bias.
 #'
-#' **Unscheduled meetings.** Inter-meeting cuts (notably 22 January 2008
-#' and 8 October 2008) are included in the series and drive a large
-#' share of sample variance.
+#' **Meetings left out.** This is the authors' baseline sample of 106
+#' scheduled meetings. It leaves out every unscheduled meeting and the peak
+#' of the financial crisis, July 2008 to June 2009. The shock is `NA` in the
+#' 11 months whose announcements are all left out: April 2001, September
+#' 2001, August, September, October and December 2008, January, March, April
+#' and June 2009, and May 2010. A month that also had a scheduled meeting
+#' holds the value for that meeting alone: January 2008, for example, does
+#' not include the cut of 22 January. The authors' file
+#' `PolicyNewsShocksWeb.xlsx`, on Jon Steinsson's page at Berkeley, has a
+#' second series from 1995 that includes most of these meetings.
 #'
 #' @format A data frame with columns:
 #' \describe{
@@ -73,6 +80,12 @@
 #' any informational advantage, the orthogonalisation throws it away by
 #' construction.
 #'
+#' **March to December 2020.** The notes in the source workbook recommend
+#' leaving these months out, or using the raw MPS (`mps_raw`) for them,
+#' because the regression that produces MPS_ORTH excludes them. The
+#' workbook's monthly sheet still has MPS_ORTH values there, and `shock`
+#' carries them unchanged.
+#'
 #' **Vintage.** Bundled from the FRBSF-maintained update covering through
 #' December 2023. For a frozen vintage, download directly from the source
 #' URL in [mp_source()].
@@ -98,9 +111,13 @@
 #' decomposition of high-frequency FOMC surprises, the direct extension
 #' of the original "target" factor in Gurkaynak, Sack, and Swanson (2005).
 #' Event-level factor values are summed within calendar months; months
-#' with no scheduled FOMC meeting are coded as zero.
+#' with no FOMC announcement are coded as zero.
 #'
 #' @details
+#' **Units.** Swanson scales the factors to standard deviations, not
+#' percentage points. A value of 1 is one standard deviation of the target
+#' factor over the meetings from July 1991 to December 2008.
+#'
 #' **Identification.** Swanson (2021) computes the first three principal
 #' components of high-frequency futures surprises, then rotates them by
 #' (i) zero loading of factor 3 on the current-month fed-funds-rate
@@ -118,15 +135,16 @@
 #' in v0.1.0; see Swanson's website for the full three-factor panel).
 #'
 #' **Monthly aggregation.** Event-level factors are summed within
-#' calendar months. Months with no scheduled FOMC meeting are coded 0.
-#' Users who want to distinguish "no news" from "news = 0" should recode
+#' calendar months. Months with no FOMC announcement are coded 0. September
+#' 2001 and May 2010 are `NA`: the FOMC met and issued a statement, but
+#' Swanson's file has no row for it. Users who want to distinguish "no news" from "news = 0" should recode
 #' no-meeting months as `NA` before estimation (Bu, Rogers, and Wu 2021,
 #' *Journal of Monetary Economics* 118).
 #'
 #' @format A data frame with columns:
 #' \describe{
 #'   \item{date}{`Date`. First day of the observation month.}
-#'   \item{shock}{`numeric`. GSS target factor, percentage points.}
+#'   \item{shock}{`numeric`. GSS target factor, standard deviations.}
 #'   \item{series}{`character`. Series identifier `"gss_target"`.}
 #' }
 #'
@@ -145,23 +163,23 @@
 #' decomposition of high-frequency FOMC surprises, the direct extension
 #' of the original "path" factor in Gurkaynak, Sack, and Swanson (2005).
 #' Event-level factor values are summed within calendar months; months
-#' with no scheduled FOMC meeting are coded as zero.
+#' with no FOMC announcement are coded as zero.
 #'
 #' @details
-#' See [gss_target] for identification, rotation sensitivity, and
+#' See [gss_target] for units, identification, rotation sensitivity, and
 #' aggregation details; the same caveats apply to both factors since
-#' they come from a joint rotation.
+#' they come from a joint rotation. September 2001 and May 2010 are `NA`
+#' here too.
 #'
 #' **Regime coverage.** The path factor picks up forward-guidance
-#' surprises and is the most informative Swanson factor during the
-#' zero-lower-bound period (2009 to 2015). Its variance rises sharply in
-#' that window relative to the pre-ZLB sample, consistent with forward
-#' guidance becoming the dominant policy tool.
+#' surprises. Over the bundled meetings its standard deviation is 1.03:
+#' 1.09 before 2009 and 0.85 from 2009 to 2015, when the policy rate was at
+#' its lower bound.
 #'
 #' @format A data frame with columns:
 #' \describe{
 #'   \item{date}{`Date`. First day of the observation month.}
-#'   \item{shock}{`numeric`. GSS path factor, percentage points.}
+#'   \item{shock}{`numeric`. GSS path factor, standard deviations.}
 #'   \item{series}{`character`. Series identifier `"gss_path"`.}
 #' }
 #'
@@ -181,12 +199,14 @@
 #' Monthly US series from the authors' maintained update.
 #'
 #' @details
-#' **Identification.** Two high-frequency surprises enter: the 3-month
-#' fed-funds futures and the S&P 500, both in 30-minute windows around
-#' FOMC announcements. A 2-shock SVAR is identified by sign restrictions:
-#' a positive MP shock raises rates and lowers stocks (negative
-#' co-movement); a positive CB-information shock raises both (positive
-#' co-movement).
+#' **Identification.** Two high-frequency surprises enter, both in
+#' 30-minute windows around FOMC announcements: an interest rate surprise
+#' and the S&P 500. In the maintained update the interest rate surprise is
+#' the first principal component of five futures surprises at horizons from
+#' one month to one year (MP1, FF4 and ED2 to ED4). A 2-shock SVAR is
+#' identified by sign restrictions: a positive MP shock raises rates and
+#' lowers stocks (negative co-movement); a positive CB-information shock
+#' raises both (positive co-movement).
 #'
 #' **Median vs poor-man's decomposition.** The "poor-man's" variant sorts
 #' events by sign pattern and assigns each surprise wholly to one shock.
@@ -196,6 +216,11 @@
 #' the median version (`MP_median`, `CBI_median`). Results are
 #' set-identified, not point-identified: users should report robustness
 #' across rotations.
+#'
+#' **Dropped announcements.** The update leaves out an announcement with no
+#' S&P 500 reading. In January 2008, October 2008, May 2010 and March 2020
+#' the two shocks therefore do not add up to the month's interest rate
+#' surprise.
 #'
 #' **Critical follow-up.** Acosta (2023, "Perceived Causes of Monetary
 #' Policy Surprises") argues that the rate-stock sign pattern is a weak
@@ -264,7 +289,7 @@
 #'
 #' The informationally-robust monetary policy shock from Miranda-
 #' Agrippino and Ricco (2021), constructed as the component of FF4
-#' (fourth Eurodollar futures) high-frequency surprises orthogonal to
+#' (fourth federal funds futures) high-frequency surprises orthogonal to
 #' the Fed's Greenbook information set. Isolates exogenous policy moves
 #' from shifts in the central bank's private information about the
 #' economy. Monthly US series from the Degasperi and Ricco maintained
@@ -368,9 +393,9 @@
 #' The UK equivalent of the Gurkaynak-Sack-Swanson three-factor
 #' decomposition: a principal-component rotation of high-frequency
 #' surprises in OIS rates, gilt yields, short-sterling futures, and the
-#' FTSE 100 around Bank of England MPC announcements and Monetary Policy
-#' Report press conferences. Bundled at monthly frequency; months with no
-#' MPC announcement are coded zero.
+#' FTSE 100 around Bank of England MPC announcements. Bundled at monthly
+#' frequency; months with no MPC announcement are coded zero, and months
+#' whose only announcement is missing from the database are `NA`.
 #'
 #' @details
 #' **Three factors.** The UK Monetary Policy Event-Study Database (UKMPD)
@@ -380,6 +405,17 @@
 #' `path` and `qe` as additional columns for users running multi-factor
 #' local projections.
 #'
+#' **Press conferences.** The database also covers press conferences for
+#' the Inflation Report and Monetary Policy Report. The package leaves
+#' those rows out and sums MPC announcements only.
+#'
+#' **Missing meetings.** The Bank's file has no data for seven MPC
+#' announcements, because of gaps in the market data or a 7am publication
+#' time. July 1998, March 2001, April 2003, and May, August and November
+#' 2020 are therefore `NA`. The seventh, the cut of 11 March 2020, is
+#' missing from March 2020, which holds the sum of that month's other two
+#' announcements.
+#'
 #' **Maintenance.** UKMPD is the flagship UK shock database: live-
 #' maintained by the authors and published through the Bank of England
 #' Staff Working Paper series. The bundled version is a snapshot from
@@ -388,8 +424,10 @@
 #'
 #' **Relation to older UK series.** UKMPD effectively supersedes the
 #' Gerko-Rey (2017) UK surprises and the pre-MPR vintage of
-#' [cesa_bianchi_uk]. Cesa-Bianchi-Thwaites-Vicondoa and Cloyne-Hurtgen
-#' remain useful for pre-1997 coverage and for narrative comparison.
+#' [cesa_bianchi_uk]. [cloyne_hurtgen_uk] remains useful for comparison
+#' with a narrative series. All three start in June 1997 as bundled here;
+#' for earlier years see the original Cloyne and Hurtgen (2016) data, which
+#' start in 1975.
 #'
 #' @format A data frame with columns:
 #' \describe{
@@ -413,16 +451,17 @@
 #' Cesa-Bianchi-Thwaites-Vicondoa UK high-frequency shock
 #'
 #' High-frequency monetary policy surprise for the United Kingdom,
-#' constructed from tight-window changes in the three-month sterling
-#' interbank rate around Bank of England MPC announcements. Kuttner-style
+#' constructed from tight-window changes in three-month sterling futures
+#' around Bank of England MPC announcements. Kuttner-style
 #' identification adapted for the UK. Monthly frequency.
 #'
 #' @details
-#' **Identification.** Surprises are extracted as the change in the
-#' three-month sterling interbank rate in a 60-minute window around each
-#' MPC announcement, isolating the unexpected component of the policy
-#' decision. Event-level values are aggregated to monthly by summation;
-#' months with no MPC meeting are coded zero.
+#' **Identification.** Surprises are extracted as the change in the rate
+#' implied by three-month sterling futures in a 30-minute window around
+#' each MPC announcement, isolating the unexpected component of the policy
+#' decision. The authors publish the series monthly, and the zeros in it are
+#' theirs. One is October 2008, when the MPC cut Bank Rate at an unscheduled
+#' meeting on 8 October.
 #'
 #' **Superseded.** For the same identification strategy with a richer
 #' asset-price menu and ongoing maintenance, use [ukmpd]. The CTV series
@@ -491,7 +530,8 @@
 #' into three components (action, path, and term premium) by a principal-
 #' component rotation of changes in overnight-indexed swap and Australian
 #' Government Securities yields around RBA cash-rate decisions. Monthly
-#' frequency; months with no RBA board meeting are coded zero.
+#' frequency; months with no RBA board meeting (each January) are coded
+#' zero.
 #'
 #' @details
 #' **Identification.** Three PC components are rotated to isolate
@@ -501,6 +541,19 @@
 #' duration / term-premium effects. `shock` is set to `action` for
 #' pipeline compatibility; users running multi-factor IRFs should use
 #' the individual component columns.
+#'
+#' **Units.** The authors' file holds component scores, whose sign and
+#' scale are arbitrary. The package converts them to percentage points, with
+#' positive meaning tightening, using the contributions published in Figure
+#' 5 of the paper. Each component is stated as its contribution to the
+#' interest rate it moves most: `action` to the 1-month OIS rate (-0.0732
+#' percentage points per unit of score), `path` to the 2-year yield
+#' (-0.0388) and `term_premium` to the 10-year yield (0.0199). Divide a
+#' column by its factor to recover the original score.
+#'
+#' **Missing meetings.** The authors' file has no value for the meetings of
+#' December 2001 and February to August 2002, so those months are `NA`. The
+#' RBA changed the cash rate in December 2001, May 2002 and June 2002.
 #'
 #' **Coverage.** The bundled series spans April 2001 to December 2019,
 #' matching the published paper. The RBA has not released a maintained
@@ -516,16 +569,18 @@
 #'   \item{shock}{`numeric`. Action factor (current cash-rate surprise),
 #'     percentage points.}
 #'   \item{action}{`numeric`. Current-meeting cash-rate surprise,
-#'     percentage points.}
-#'   \item{path}{`numeric`. Forward-guidance surprise, percentage points.}
+#'     percentage points on the 1-month OIS rate.}
+#'   \item{path}{`numeric`. Forward-guidance surprise, percentage points on
+#'     the 2-year yield.}
 #'   \item{term_premium}{`numeric`. Long-end term-premium surprise,
-#'     percentage points.}
+#'     percentage points on the 10-year yield.}
 #'   \item{series}{`character`. Series identifier `"hambur_haque_au"`.}
 #' }
 #'
-#' @source Hambur, J., & Haque, Q. (2023). "Monetary Policy Transmission,
-#'   Real Interest Rates and Credit Spreads: Evidence from Australia."
-#'   *Economic Record* (2024). \doi{10.1111/1475-4932.12786}. Data:
+#' @source Hambur, J., & Haque, Q. (2024). "Can we Use High-Frequency Data
+#'   to Better Understand the Effects of Monetary Policy and its
+#'   Communication? Yes and No!" *Economic Record* 100(328): 3-43.
+#'   \doi{10.1111/1475-4932.12786}. Data:
 #'   Reserve Bank of Australia Research Discussion Paper 2023-04,
 #'   \url{https://www.rba.gov.au/publications/rdp/2023/2023-04/}.
 #'   CC BY 4.0.
@@ -552,6 +607,11 @@
 #' currently bundled in `mpshock`. [mp_to_quarterly()] is unnecessary;
 #' pass `beckers_au` directly into quarterly VARs or LPs.
 #'
+#' **One meeting per quarter.** Beckers measures the shock and the rate
+#' change at one Board meeting in each quarter: March, June, September and
+#' December to 1999, then February, May, August and November. Changes at
+#' the quarter's other meetings are not in the series.
+#'
 #' **Licence.** RBA research output under Creative Commons Attribution
 #' 4.0 International.
 #'
@@ -561,8 +621,9 @@
 #'   \item{shock}{`numeric`. BT-CS shock (preferred), percentage points.}
 #'   \item{bt}{`numeric`. Bishop-Tulip pre-augmentation shock,
 #'     percentage points.}
-#'   \item{rate_chg}{`numeric`. Raw quarterly cash-rate change,
-#'     percentage points.}
+#'   \item{rate_chg}{`numeric`. Cash-rate change at that one meeting,
+#'     percentage points. It is not the change over the quarter: 2008 Q4 is
+#'     -0.75, while the cash rate fell by 2.75 over the quarter.}
 #'   \item{series}{`character`. Series identifier `"beckers_au"`.}
 #' }
 #'

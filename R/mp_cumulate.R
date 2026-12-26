@@ -8,6 +8,14 @@
 #' @param window Integer, the rolling window length in observations. If
 #'   `NULL` (default), computes the full cumulative sum.
 #'
+#' @details
+#' **NA handling.** `NA` in a shock marks a meeting with no value at source
+#' (see [mp_shock()]). The full cumulative sum is `NA` in that month and
+#' then carries on from the shocks that were observed, so later values leave
+#' the missing meeting out. A rolling sum is `NA` whenever any month in its
+#' window is `NA`. The first `window - 1` rolling sums cover only the
+#' observations available so far.
+#'
 #' @return A data frame with the same rows as `shock` and a new column
 #'   `shock_cum` (full cumulative) or `shock_roll` (rolling window). Other
 #'   columns are preserved.
@@ -29,10 +37,12 @@ mp_cumulate <- function(shock, window = NULL) {
   }
 
   x <- shock$shock
-  x[is.na(x)] <- 0
 
   if (is.null(window)) {
-    shock$shock_cum <- cumsum(x)
+    # A missing meeting is unknown, not zero, but must not wipe out the rest
+    total <- cumsum(ifelse(is.na(x), 0, x))
+    total[is.na(x)] <- NA_real_
+    shock$shock_cum <- total
   } else {
     if (!is.numeric(window) || length(window) != 1L || window < 1L ||
         window != round(window)) {

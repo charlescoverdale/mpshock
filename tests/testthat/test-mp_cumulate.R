@@ -10,12 +10,13 @@ test_that("mp_cumulate window produces rolling sums of the right length", {
   out <- mp_cumulate(s, window = 12L)
   expect_true("shock_roll" %in% names(out))
   expect_equal(length(out$shock_roll), nrow(s))
-  # After the first full window, roll should equal rolling sum of 12 months
+  # After the first full window, roll should equal rolling sum of 12 months,
+  # and be NA from April 2001 (row 15), whose meeting has no value
   idx <- 13L:20L
   for (i in idx) {
-    expect_equal(out$shock_roll[i],
-                 sum(s$shock[(i - 11L):i], na.rm = TRUE))
+    expect_equal(out$shock_roll[i], sum(s$shock[(i - 11L):i]))
   }
+  expect_identical(is.na(out$shock_roll[idx]), idx >= 15L)
 })
 
 test_that("mp_cumulate rejects bad window", {

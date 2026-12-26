@@ -22,6 +22,14 @@ Computes running sums of a shock series. With \code{window = NULL}, returns
 the full cumulative sum. With a finite \code{window}, returns a rolling
 window sum of the last \code{window} observations.
 }
+\details{
+\strong{NA handling.} \code{NA} in a shock marks a meeting with no value at source
+(see \code{\link[=mp_shock]{mp_shock()}}). The full cumulative sum is \code{NA} in that month and
+then carries on from the shocks that were observed, so later values leave
+the missing meeting out. A rolling sum is \code{NA} whenever any month in its
+window is \code{NA}. The first \code{window - 1} rolling sums cover only the
+observations available so far.
+}
 \examples{
 cum <- mp_cumulate(mp_shock("nakamura_steinsson"))
 head(cum)

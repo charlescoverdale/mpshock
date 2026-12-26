@@ -113,13 +113,32 @@
   env[[series]]
 }
 
+# Columns that hold a level (an interest rate or a running total), which
+# cannot be added up over a quarter or set to zero where there is no data.
+.mp_level_cols <- c("shadow_rate", "effr", "shock_cum", "shock_roll")
+
 validate_date <- function(x, arg = "date") {
   if (inherits(x, "Date")) return(invisible(x))
-  parsed <- tryCatch(as.Date(x), error = function(e) NULL, warning = function(w) NULL)
+  # Read a date-time as the day it shows, not the day it falls on in UTC
+  if (inherits(x, "POSIXt")) x <- format(x, "%Y-%m-%d")
+  x <- if (is.factor(x)) as.character(x) else x
+  # as.Date() reads "01/02/2008" as the year 1 and a number as days since 1970
+  year_first <- is.character(x) && all(grepl("^[0-9]{4}[-/]", x))
+  parsed <- if (year_first) {
+    tryCatch(as.Date(x), error = function(e) NULL, warning = function(w) NULL)
+  }
   if (is.null(parsed) || anyNA(parsed)) {
-    cli::cli_abort("{.arg {arg}} must be a Date or a character vector parseable as a date.")
+    cli::cli_abort("{.arg {arg}} must be a Date or a character vector in YYYY-MM-DD format.")
   }
   parsed
+}
+
+# A start or end filter: one date, not missing
+validate_bound <- function(x, arg) {
+  if (length(x) != 1L || is.na(x)) {
+    cli::cli_abort("{.arg {arg}} must be a single date.")
+  }
+  validate_date(x, arg)
 }
 
 validate_series <- function(series) {

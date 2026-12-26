@@ -31,9 +31,9 @@ ukmpd
 The UK equivalent of the Gurkaynak-Sack-Swanson three-factor
 decomposition: a principal-component rotation of high-frequency
 surprises in OIS rates, gilt yields, short-sterling futures, and the
-FTSE 100 around Bank of England MPC announcements and Monetary Policy
-Report press conferences. Bundled at monthly frequency; months with no
-MPC announcement are coded zero.
+FTSE 100 around Bank of England MPC announcements. Bundled at monthly
+frequency; months with no MPC announcement are coded zero, and months
+whose only announcement is missing from the database are \code{NA}.
 }
 \details{
 \strong{Three factors.} The UK Monetary Policy Event-Study Database (UKMPD)
@@ -43,6 +43,17 @@ asset-purchase surprise). The package bundles \code{shock = Target}, with
 \code{path} and \code{qe} as additional columns for users running multi-factor
 local projections.
 
+\strong{Press conferences.} The database also covers press conferences for
+the Inflation Report and Monetary Policy Report. The package leaves
+those rows out and sums MPC announcements only.
+
+\strong{Missing meetings.} The Bank's file has no data for seven MPC
+announcements, because of gaps in the market data or a 7am publication
+time. July 1998, March 2001, April 2003, and May, August and November
+2020 are therefore \code{NA}. The seventh, the cut of 11 March 2020, is
+missing from March 2020, which holds the sum of that month's other two
+announcements.
+
 \strong{Maintenance.} UKMPD is the flagship UK shock database: live-
 maintained by the authors and published through the Bank of England
 Staff Working Paper series. The bundled version is a snapshot from
@@ -51,7 +62,9 @@ you need observations after the bundled end date.
 
 \strong{Relation to older UK series.} UKMPD effectively supersedes the
 Gerko-Rey (2017) UK surprises and the pre-MPR vintage of
-\link{cesa_bianchi_uk}. Cesa-Bianchi-Thwaites-Vicondoa and Cloyne-Hurtgen
-remain useful for pre-1997 coverage and for narrative comparison.
+\link{cesa_bianchi_uk}. \link{cloyne_hurtgen_uk} remains useful for comparison
+with a narrative series. All three start in June 1997 as bundled here;
+for earlier years see the original Cloyne and Hurtgen (2016) data, which
+start in 1975.
 }
 \keyword{datasets}

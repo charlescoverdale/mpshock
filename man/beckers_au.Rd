@@ -11,8 +11,9 @@ A data frame with columns:
 \item{shock}{\code{numeric}. BT-CS shock (preferred), percentage points.}
 \item{bt}{\code{numeric}. Bishop-Tulip pre-augmentation shock,
 percentage points.}
-\item{rate_chg}{\code{numeric}. Raw quarterly cash-rate change,
-percentage points.}
+\item{rate_chg}{\code{numeric}. Cash-rate change at that one meeting,
+percentage points. It is not the change over the quarter: 2008 Q4 is
+-0.75, while the cash rate fell by 2.75 over the quarter.}
 \item{series}{\code{character}. Series identifier \code{"beckers_au"}.}
 }
 }
@@ -47,6 +48,11 @@ the identified policy shock.
 \strong{Frequency note.} This is the only quarterly-frequency series
 currently bundled in \code{mpshock}. \code{\link[=mp_to_quarterly]{mp_to_quarterly()}} is unnecessary;
 pass \code{beckers_au} directly into quarterly VARs or LPs.
+
+\strong{One meeting per quarter.} Beckers measures the shock and the rate
+change at one Board meeting in each quarter: March, June, September and
+December to 1999, then February, May, August and November. Changes at
+the quarter's other meetings are not in the series.
 
 \strong{Licence.} RBA research output under Creative Commons Attribution
 4.0 International.
