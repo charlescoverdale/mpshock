@@ -55,24 +55,33 @@ unchanged.
 
 ### Bug fixes from a second reading
 
+- `rlang` is now installed with the package. On a computer without it,
+  every error message was replaced by “there is no package called
+  ‘rlang’”.
+
 - Choosing columns, as in `x[c("date", "shock")]`, keeps the units,
   frequency and source of a series. It dropped them, so a quarterly
   series could print as monthly.
   [`mp_to_quarterly()`](https://charlescoverdale.github.io/mpshock/reference/mp_to_quarterly.md)
   keeps them too.
+
 - [`mp_to_quarterly()`](https://charlescoverdale.github.io/mpshock/reference/mp_to_quarterly.md)
   and
   [`mp_cumulate()`](https://charlescoverdale.github.io/mpshock/reference/mp_cumulate.md)
   stop if given two series stacked with
   [`rbind()`](https://rdrr.io/r/base/cbind.html). They added the two
   together.
+
 - [`mp_cumulate()`](https://charlescoverdale.github.io/mpshock/reference/mp_cumulate.md)
   follows the dates. It followed the order of the rows.
+
 - [`mp_shock()`](https://charlescoverdale.github.io/mpshock/reference/mp_shock.md)
   warns when `start` and `end` leave nothing.
+
 - [`mp_source()`](https://charlescoverdale.github.io/mpshock/reference/mp_source.md)
   also gives units and terms of use, and leaves out the DOI line for
   `beckers_au`, which has none.
+
 - `citation("mpshock")` prints Bauer, Swanson, Wu and Xia. It printed
   “D. Bauer”, “T. Swanson”, “Cynthia Wu” and “Dora Xia” as surnames.
 

@@ -70,17 +70,13 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-from-a-second-reading-development-version">Bug fixes from a second reading<a class="anchor" aria-label="anchor" href="#bug-fixes-from-a-second-reading-development-version"></a></h3>
-<ul><li>Choosing columns, as in <code>x[c("date", "shock")]</code>, keeps the units, frequency and source of a series. It dropped them, so a quarterly series could print as monthly. <code><a href="../reference/mp_to_quarterly.html">mp_to_quarterly()</a></code> keeps them too.</li>
-<li>
-<code><a href="../reference/mp_to_quarterly.html">mp_to_quarterly()</a></code> and <code><a href="../reference/mp_cumulate.html">mp_cumulate()</a></code> stop if given two series stacked with <code><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind()</a></code>. They added the two together.</li>
-<li>
-<code><a href="../reference/mp_cumulate.html">mp_cumulate()</a></code> follows the dates. It followed the order of the rows.</li>
-<li>
-<code><a href="../reference/mp_shock.html">mp_shock()</a></code> warns when <code>start</code> and <code>end</code> leave nothing.</li>
-<li>
-<code><a href="../reference/mp_source.html">mp_source()</a></code> also gives units and terms of use, and leaves out the DOI line for <code>beckers_au</code>, which has none.</li>
-<li>
-<code>citation("mpshock")</code> prints Bauer, Swanson, Wu and Xia. It printed “D. Bauer”, “T. Swanson”, “Cynthia Wu” and “Dora Xia” as surnames.</li>
+<ul><li><p><code>rlang</code> is now installed with the package. On a computer without it, every error message was replaced by “there is no package called ‘rlang’”.</p></li>
+<li><p>Choosing columns, as in <code>x[c("date", "shock")]</code>, keeps the units, frequency and source of a series. It dropped them, so a quarterly series could print as monthly. <code><a href="../reference/mp_to_quarterly.html">mp_to_quarterly()</a></code> keeps them too.</p></li>
+<li><p><code><a href="../reference/mp_to_quarterly.html">mp_to_quarterly()</a></code> and <code><a href="../reference/mp_cumulate.html">mp_cumulate()</a></code> stop if given two series stacked with <code><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind()</a></code>. They added the two together.</p></li>
+<li><p><code><a href="../reference/mp_cumulate.html">mp_cumulate()</a></code> follows the dates. It followed the order of the rows.</p></li>
+<li><p><code><a href="../reference/mp_shock.html">mp_shock()</a></code> warns when <code>start</code> and <code>end</code> leave nothing.</p></li>
+<li><p><code><a href="../reference/mp_source.html">mp_source()</a></code> also gives units and terms of use, and leaves out the DOI line for <code>beckers_au</code>, which has none.</p></li>
+<li><p><code>citation("mpshock")</code> prints Bauer, Swanson, Wu and Xia. It printed “D. Bauer”, “T. Swanson”, “Cynthia Wu” and “Dora Xia” as surnames.</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="corrected-claims-about-other-papers-development-version">Corrected claims about other papers<a class="anchor" aria-label="anchor" href="#corrected-claims-about-other-papers-development-version"></a></h3>
