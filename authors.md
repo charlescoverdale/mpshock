@@ -38,14 +38,13 @@ Economics*, **133**(3), 1283-1330.
       doi = {10.1093/qje/qjy004},
     }
 
-D. Bauer M, T. Swanson E (2023). “A Reassessment of Monetary Policy
-Surprises and High-Frequency Identification.” *NBER Macroeconomics
-Annual*, **37**, 87-155.
-[doi:10.1086/723574](https://doi.org/10.1086/723574).
+Bauer M, Swanson E (2023). “A Reassessment of Monetary Policy Surprises
+and High-Frequency Identification.” *NBER Macroeconomics Annual*,
+**37**, 87-155. [doi:10.1086/723574](https://doi.org/10.1086/723574).
 
     @Article{bauer_swanson_2023,
       title = {A Reassessment of Monetary Policy Surprises and High-Frequency Identification},
-      author = {Michael {D. Bauer} and Eric {T. Swanson}},
+      author = {Michael D. Bauer and Eric T. Swanson},
       journal = {NBER Macroeconomics Annual},
       volume = {37},
       pages = {87-155},
@@ -53,14 +52,14 @@ Annual*, **37**, 87-155.
       doi = {10.1086/723574},
     }
 
-T. Swanson E (2021). “Measuring the Effects of Federal Reserve Forward
+Swanson E (2021). “Measuring the Effects of Federal Reserve Forward
 Guidance and Asset Purchases on Financial Markets.” *Journal of Monetary
 Economics*, **118**, 32-53.
 [doi:10.1016/j.jmoneco.2020.09.003](https://doi.org/10.1016/j.jmoneco.2020.09.003).
 
     @Article{swanson_2021,
       title = {Measuring the Effects of Federal Reserve Forward Guidance and Asset Purchases on Financial Markets},
-      author = {Eric {T. Swanson}},
+      author = {Eric T. Swanson},
       journal = {Journal of Monetary Economics},
       volume = {118},
       pages = {32-53},
@@ -100,14 +99,14 @@ Policy Shocks.” *American Economic Journal: Macroeconomics*, **13**(3),
       doi = {10.1257/mac.20180124},
     }
 
-Cynthia Wu J, Dora Xia F (2016). “Measuring the Macroeconomic Impact of
-Monetary Policy at the Zero Lower Bound.” *Journal of Money, Credit and
-Banking*, **48**(2-3), 253-291.
+Wu J, Xia F (2016). “Measuring the Macroeconomic Impact of Monetary
+Policy at the Zero Lower Bound.” *Journal of Money, Credit and Banking*,
+**48**(2-3), 253-291.
 [doi:10.1111/jmcb.12300](https://doi.org/10.1111/jmcb.12300).
 
     @Article{wu_xia_2016,
       title = {Measuring the Macroeconomic Impact of Monetary Policy at the Zero Lower Bound},
-      author = {Jing {Cynthia Wu} and Fan {Dora Xia}},
+      author = {Jing Cynthia Wu and Fan Dora Xia},
       journal = {Journal of Money, Credit and Banking},
       volume = {48},
       number = {2-3},
@@ -118,7 +117,7 @@ Banking*, **48**(2-3), 253-291.
 
 Braun R, Miranda-Agrippino S, Saha T (2025). “Measuring Monetary Policy
 in the UK: The UK Monetary Policy Event-Study Database.” *Journal of
-Monetary Economics*, **149**.
+Monetary Economics*, **149**, 103645.
 [doi:10.1016/j.jmoneco.2024.103645](https://doi.org/10.1016/j.jmoneco.2024.103645).
 
     @Article{braun_miranda_agrippino_saha_2025,
@@ -126,6 +125,7 @@ Monetary Economics*, **149**.
       author = {Robin Braun and Silvia Miranda-Agrippino and Tuli Saha},
       journal = {Journal of Monetary Economics},
       volume = {149},
+      pages = {103645},
       year = {2025},
       doi = {10.1016/j.jmoneco.2024.103645},
     }
@@ -163,7 +163,7 @@ Journal: Macroeconomics*, **8**(4), 75-102.
 
 Hambur J, Haque Q (2024). “Can we Use High-Frequency Data to Better
 Understand the Effects of Monetary Policy and its Communication? Yes and
-No!” *Economic Record*.
+No!” *Economic Record*, **100**(328), 3-43.
 [doi:10.1111/1475-4932.12786](https://doi.org/10.1111/1475-4932.12786).
 Reserve Bank of Australia Research Discussion Paper 2023-04.
 
@@ -171,6 +171,9 @@ Reserve Bank of Australia Research Discussion Paper 2023-04.
       title = {Can we Use High-Frequency Data to Better Understand the Effects of Monetary Policy and its Communication? Yes and No!},
       author = {Jonathan Hambur and Qazi Haque},
       journal = {Economic Record},
+      volume = {100},
+      number = {328},
+      pages = {3-43},
       year = {2024},
       doi = {10.1111/1475-4932.12786},
       note = {Reserve Bank of Australia Research Discussion Paper 2023-04},

@@ -30,6 +30,8 @@ preserved.
 
 ## Details
 
+**Order.** The sums follow the dates, whatever the order of the rows.
+
 **NA handling.** `NA` in a shock marks a meeting with no value at source
 (see
 [`mp_shock()`](https://charlescoverdale.github.io/mpshock/reference/mp_shock.md)).

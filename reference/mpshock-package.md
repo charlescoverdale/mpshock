@@ -25,7 +25,7 @@ access is required.
 - [`mp_cumulate()`](https://charlescoverdale.github.io/mpshock/reference/mp_cumulate.md)
   computes cumulative or rolling-window shock sums.
 
-## Bundled datasets (v0.1.0)
+## Bundled series
 
 United States:
 
@@ -36,10 +36,10 @@ United States:
   orthogonalised MP surprise, 1988-02 to 2023-12.
 
 - [gss_target](https://charlescoverdale.github.io/mpshock/reference/gss_target.md):
-  GSS target factor (Swanson extended), 1991-07 to 2015-10.
+  GSS target factor (Swanson extended), 1991-07 to 2019-06.
 
 - [gss_path](https://charlescoverdale.github.io/mpshock/reference/gss_path.md):
-  GSS path factor (Swanson extended), 1991-07 to 2015-10.
+  GSS path factor (Swanson extended), 1991-07 to 2019-06.
 
 - [jarocinski_karadi_mp](https://charlescoverdale.github.io/mpshock/reference/jarocinski_karadi_mp.md):
   pure MP shock, 1990-02 to 2026-09.
@@ -52,13 +52,13 @@ United States:
 
 - [wu_xia](https://charlescoverdale.github.io/mpshock/reference/wu_xia.md):
   shadow federal funds rate, 1990-01 to 2022-02 (shock from 1990-02);
-  the companion effective federal funds rate runs from 1960-01.
+  the effective federal funds rate runs from 1960-01.
 
 United Kingdom:
 
 - [ukmpd](https://charlescoverdale.github.io/mpshock/reference/ukmpd.md):
   three-factor UK event-study database (Target / Path / QE), 1997-06 to
-  the latest BoE vintage.
+  2026-09.
 
 - [cesa_bianchi_uk](https://charlescoverdale.github.io/mpshock/reference/cesa_bianchi_uk.md):
   UK high-frequency surprise, 1997-06 to 2015-01.

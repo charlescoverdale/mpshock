@@ -43,18 +43,19 @@ Replication archive on Harvard Dataverse:
 
 ## Details
 
-**Scaling.** The raw first principal component is rescaled so that a
-unit change equals the contemporaneous change in the one-year nominal
-Treasury yield (NS Section II.B). Magnitudes are therefore not directly
-comparable to Kuttner (2001) basis-point fed-funds surprises or to raw
-FF1 / FF4 surprises without rescaling.
+**Scaling.** The scale of a principal component is arbitrary. The
+authors set it so that a shock of 1 raises the one-year nominal Treasury
+yield by one percentage point. Magnitudes are therefore not directly
+comparable to surprises in a single futures contract.
 
 **Interpretation caveat.** NS frame their policy-news shock as evidence
 of a "Fed information effect": hawkish surprises raise private-sector
-growth forecasts. Bauer and Swanson (2023, AER 113(3)) argue the pattern
-is better explained by the Fed and professional forecasters reacting to
-the same pre-meeting public data ("Fed response to news"). Users
-estimating causal macro effects of policy should consider
+growth forecasts. Bauer and Swanson (2023, *American Economic Review*
+113(3), [doi:10.1257/aer.20201220](https://doi.org/10.1257/aer.20201220)
+) argue the pattern is better explained by the Fed and professional
+forecasters reacting to the same pre-meeting public data ("Fed response
+to news"). Users estimating causal macro effects of policy should
+consider
 [bauer_swanson](https://charlescoverdale.github.io/mpshock/reference/bauer_swanson.md)
 (MPS_ORTH) or
 [miranda_agrippino_ricco](https://charlescoverdale.github.io/mpshock/reference/miranda_agrippino_ricco.md)

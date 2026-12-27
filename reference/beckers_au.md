@@ -2,11 +2,9 @@
 
 Narrative Romer-Romer-style monetary policy shock for Australia. RBA
 cash-rate changes are purged of their systematic response to the Bank's
-internal forecasts (Bishop-Tulip 2017 methodology) and further augmented
-with credit-spread information to separate genuine policy innovations
-from responses to financial conditions. Quarterly frequency. The
-headline bundled `shock` is Beckers's preferred credit-spread-augmented
-series ("BT-CS"); the pre-augmentation Bishop-Tulip series (`bt`) is
+forecasts, as in Bishop and Tulip (2017), and to credit spreads.
+Quarterly frequency. `shock` is Beckers's credit-spread-augmented series
+("BT-CS"); the Bishop-Tulip series without credit spreads (`bt`) is
 included alongside for comparison.
 
 ## Usage
@@ -25,11 +23,12 @@ A data frame with columns:
 
 - shock:
 
-  `numeric`. BT-CS shock (preferred), percentage points.
+  `numeric`. BT-CS shock, percentage points.
 
 - bt:
 
-  `numeric`. Bishop-Tulip pre-augmentation shock, percentage points.
+  `numeric`. Bishop-Tulip shock, without credit spreads, percentage
+  points.
 
 - rate_chg:
 
@@ -52,15 +51,19 @@ Discussion Paper 2017-02.
 
 ## Details
 
-**Construction.** The BT-CS series regresses cash-rate changes on RBA
-internal forecasts (GDP, unemployment, CPI) plus measures of domestic
-credit spreads, at quarterly frequency. The residual is the identified
-policy shock.
+**Construction.** `bt` is the residual from a regression of the change
+in the cash rate on its level the month before, the RBA's forecasts of
+underlying inflation and GDP growth two quarters ahead, its estimate of
+the current unemployment rate, and the revisions to the inflation and
+GDP forecasts. `shock` adds three credit spreads at the end of the month
+before: 3-month bank bills over overnight indexed swaps, the large
+business lending rate over bank bills, and US BBB corporate bonds over
+10-year Treasuries. Estimating both from the paper's data file gives
+these two columns exactly.
 
-**Frequency note.** This is the only quarterly-frequency series
-currently bundled in `mpshock`.
-[`mp_to_quarterly()`](https://charlescoverdale.github.io/mpshock/reference/mp_to_quarterly.md)
-is unnecessary; pass `beckers_au` directly into quarterly VARs or LPs.
+**Frequency.** This is the only quarterly series in the package, so it
+does not need
+[`mp_to_quarterly()`](https://charlescoverdale.github.io/mpshock/reference/mp_to_quarterly.md).
 
 **One meeting per quarter.** Beckers measures the shock and the rate
 change at one Board meeting in each quarter: March, June, September and

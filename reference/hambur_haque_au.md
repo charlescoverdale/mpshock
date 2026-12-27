@@ -1,9 +1,8 @@
 # Hambur-Haque Australian monetary policy shock
 
 High-frequency monetary policy surprise for Australia, decomposed into
-three components (action, path, and term premium) by a principal-
-component rotation of changes in overnight-indexed swap and Australian
-Government Securities yields around RBA cash-rate decisions. Monthly
+three components (action, path, and term premium) from the change in the
+Australian yield curve around RBA cash-rate decisions. Monthly
 frequency; months with no RBA board meeting (each January) are coded
 zero.
 
@@ -56,12 +55,15 @@ Data: Reserve Bank of Australia Research Discussion Paper 2023-04,
 
 ## Details
 
-**Identification.** Three PC components are rotated to isolate (i)
-`action`, the current-meeting cash-rate surprise; (ii) `path`, the
-forward-guidance surprise in expected short rates; (iii) `term_premium`,
-the residual long-end move attributable to duration / term-premium
-effects. `shock` is set to `action` for pipeline compatibility; users
-running multi-factor IRFs should use the individual component columns.
+**Identification.** The authors measure how the yield curve, from
+overnight indexed swaps and Australian Government Securities, moves
+around each decision. An affine term structure model splits the move
+into changes in expected short rates and changes in term premia. Two
+principal components of the first are rotated into (i) `action`, the
+surprise in the current cash rate, and (ii) `path`, news about later
+rates that leaves the current one alone. (iii) `term_premium` is the
+main component of the change in term premia that the other two do not
+explain. `shock` is a copy of `action`.
 
 **Units.** The authors' file holds component scores, whose sign and
 scale are arbitrary. The package converts them to percentage points,
@@ -76,10 +78,8 @@ a column by its factor to recover the original score.
 December 2001 and February to August 2002, so those months are `NA`. The
 RBA changed the cash rate in December 2001, May 2002 and June 2002.
 
-**Coverage.** The bundled series spans April 2001 to December 2019,
-matching the published paper. The RBA has not released a maintained
-extension covering the COVID-era LSAP period.
+**Coverage.** April 2001 to December 2019, the whole of the authors'
+file.
 
-**Licence.** Published as an RBA Research Discussion Paper under
-Commonwealth of Australia Creative Commons Attribution 4.0 International
-licence.
+**Licence.** Published with an RBA Research Discussion Paper under a
+Creative Commons Attribution 4.0 International licence.

@@ -42,22 +42,22 @@ decomposition: Gurkaynak, R. S., Sack, B., and Swanson, E. T. (2005),
 
 **Units.** Swanson scales the factors to standard deviations, not
 percentage points. A value of 1 is one standard deviation of the target
-factor over the meetings from July 1991 to December 2008.
+factor over the meetings from July 1991 to December 2008. The path
+factor is scaled over the whole sample instead, July 1991 to June 2019.
 
-**Identification.** Swanson (2021) computes the first three principal
-components of high-frequency futures surprises, then rotates them by (i)
-zero loading of factor 3 on the current-month fed-funds-rate surprise,
-(ii) minimum sum of squared factor-3 values over the pre-ZLB sample
-1991-07 to 2008-12, and (iii) sign normalisation. The target and path
-factors are therefore conditional on the pre-ZLB window used to pin down
-factor 3. Extensions past the bundled span must re-estimate the
-rotation, not simply append new events.
+**Identification.** Swanson (2021) takes the first three principal
+components of the changes in federal funds futures, Eurodollar futures
+and Treasury yields in a 30-minute window around each FOMC announcement.
+He then rotates them so that (i) forward guidance and (ii) asset
+purchases have no effect on the current federal funds rate, and (iii)
+the asset purchase factor is as small as possible before the policy rate
+reached zero, from 1991 to 2008. All three factors come from one
+estimation over the whole sample, so new meetings cannot simply be added
+to the end of the series.
 
-**Relation to GSS 2005.** Pre-2009 the target factor closely tracks the
-original two-factor decomposition of Gurkaynak, Sack, and Swanson
-(2005). Post-2009 it differs because unconventional policy announcements
-are absorbed by a distinct LSAP factor (not bundled in v0.1.0; see
-Swanson's website for the full three-factor panel).
+**Relation to GSS 2005.** Gurkaynak, Sack, and Swanson (2005) have two
+factors, target and path. The third, for large-scale asset purchases, is
+Swanson's addition. It is not bundled here; his workbook has it.
 
 **Monthly aggregation.** Event-level factors are summed within calendar
 months. Months with no FOMC announcement are coded 0. September 2001 and

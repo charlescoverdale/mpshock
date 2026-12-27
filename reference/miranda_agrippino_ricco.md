@@ -43,12 +43,13 @@ Policy Shocks." *American Economic Journal: Macroeconomics* 13(3):
 
 ## Details
 
-**Construction.** The raw FF4 surprise (3-month-ahead fed-funds
-futures), summed by month, is projected on its own lags and on the Fed's
-Greenbook / Tealbook forecasts for output, unemployment, and inflation,
-from the previous quarter to three quarters ahead, with the revisions to
-those forecasts (Miranda-Agrippino and Ricco 2021). The residual is the
-informationally-robust monetary policy shock.
+**Construction.** The FF4 surprise at each FOMC announcement (the fourth
+federal funds futures contract, about three months ahead) is regressed
+on the Fed's Greenbook (since 2010, Tealbook) forecasts for output
+growth, inflation and unemployment and on the revisions to them. The
+residuals are summed within the month, and the part that the series' own
+past predicts is then removed (Miranda-Agrippino and Ricco 2021). Months
+without a meeting are zero.
 
 **Extension to 2019.** The published series covers 1991 to 2009.
 Degasperi and Ricco (2021), whose note is in the same repository as the

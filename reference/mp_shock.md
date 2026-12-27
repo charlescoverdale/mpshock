@@ -21,20 +21,30 @@ mp_shock(series, start = NULL, end = NULL)
 
   Optional `Date` or character (YYYY-MM-DD) filters on the returned
   series. If `NULL`, returns the full bundled span. Text that puts the
-  day or month first is an error.
+  day or month first is an error. Each observation is dated by the first
+  day of its month or quarter, so `start = "2008-01-15"` leaves January
+  2008 out. A window with no observations gives a warning.
 
 ## Value
 
 A data frame with class `c("mp_shock", "data.frame")` and columns:
 
-- `date`: `Date`, first day of the observation month.
+- `date`: `Date`, first day of the observation month (of the quarter for
+  [beckers_au](https://charlescoverdale.github.io/mpshock/reference/beckers_au.md)).
 
-- `shock`: `numeric`, the shock value in the units published by the
-  source (see
+- `shock`: `numeric`, the shock value (see
   [`mp_source()`](https://charlescoverdale.github.io/mpshock/reference/mp_source.md)
   and the per-series help files for units and scaling conventions).
 
 - `series`: `character`, the series identifier.
+
+The object also has attributes: `series`, `frequency`, `units`,
+`source_doi`, `source_url`, `license` and `downloaded` (the date of the
+source file). They stay with it through filtering,
+[`mp_cumulate()`](https://charlescoverdale.github.io/mpshock/reference/mp_cumulate.md)
+and
+[`mp_to_quarterly()`](https://charlescoverdale.github.io/mpshock/reference/mp_to_quarterly.md);
+read one with `attr(x, "units")`.
 
 Some series carry additional columns.
 [bauer_swanson](https://charlescoverdale.github.io/mpshock/reference/bauer_swanson.md)
@@ -59,13 +69,15 @@ returns `bt` and `rate_chg`.
 [gss_path](https://charlescoverdale.github.io/mpshock/reference/gss_path.md),
 [jarocinski_karadi_mp](https://charlescoverdale.github.io/mpshock/reference/jarocinski_karadi_mp.md),
 [jarocinski_karadi_cbi](https://charlescoverdale.github.io/mpshock/reference/jarocinski_karadi_cbi.md),
-[miranda_agrippino_ricco](https://charlescoverdale.github.io/mpshock/reference/miranda_agrippino_ricco.md))
-are bundled at monthly frequency by summing FOMC-event-level surprises
-within each calendar month. Months with no FOMC announcement are coded
-zero, as in the monthly files that Jarocinski and Karadi publish.
-Gertler and Karadi (2015) do something different: they spread each
-surprise over the following month according to the day of the meeting,
-then average within the month.
+[miranda_agrippino_ricco](https://charlescoverdale.github.io/mpshock/reference/miranda_agrippino_ricco.md),
+[ukmpd](https://charlescoverdale.github.io/mpshock/reference/ukmpd.md)
+and
+[hambur_haque_au](https://charlescoverdale.github.io/mpshock/reference/hambur_haque_au.md))
+are at monthly frequency: the surprises of a calendar month are added
+up, and months with no announcement are zero. The exception is
+[cesa_bianchi_uk](https://charlescoverdale.github.io/mpshock/reference/cesa_bianchi_uk.md),
+whose authors follow Gertler and Karadi (2015) and spread each surprise
+over two months according to the day of the meeting.
 
 **Missing meetings.** Zero means that there was no announcement in the
 month. `NA` means that there was one but the source has no value for it.

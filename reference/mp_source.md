@@ -1,8 +1,8 @@
 # Citation and provenance for a shock series
 
-Returns a single-row data frame with the author, DOI, source URL, and
-short description for the named series. Also prints the citation to the
-console.
+Returns a single-row data frame with the author, DOI, source URL, units,
+terms of use, and short description for the named series. Also prints
+them to the console.
 
 ## Usage
 
@@ -21,7 +21,9 @@ mp_source(series)
 ## Value
 
 Invisibly, a one-row data frame with columns `series`, `author`, `doi`,
-`source_url`, `description`.
+`source_url`, `description`, `units` and `license`. `doi` is empty for
+[beckers_au](https://charlescoverdale.github.io/mpshock/reference/beckers_au.md),
+which has none.
 
 ## Examples
 
@@ -35,4 +37,6 @@ mp_source("nakamura_steinsson")
 #>   Policy news shock: first principal component of five interest-rate futures
 #>   surprises in a 30-minute window around FOMC announcements, aggregated to
 #>   monthly.
+#>   Units: percentage points
+#>   Terms: CC0 1.0 Universal
 ```

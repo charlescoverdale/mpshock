@@ -28,7 +28,8 @@ mp_to_quarterly(shock, method = c("sum", "mean", "end"))
 
 A data frame with one row per quarter, containing a `date` column set to
 the first day of the quarter, the aggregated `shock` column, and the
-series identifier. Class `c("mp_shock", "data.frame")`.
+series identifier. Class `c("mp_shock", "data.frame")`, with the
+attributes of `shock` and `frequency = "quarterly"`.
 
 ## Details
 

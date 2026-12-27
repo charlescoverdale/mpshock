@@ -44,7 +44,7 @@ for units, identification, rotation sensitivity, and aggregation
 details; the same caveats apply to both factors since they come from a
 joint rotation. September 2001 and May 2010 are `NA` here too.
 
-**Regime coverage.** The path factor picks up forward-guidance
-surprises. Over the bundled meetings its standard deviation is 1.03:
-1.09 before 2009 and 0.85 from 2009 to 2015, when the policy rate was at
-its lower bound.
+**By period.** The standard deviation of the path factor over the 241
+announcements is 1 by construction: 1.08 before 2009, 0.84 from 2009 to
+October 2015, when the policy rate was at its lower bound, and 0.75
+after that.

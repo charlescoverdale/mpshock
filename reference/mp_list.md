@@ -65,8 +65,8 @@ mp_list()
 #>    country frequency        type      start        end   n
 #> 1       US   monthly       shock 2000-02-01 2014-03-01 159
 #> 2       US   monthly       shock 1988-02-01 2023-12-01 431
-#> 3       US   monthly       shock 1991-07-01 2015-10-01 290
-#> 4       US   monthly       shock 1991-07-01 2015-10-01 290
+#> 3       US   monthly       shock 1991-07-01 2019-06-01 334
+#> 4       US   monthly       shock 1991-07-01 2019-06-01 334
 #> 5       US   monthly       shock 1990-02-01 2026-09-01 440
 #> 6       US   monthly information 1990-02-01 2026-09-01 440
 #> 7       US   monthly       shock 1991-01-01 2019-06-01 342
@@ -101,21 +101,21 @@ mp_list()
 #> 8            https://www.atlantafed.org/research-and-data/data/wu-xia-shadow-federal-funds-rate
 #> 9  https://www.bankofengland.co.uk/working-paper/2023/measuring-monetary-policy-in-the-uk-ukmpd
 #> 10                                           https://sites.google.com/site/ambropo/publications
-#> 11                           https://www.openicpsr.org/openicpsr/project/114114/version/V1/view
+#> 11                                           https://sites.google.com/site/ambropo/publications
 #> 12                                        https://www.rba.gov.au/publications/rdp/2023/2023-04/
 #> 13                                        https://www.rba.gov.au/publications/rdp/2020/2020-01/
-#>                                                                                                                                                                                         description
-#> 1                                      Policy news shock: first principal component of five interest-rate futures surprises in a 30-minute window around FOMC announcements, aggregated to monthly.
-#> 2                                                          Orthogonalised monetary policy surprise (MPS_ORTH): high-frequency FOMC-event surprise purged of predictability from public information.
-#> 3                                            Federal Funds Rate factor (extended): the Swanson (2021) three-factor decomposition analogue of the original GSS target factor, aggregated to monthly.
-#> 4                                                Forward Guidance factor (extended): the Swanson (2021) three-factor decomposition analogue of the original GSS path factor, aggregated to monthly.
-#> 5                                                 Pure monetary policy shock (median decomposition): high-frequency FOMC surprise identified by sign restrictions on the joint rate-stock response.
-#> 6                                                          Central bank information shock (median decomposition): the component of FOMC surprises co-moving rates and stocks in the same direction.
-#> 7                                                             Informationally-robust monetary policy shock: FF4 high-frequency surprise orthogonalised against the Fed's Greenbook information set.
-#> 8                                 Shadow federal funds rate: the Wu-Xia estimate of what the fed funds rate would have been during zero-lower-bound episodes. Shock column is the first difference.
-#> 9  UK Monetary Policy Event-Study Database (UKMPD): three-factor decomposition (Target, Path, QE) of high-frequency surprises around Bank of England MPC announcements. Live-maintained by the BoE.
-#> 10                                                 UK high-frequency monetary policy surprise: Kuttner-style tight-window surprise around Bank of England MPC announcements, aggregated to monthly.
-#> 11                            UK narrative monetary policy shock: Romer-Romer-style identification using Bank of England Inflation Report forecasts to purge the cash rate of systematic reactions.
-#> 12                                       Australian monetary policy surprise: three-component decomposition (action, path, term premium) of OIS and AGS yield moves around RBA cash-rate decisions.
-#> 13     Australian narrative monetary policy shock: cash-rate changes orthogonal to RBA internal forecasts, augmented with credit-spread information (Beckers's 'BT-CS' headline series), quarterly.
+#>                                                                                                                                                                                                  description
+#> 1                                               Policy news shock: first principal component of five interest-rate futures surprises in a 30-minute window around FOMC announcements, aggregated to monthly.
+#> 2                                                                   Orthogonalised monetary policy surprise (MPS_ORTH): high-frequency FOMC-event surprise purged of predictability from public information.
+#> 3                                                     Federal Funds Rate factor (extended): the Swanson (2021) three-factor decomposition analogue of the original GSS target factor, aggregated to monthly.
+#> 4                                                         Forward Guidance factor (extended): the Swanson (2021) three-factor decomposition analogue of the original GSS path factor, aggregated to monthly.
+#> 5                                                          Pure monetary policy shock (median decomposition): high-frequency FOMC surprise identified by sign restrictions on the joint rate-stock response.
+#> 6                                                                   Central bank information shock (median decomposition): the component of FOMC surprises co-moving rates and stocks in the same direction.
+#> 7                                                                      Informationally-robust monetary policy shock: FF4 high-frequency surprise orthogonalised against the Fed's Greenbook information set.
+#> 8                                            Shadow federal funds rate: the short rate implied by the Wu-Xia term structure model, which can go below the lower bound. Shock column is the first difference.
+#> 9       UK Monetary Policy Event-Study Database (UKMPD): three-factor decomposition (Target, Path, QE) of high-frequency surprises around Bank of England MPC announcements. Updated by the Bank of England.
+#> 10          UK high-frequency monetary policy surprise: change in three-month sterling futures in a 30-minute window around MPC decisions and Inflation Reports, spread over two months by day of the month.
+#> 11 UK narrative monetary policy shock: changes in Bank Rate that forecasts of output growth and inflation do not explain, in the style of Romer and Romer. Extension by Cesa-Bianchi, Thwaites and Vicondoa.
+#> 12                                                Australian monetary policy surprise: three-component decomposition (action, path, term premium) of OIS and AGS yield moves around RBA cash-rate decisions.
+#> 13                                           Australian narrative monetary policy shock: cash-rate changes that the RBA's forecasts and credit spreads do not explain (Beckers's 'BT-CS' series), quarterly.
 ```
