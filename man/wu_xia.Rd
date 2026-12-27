@@ -23,20 +23,20 @@ Impact of Monetary Policy at the Zero Lower Bound." \emph{Journal of
 Money, Credit and Banking} 48(2-3): 253-291.
 \doi{10.1111/jmcb.12300}. Data:
 \url{https://www.atlantafed.org/research-and-data/data/wu-xia-shadow-federal-funds-rate}.
-US Federal Reserve research output; not subject to copyright under
-17 U.S.C. s. 105.
+Copyright Federal Reserve Bank of Atlanta, which allows reproduction with
+attribution, not for commercial gain:
+\url{https://www.atlantafed.org/en/terms-of-use}.
 }
 \usage{
 wu_xia
 }
 \description{
 The monthly Wu-Xia shadow federal funds rate from Wu and Xia (2016),
-maintained and published by the Federal Reserve Bank of Atlanta. The
-shadow rate is the authors' estimate of what the federal funds rate
-would have been during zero-lower-bound episodes (2008-12 to 2015-12
-and 2020-03 to 2022-02) had policy rates been allowed to go negative.
-The companion effective federal funds rate (\code{effr}) is included for
-reference.
+published by the Federal Reserve Bank of Atlanta. The shadow rate is the
+short rate implied by the authors' term structure model. When the federal
+funds rate is at its lower bound (2008-12 to 2015-12, and from 2020-03)
+the shadow rate can go below it, and is used to summarise the stance of
+policy. The effective federal funds rate (\code{effr}) is included for reference.
 }
 \details{
 \strong{Stance vs shock.} The shadow rate is a \strong{stance measure}, not a
@@ -52,15 +52,11 @@ for characterising the zero-lower-bound policy stance.
 Banking} 52(4), \doi{10.1111/jmcb.12613}) shows that estimates from the
 Wu-Xia model are sensitive to minor choices in estimation. In the working
 paper version those are the lower bound and whether 30-year rates are
-included.
-Wu-Xia's three-factor shadow-rate term-structure model (SRTSM) and
-Krippner's two-factor SSR can differ by 50 to 150 basis points at the
-2014 and 2021 troughs. Results that rely on Wu-Xia alone should be
-replicated with at least one alternative shadow-rate series.
+included. Check a result that relies on Wu-Xia alone against another
+shadow-rate series.
 
-\strong{Vintage.} This bundled series is the Atlanta Fed monthly update
-current as of the package build. Historical values are filtered
-estimates and can change when new data arrives; users needing a
-fixed vintage should download the archived Atlanta Fed file directly.
+\strong{Vintage.} The series ends in February 2022. The Atlanta Fed suspended
+updates in April 2022, for as long as the target range for the federal funds
+rate is above 0 to 0.25 percent.
 }
 \keyword{datasets}

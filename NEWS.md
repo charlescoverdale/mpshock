@@ -1,5 +1,68 @@
 # mpshock (development version)
 
+## Two series were cut short
+
+* `gss_target` and `gss_path` now run to June 2019, the end of Swanson's
+  sample. They stopped at October 2015. In his workbook the dates of the last
+  29 announcements are stored as text, and the build script dropped every row
+  whose date was not a number. **Results change** for any sample that reaches
+  past October 2015: the two series go from 290 to 334 months with a value.
+  Values up to October 2015 are the same.
+
+  Every build script now stops if a row does not parse or a month is missing.
+
+## Terms of use
+
+* `wu_xia` was labelled as public domain. The Federal Reserve Bank of Atlanta
+  holds the copyright; it allows reproduction with attribution, not for
+  commercial gain. `ukmpd` was labelled only as a working paper supplement.
+  The Bank of England's terms allow personal use and internal non-commercial
+  use, and ask you to request permission for anything else. The help pages, the
+  `license` attribute, `mp_source()`, the README and the new `LICENSE.note`
+  give the terms of every series.
+
+## Corrected descriptions of the series
+
+These help pages described the authors' methods wrongly. The data are
+unchanged.
+
+* `cesa_bianchi_uk`: the monthly values are not sums. The authors spread each
+  surprise over two months by the day of the meeting, and they include
+  *Inflation Report* publications as well as MPC decisions.
+* `ukmpd`: the factors come from short sterling futures and gilt yields, not
+  from OIS rates or the FTSE 100. The help now says what a value of 1 means for
+  each factor.
+* `cloyne_hurtgen_uk`: the forecasts are of output growth and inflation, up to
+  two quarters ahead, not of unemployment as well and up to two years. The
+  bundled column is an extension of the original series.
+* `beckers_au`: one of the three credit spreads is for US corporate bonds; they
+  are not all domestic. The series was estimated again from the RBA's data file
+  and matches.
+* `hambur_haque_au`: the components come from a term structure model that
+  separates expected rates from term premia.
+* `gss_target` and `gss_path`: the path factor is scaled over the whole sample,
+  not to 2008, and there are two zero restrictions, not one.
+* `miranda_agrippino_ricco`: forecasts are taken out at each announcement
+  first; adding up by month comes after.
+* `bauer_swanson`: the zero in September 2001 is an announcement the authors
+  leave out.
+* `wu_xia`: a claim about the gap to another shadow rate had no source and is
+  gone.
+
+## Bug fixes from a second reading
+
+* Choosing columns, as in `x[c("date", "shock")]`, keeps the units, frequency
+  and source of a series. It dropped them, so a quarterly series could print as
+  monthly. `mp_to_quarterly()` keeps them too.
+* `mp_to_quarterly()` and `mp_cumulate()` stop if given two series stacked with
+  `rbind()`. They added the two together.
+* `mp_cumulate()` follows the dates. It followed the order of the rows.
+* `mp_shock()` warns when `start` and `end` leave nothing.
+* `mp_source()` also gives units and terms of use, and leaves out the DOI line
+  for `beckers_au`, which has none.
+* `citation("mpshock")` prints Bauer, Swanson, Wu and Xia. It printed "D.
+  Bauer", "T. Swanson", "Cynthia Wu" and "Dora Xia" as surnames.
+
 ## Corrected claims about other papers
 
 Every paper cited in the help was looked up, and the papers behind specific

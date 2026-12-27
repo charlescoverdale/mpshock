@@ -6,15 +6,18 @@
 #
 # Data maintained by the Federal Reserve Bank of Atlanta at
 # https://www.atlantafed.org/research-and-data/data/wu-xia-shadow-federal-funds-rate
-# The series is produced as part of US Federal Reserve research and is
-# therefore not subject to copyright under 17 U.S.C. S 105 (public domain).
-# Bundleable.
+# The Bank holds the copyright. Its terms of use allow reproduction with
+# attribution to the Federal Reserve Bank of Atlanta, not for commercial gain:
+# https://www.atlantafed.org/en/terms-of-use
+#
+# The workbook is not in git: download it from the page above and save it as
+# data-raw/WuXiaShadowRate.xlsx. The Bank suspended updates in April 2022, so
+# the file has not changed since.
 #
 # The bundled series is the monthly Wu-Xia shadow federal funds rate, with
 # the companion effective federal funds rate alongside. The shadow rate is
-# the authors' estimate of what the federal funds rate would have been
-# during zero-lower-bound episodes (2008-12 to 2015-12 and 2020-03 to 2022-02)
-# had policy rates been allowed to go negative. Unit is percentage points,
+# the short rate implied by the authors' term structure model when the federal
+# funds rate is at its lower bound (2008-12 to 2015-12 and from 2020-03). Unit is percentage points,
 # annualised.
 #
 # Note: this is a stance measure (level), not a shock. Users running IRFs
@@ -35,8 +38,11 @@ d$date <- as.Date(d$date)
 d$effr <- as.numeric(d$effr)
 d$shadow_rate <- as.numeric(d$shadow_rate)
 
-# Keep rows with either effr or shadow_rate observed
-d <- d[!(is.na(d$effr) & is.na(d$shadow_rate)), , drop = FALSE]
+# Every row must have a date and a rate; a row that does not parse is a fault,
+# not something to drop
+stopifnot(!anyNA(d$date), !anyNA(d$effr),
+          identical(d$date, seq(as.Date("1960-01-01"), as.Date("2022-02-01"),
+                                by = "month")))
 
 # First-difference of shadow rate as the "shock" default column: this makes
 # the series directly comparable with other mp_shock objects and usable as
@@ -55,8 +61,8 @@ attr(out, "frequency") <- "monthly"
 attr(out, "units") <- "percentage points per annum"
 attr(out, "source_doi") <- "10.1111/jmcb.12300"
 attr(out, "source_url") <- "https://www.atlantafed.org/research-and-data/data/wu-xia-shadow-federal-funds-rate"
-attr(out, "license") <- "Public domain (US Federal Reserve research output)"
-attr(out, "downloaded") <- Sys.Date()
+attr(out, "license") <- "Copyright Federal Reserve Bank of Atlanta; non-commercial reproduction with attribution"
+attr(out, "downloaded") <- as.Date("2026-04-18") # date of the workbook
 attr(out, "note") <- "shock = first difference of shadow_rate"
 
 wu_xia <- out

@@ -135,17 +135,17 @@ mp_shock(series, start = NULL, end = NULL)
 **Arguments**
 
 - `series`: Character(1). Name of the series. See `mp_list()` for available series.
-- `start, end`: Optional `Date` or character (YYYY-MM-DD) filters on the returned series. If `NULL`, returns the full bundled span. Text that puts the day or month first is an error.
+- `start, end`: Optional `Date` or character (YYYY-MM-DD) filters on the returned series. If `NULL`, returns the full bundled span. Text that puts the day or month first is an error. Each observation is dated by the first day of its month or quarter, so `start = "2008-01-15"` leaves January 2008 out. A window with no observations gives a warning.
 
 **Returns**
 
 A data frame with class `c("mp_shock", "data.frame")` and columns:
 
-- `date`: `Date`, first day of the observation month.
-- `shock`: `numeric`, the shock value in the units published by the source (see `mp_source()` and the per-series help files for units and scaling conventions).
+- `date`: `Date`, first day of the observation month (of the quarter for beckers_au).
+- `shock`: `numeric`, the shock value (see `mp_source()` and the per-series help files for units and scaling conventions).
 - `series`: `character`, the series identifier.
 
-Some series carry additional columns. bauer_swanson returns `mps_raw` alongside `shock` (the orthogonalised surprise); miranda_agrippino_ricco returns `info`; wu_xia returns `shadow_rate` and `effr`; ukmpd returns `path` and `qe`; hambur_haque_au returns `action`, `path` and `term_premium`; beckers_au returns `bt` and `rate_chg`.
+The object also has attributes: `series`, `frequency`, `units`, `source_doi`, `source_url`, `license` and `downloaded` (the date of the source file). They stay with it through filtering, `mp_cumulate()` and `mp_to_quarterly()`; read one with `attr(x, "units")`. Some series carry additional columns. bauer_swanson returns `mps_raw` alongside `shock` (the orthogonalised surprise); miranda_agrippino_ricco returns `info`; wu_xia returns `shadow_rate` and `effr`; ukmpd returns `path` and `qe`; hambur_haque_au returns `action`, `path` and `term_premium`; beckers_au returns `bt` and `rate_chg`.
 
 **Example**
 
@@ -164,7 +164,7 @@ ns_gfc <- mp_shock("nakamura_steinsson",
 
 **Citation and provenance for a shock series**
 
-Returns a single-row data frame with the author, DOI, source URL, and short description for the named series. Also prints the citation to the console.
+Returns a single-row data frame with the author, DOI, source URL, units, terms of use, and short description for the named series. Also prints them to the console.
 
 **Usage**
 
@@ -178,7 +178,7 @@ mp_source(series)
 
 **Returns**
 
-Invisibly, a one-row data frame with columns `series`, `author`, `doi`, `source_url`, `description`.
+Invisibly, a one-row data frame with columns `series`, `author`, `doi`, `source_url`, `description`, `units` and `license`. `doi` is empty for beckers_au, which has none.
 
 **Example**
 
@@ -207,7 +207,7 @@ mp_to_quarterly(shock, method = c("sum", "mean", "end"))
 
 **Returns**
 
-A data frame with one row per quarter, containing a `date` column set to the first day of the quarter, the aggregated `shock` column, and the series identifier. Class `c("mp_shock", "data.frame")`.
+A data frame with one row per quarter, containing a `date` column set to the first day of the quarter, the aggregated `shock` column, and the series identifier. Class `c("mp_shock", "data.frame")`, with the attributes of `shock` and `frequency = "quarterly"`.
 
 **Example**
 

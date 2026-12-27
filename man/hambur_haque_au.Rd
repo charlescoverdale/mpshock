@@ -33,20 +33,20 @@ hambur_haque_au
 }
 \description{
 High-frequency monetary policy surprise for Australia, decomposed
-into three components (action, path, and term premium) by a principal-
-component rotation of changes in overnight-indexed swap and Australian
-Government Securities yields around RBA cash-rate decisions. Monthly
+into three components (action, path, and term premium) from the change in
+the Australian yield curve around RBA cash-rate decisions. Monthly
 frequency; months with no RBA board meeting (each January) are coded
 zero.
 }
 \details{
-\strong{Identification.} Three PC components are rotated to isolate
-(i) \code{action}, the current-meeting cash-rate surprise;
-(ii) \code{path}, the forward-guidance surprise in expected short rates;
-(iii) \code{term_premium}, the residual long-end move attributable to
-duration / term-premium effects. \code{shock} is set to \code{action} for
-pipeline compatibility; users running multi-factor IRFs should use
-the individual component columns.
+\strong{Identification.} The authors measure how the yield curve, from overnight
+indexed swaps and Australian Government Securities, moves around each
+decision. An affine term structure model splits the move into changes in
+expected short rates and changes in term premia. Two principal components of
+the first are rotated into (i) \code{action}, the surprise in the current cash
+rate, and (ii) \code{path}, news about later rates that leaves the current one
+alone. (iii) \code{term_premium} is the main component of the change in term
+premia that the other two do not explain. \code{shock} is a copy of \code{action}.
 
 \strong{Units.} The authors' file holds component scores, whose sign and
 scale are arbitrary. The package converts them to percentage points, with
@@ -61,12 +61,9 @@ column by its factor to recover the original score.
 December 2001 and February to August 2002, so those months are \code{NA}. The
 RBA changed the cash rate in December 2001, May 2002 and June 2002.
 
-\strong{Coverage.} The bundled series spans April 2001 to December 2019,
-matching the published paper. The RBA has not released a maintained
-extension covering the COVID-era LSAP period.
+\strong{Coverage.} April 2001 to December 2019, the whole of the authors' file.
 
-\strong{Licence.} Published as an RBA Research Discussion Paper under
-Commonwealth of Australia Creative Commons Attribution 4.0
-International licence.
+\strong{Licence.} Published with an RBA Research Discussion Paper under a Creative
+Commons Attribution 4.0 International licence.
 }
 \keyword{datasets}

@@ -29,18 +29,33 @@ library(readxl)
 raw_xlsx <- "data-raw/gss_swanson.xlsx"
 stopifnot(file.exists(raw_xlsx))
 
-# First two rows are headers; data starts on row 3. Column 1 is Excel
-# serial date; columns 2-5 are FFR, Forward Guidance, LSAP, -LSAP factors.
+# First two rows are headers; data starts on row 3. Columns 2-5 are FFR,
+# Forward Guidance, LSAP, -LSAP factors. Column 1 is a date, stored as an Excel
+# serial number up to October 2015 and as text (12/16/2015) after that, so read
+# everything as text and convert each kind.
 d <- readxl::read_excel(raw_xlsx, sheet = "Data", col_names = FALSE,
-                        skip = 2)
-names(d) <- c("excel_date", "ffr", "fg", "lsap", "nlsap")
+                        skip = 2, col_types = "text")
+names(d) <- c("raw_date", "ffr", "fg", "lsap", "nlsap")
 
-d$date <- as.Date(as.numeric(d$excel_date), origin = "1899-12-30")
+is_serial <- grepl("^[0-9.]+$", d$raw_date)
+d$date <- as.Date(d$raw_date, format = "%m/%d/%Y")
+d$date[is_serial] <- as.Date(as.numeric(d$raw_date[is_serial]),
+                             origin = "1899-12-30")
 d$ffr <- as.numeric(d$ffr)
 d$fg  <- as.numeric(d$fg)
-d <- d[!is.na(d$date), c("date", "ffr", "fg"), drop = FALSE]
+d <- d[, c("date", "ffr", "fg"), drop = FALSE]
 
-stopifnot(abs(sd(d$ffr[d$date < as.Date("2009-01-01")]) - 1) < 1e-4)
+# The paper has 241 announcements, July 1991 to June 2019. It scales the target
+# factor to a standard deviation of 1 from July 1991 to December 2008 and the
+# path factor to 1 over the whole sample (dividing by n, not n - 1). A row lost
+# on the way breaks the second.
+n <- nrow(d)
+stopifnot(
+  n == 241L, !anyNA(d), !is.unsorted(d$date, strictly = TRUE),
+  identical(range(d$date), as.Date(c("1991-07-05", "2019-06-19"))),
+  abs(sd(d$ffr[d$date < as.Date("2009-01-01")]) - 1) < 1e-4,
+  abs(sd(d$fg) * sqrt((n - 1) / n) - 1) < 1e-4
+)
 
 # The FOMC also met and issued statements on 17 September 2001 and 9 May 2010.
 # The file has no row for either, and neither month has another meeting.
@@ -55,8 +70,8 @@ monthly_span <- seq(
 )
 d$month_start <- as.Date(format(d$date, "%Y-%m-01"))
 
-agg_ffr <- aggregate(ffr ~ month_start, data = d, FUN = sum, na.rm = TRUE)
-agg_fg  <- aggregate(fg  ~ month_start, data = d, FUN = sum, na.rm = TRUE)
+agg_ffr <- aggregate(ffr ~ month_start, data = d, FUN = sum)
+agg_fg  <- aggregate(fg  ~ month_start, data = d, FUN = sum)
 
 build_one <- function(series_id, values_df, value_col) {
   out <- data.frame(date = monthly_span, shock = 0, stringsAsFactors = FALSE)
@@ -71,7 +86,7 @@ build_one <- function(series_id, values_df, value_col) {
   attr(out, "units") <- "standard deviations"
   attr(out, "source_doi") <- "10.1016/j.jmoneco.2020.09.003"
   attr(out, "source_url") <- "https://sites.socsci.uci.edu/~swanson2/"
-  attr(out, "license") <- "Academic research data; cite Swanson (2021)"
+  attr(out, "license") <- "No licence stated by the author; cite Swanson (2021)"
   attr(out, "downloaded") <- as.Date("2026-04-18") # date of the workbook
   out
 }

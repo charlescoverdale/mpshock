@@ -16,9 +16,8 @@ A data frame with columns:
 Cloyne, J., & Hurtgen, P. (2016). "The Macroeconomic Effects
 of Monetary Policy: A New Measure for the United Kingdom."
 \emph{American Economic Journal: Macroeconomics} 8(4): 75-102.
-\doi{10.1257/mac.20150093}. Replication data on openICPSR
-project 114114; bundled vintage is the Cesa-Bianchi-Thwaites-
-Vicondoa (2020) re-compilation available at
+\doi{10.1257/mac.20150093}. Data: workbook of Cesa-Bianchi, Thwaites, and
+Vicondoa (2020, \doi{10.1016/j.euroecorev.2020.103375}),
 \url{https://sites.google.com/site/ambropo/publications}.
 }
 \usage{
@@ -26,24 +25,24 @@ cloyne_hurtgen_uk
 }
 \description{
 Narrative Romer-Romer-style monetary policy shock for the United
-Kingdom. Cash-rate changes are purged of their systematic response
-to Bank of England internal forecasts, leaving a series of exogenous
-policy innovations. Monthly frequency.
+Kingdom. Changes in Bank Rate are purged of their systematic response to
+forecasts, leaving the part that policymakers' information does not
+explain. Monthly frequency.
 }
 \details{
-\strong{Narrative identification.} Cloyne and Hurtgen (2016) read the
-Bank of England \emph{Inflation Report} forecasts and regress each Bank
-Rate change on the Bank's own real-time projections for output,
-unemployment, and inflation at horizons up to two years. The
-residual is the "narrative" shock. The bundled series is the
-extension carried forward by Cesa-Bianchi, Thwaites, and Vicondoa
-using the same methodology; the original paper covers 1975 to 2007
-but the bundled vintage is the CTV re-compiled version from 1997-06
-onwards.
+\strong{Narrative identification.} Cloyne and Hurtgen (2016) regress the change in
+Bank Rate at each policy decision on what policymakers knew at the time:
+forecasts of output growth and inflation for the current quarter and the two
+ahead, the revisions to them, the previous quarter's data, unemployment in
+the three months before, and the level of interest rates two weeks before.
+The forecasts are the Bank of England's \emph{Inflation Report} projections from
+1993 and those of the National Institute of Economic and Social Research
+before that. The residual is the shock. (This follows the working paper, Bank
+of England Staff Working Paper 493.)
 
-\strong{Comparison with HFI.} Narrative shocks are typically lower-
-frequency than high-frequency event-window surprises and capture
-broader policy reassessments. They can differ materially from
-\link{cesa_bianchi_uk} and \link{ukmpd} even on common sample.
+\strong{Which version.} The original paper covers 1975 to 2007. The series here
+is the column headed "Extension of Cloyne and Hurtgen (2016)" in the workbook
+of Cesa-Bianchi, Thwaites, and Vicondoa (2020), which starts in June 1997 and
+runs to February 2009. For the original data, see openICPSR project 114114.
 }
 \keyword{datasets}

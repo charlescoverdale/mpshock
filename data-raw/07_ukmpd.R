@@ -29,9 +29,25 @@ d$Target <- as.numeric(d$Target)
 d$Path <- as.numeric(d$Path)
 d$QE <- as.numeric(d$QE)
 
+# Every event must have a date, a type and three factors: a row that does not
+# parse is a fault, not something to drop
+stopifnot(!anyNA(d[c("Datetime", "isMPC", "Target", "Path", "QE")]))
+
+# Units. The factors are scaled so that Target moves the first three-month
+# sterling future one for one, Path the fourth and QE the 10-year gilt yield.
+events <- readxl::read_excel(raw_xlsx, sheet = "surprises", na = c("", "NA"))
+stopifnot(identical(as.Date(events$Datetime), d$Datetime))
+effect <- function(asset, factor) {
+  coef(lm(as.numeric(events[[asset]]) ~ Target + Path + QE, data = d))[[factor]]
+}
+stopifnot(
+  abs(effect("FSScm1", "Target") - 1) < 0.03,
+  abs(effect("FSScm4", "Path") - 1) < 0.03,
+  abs(effect("GB10YT=RR", "QE") - 1) < 0.03
+)
+
 # Keep MPC-announcement rows
-mpc <- d[!is.na(d$isMPC) & d$isMPC == 1L & !is.na(d$Datetime), ,
-         drop = FALSE]
+mpc <- d[d$isMPC == 1L, , drop = FALSE]
 
 # Aggregate to monthly: sum within calendar month, zero for no-meeting months
 first_date <- min(mpc$Datetime, na.rm = TRUE)
@@ -74,7 +90,7 @@ attr(out, "frequency") <- "monthly"
 attr(out, "units") <- "percentage points"
 attr(out, "source_doi") <- "10.1016/j.jmoneco.2024.103645"
 attr(out, "source_url") <- "https://www.bankofengland.co.uk/working-paper/2023/measuring-monetary-policy-in-the-uk-ukmpd"
-attr(out, "license") <- "Bank of England staff working paper supplement"
+attr(out, "license") <- "Copyright Bank of England, built on LSEG data; re-use beyond personal or internal non-commercial use needs the Bank's permission"
 attr(out, "downloaded") <- as.Date("2026-12-19") # date of the workbook
 
 ukmpd <- out

@@ -287,7 +287,7 @@ dist_df <- do.call(rbind, lapply(
   function(s) {
     d <- mp_shock(s)
     x <- d$shock[!is.na(d$shock) & d$shock != 0]
-    data.frame(series = short_for_plot[s], shock = x,
+    data.frame(series = short_for_plot[[s]], shock = x,
                country = meta$country[meta$series == s])
   }
 ))
@@ -311,6 +311,69 @@ p_dist <- ggplot(dist_df, aes(x = series, y = shock, colour = country)) +
 
 ggsave(file.path(fig_dir, "distribution.pdf"),
        p_dist, width = 5.5, height = 3.2, device = cairo_pdf)
+
+# ---- Numbers quoted in the paper and slides ----------------------------------
+
+# Each is checked here, so the text cannot drift away from the data
+near <- function(x, quoted, digits) all(round(x, digits) == quoted)
+four <- c("nakamura_steinsson", "bauer_swanson", "jarocinski_karadi_mp",
+          "miranda_agrippino_ricco")
+pairs_of <- function(m) m[upper.tri(m)]
+common <- cor_mat[four, four]
+all_months <- cor(panel[, four], use = "pairwise.complete.obs")
+fall <- function(s, from, to) {
+  x <- panel[[s]][panel$date >= as.Date(from) & panel$date <= as.Date(to)]
+  sum(x, na.rm = TRUE)
+}
+us_2001 <- vapply(four, fall, 0, "2001-01-01", "2001-12-31")
+crisis <- vapply(four, fall, 0, "2008-09-01", "2009-06-30")
+total <- vapply(four, fall, 0, "2000-02-01", "2014-03-31")
+ns_missing <- is.na(panel$nakamura_steinsson)
+sd_units <- function(series, month) {
+  x <- mp_shock(series)
+  sd_full <- sd(x$shock[!is.na(x$shock) & x$shock != 0])
+  x$shock[format(x$date, "%Y-%m") == month] / sd_full
+}
+path_of <- function(country, from, to) {
+  x <- cross_country[cross_country$country == country, ]
+  x$shock_cum[x$date >= as.Date(from) & x$date <= as.Date(to)]
+}
+over_2022 <- function(country) {
+  sum(diff(c(path_of(country, "2021-12-01", "2021-12-01"),
+             path_of(country, "2022-01-01", "2022-12-01"))))
+}
+stopifnot(
+  sum(used) == 159L, sum(ns_missing) == 11L,
+  near(range(pairs_of(common)), c(0.47, 0.81), 2),
+  near(range(pairs_of(all_months)), c(0.58, 0.81), 2),
+  max(pairs_of(common)) == common["nakamura_steinsson", "bauer_swanson"],
+  min(pairs_of(common)) == common["jarocinski_karadi_mp", "miranda_agrippino_ricco"],
+  near(range(us_2001), c(-0.9, -0.3), 1),
+  near(crisis[c("jarocinski_karadi_mp", "bauer_swanson", "miranda_agrippino_ricco")],
+       c(-0.35, 0.32, 0.24), 2),
+  near(total["jarocinski_karadi_mp"], -1.2, 1),
+  all(abs(total[setdiff(four, "jarocinski_karadi_mp")]) < 0.3),
+  near(sum(panel$jarocinski_karadi_mp[!ns_missing]), -0.6, 1),
+  near(sd_units("ukmpd", "2008-11"), -8.0, 1),
+  near(sd_units("ukmpd", "2008-12"), 4.0, 1),
+  near(sd_units("hambur_haque_au", "2008-10"), -7.9, 1),
+  near(sd_units("hambur_haque_au", "2008-11"), -4.5, 1),
+  near(sd_units("hambur_haque_au", "2009-03"), 4.3, 1),
+  near(sd_units("bauer_swanson", "2008-09"), 3.0, 1),
+  near(sd_units("bauer_swanson", "2020-03"), -6.1, 1),
+  near(over_2022("United States"), 3.9, 1),
+  near(over_2022("United Kingdom"), -5.4, 1),
+  diff(range(path_of("United Kingdom", "2010-01-01", "2015-12-31"), na.rm = TRUE)) < 2.5,
+  nrow(mp_shock("gss_target")) == 336L, sum(is.na(mp_shock("gss_path")$shock)) == 2L,
+  nrow(mp_shock("bauer_swanson")) == 431L, nrow(mp_shock("ukmpd")) == 352L,
+  sum(is.na(mp_shock("ukmpd")$shock)) == 6L,
+  nrow(mp_shock("jarocinski_karadi_mp")) == 440L,
+  nrow(mp_shock("miranda_agrippino_ricco")) == 342L,
+  sum(!is.na(mp_shock("wu_xia")$shadow_rate)) == 386L,
+  nrow(mp_shock("cesa_bianchi_uk")) == 212L, nrow(mp_shock("cloyne_hurtgen_uk")) == 141L,
+  nrow(mp_shock("hambur_haque_au")) == 225L, sum(is.na(mp_shock("hambur_haque_au")$shock)) == 8L,
+  nrow(mp_shock("beckers_au")) == 100L
+)
 
 # ---- LaTeX tables ------------------------------------------------------------
 

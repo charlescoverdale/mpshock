@@ -7,8 +7,8 @@ Authors@R: person("Charles", "Coverdale", email = "charlesfcoverdale@gmail.com",
 Description: Provides a curated multi-country collection of monetary
     policy shock and stance series from the empirical macroeconomics
     literature, bundled as tidy data frames with provenance metadata.
-    Version 0.1.0 includes thirteen series covering the United States,
-    United Kingdom, and Australia: for the US, the policy news shock of
+    Thirteen series cover the United States, United Kingdom, and
+    Australia: for the US, the policy news shock of
     Nakamura and Steinsson (2018) <doi:10.1093/qje/qjy004>, the
     orthogonalised surprise of Bauer and Swanson (2023)
     <doi:10.1086/723574>, the target and path factors of the
@@ -31,7 +31,7 @@ Description: Provides a curated multi-country collection of monetary
     no runtime network access is required.
 License: MIT + file LICENSE
 Encoding: UTF-8
-Language: en-US
+Language: en-GB
 URL: https://charlescoverdale.github.io/mpshock/, https://github.com/charlescoverdale/mpshock
 BugReports: https://github.com/charlescoverdale/mpshock/issues
 Roxygen: list(markdown = TRUE)

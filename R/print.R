@@ -14,33 +14,44 @@
 #'
 #' @export
 print.mp_shock <- function(x, n = 10L, ...) {
-  series <- attr(x, "series") %||% if ("series" %in% names(x)) x$series[1L] else "(unknown)"
-  freq <- attr(x, "frequency") %||% "monthly"
+  series <- series_name(x)
   n_obs <- nrow(x)
-  date_range <- if (n_obs > 0L) {
-    paste0(format(min(x$date, na.rm = TRUE)), " to ", format(max(x$date, na.rm = TRUE)))
-  } else {
-    "(empty)"
+  dates <- if (inherits(x$date, "Date")) x$date[!is.na(x$date)]
+  date_range <- if (n_obs == 0L) {
+    "empty"
+  } else if (length(dates) > 0L) {
+    paste(format(min(dates)), "to", format(max(dates)))
   }
+  facts <- paste(c(attr(x, "frequency"), paste(n_obs, "obs"), date_range),
+                 collapse = ", ")
+  name <- if (length(series) > 1L) paste(length(series), "series") else series
 
-  cli::cli_inform(c(
-    "{.strong <mp_shock>} {series} [{freq}, {n_obs} obs, {date_range}]"
-  ))
+  cli::cli_inform("{.strong <mp_shock>} {name} [{facts}]")
 
   df <- as.data.frame(x)
-  df$series <- NULL
+  if (length(series) == 1L) df$series <- NULL
   head_n <- min(n, n_obs)
   if (head_n > 0L) {
     print(utils::head(df, head_n), row.names = FALSE)
   }
   if (n_obs > head_n) {
-    cli::cli_inform("... {n_obs - head_n} more row{?s}. Call {.code mp_source({.val {series}})} for citation.")
+    more <- "... {n_obs - head_n} more row{?s}."
+    if (length(series) == 1L) {
+      more <- paste(more, "Call {.code mp_source({.val {series}})} for citation.")
+    }
+    cli::cli_inform(more)
   }
   invisible(x)
 }
 
 #' @export
 format.mp_shock <- function(x, ...) {
-  series <- attr(x, "series") %||% "mp_shock"
-  sprintf("<mp_shock: %s, %d obs>", series, nrow(x))
+  sprintf("<mp_shock: %s, %d obs>", paste(series_name(x), collapse = " + "), nrow(x))
+}
+
+# Base R drops the units, frequency and source when columns are selected
+#' @export
+`[.mp_shock` <- function(x, ...) {
+  out <- NextMethod()
+  if (is.data.frame(out)) copy_provenance(out, x) else out
 }

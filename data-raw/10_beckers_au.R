@@ -11,11 +11,10 @@
 # (https://www.rba.gov.au/copyright/).
 #
 # The Beckers series is a Romer-Romer-style identified monetary-policy
-# shock for Australia constructed from RBA cash-rate changes orthogonal
-# to the Bank's internal forecasts (Bishop-Tulip, "BT") and to
-# cash-rate-futures-implied expectations ("BT-CS1" through "BT-CS4").
-# The headline series "BT-CS" is BT further augmented with credit-spread
-# information (Beckers's contribution).
+# shock for Australia: the residual of RBA cash-rate changes on the lagged cash
+# rate and the Bank's forecasts and forecast revisions (Bishop-Tulip, "BT").
+# "BT-CS1" to "BT-CS4" each add one financial measure (three credit spreads and
+# the VIX). The headline series "BT-CS" adds the three credit spreads together.
 # Quarterly frequency, 1994-Q1 to 2018-Q4.
 
 library(readxl)
@@ -37,8 +36,30 @@ d$date <- as.Date(sprintf("%s-%02d-01", format(meeting, "%Y"), quarter_month))
 d$shock    <- as.numeric(d$`BT-CS`)
 d$bt       <- as.numeric(d$`Bishop-Tulip (BT)`)
 d$rate_chg <- as.numeric(d$`Cash Rate Change`)
-d <- d[!is.na(d$date), , drop = FALSE]
-d <- d[order(d$date), , drop = FALSE]
+stopifnot(!anyNA(d[c("date", "shock", "bt", "rate_chg")]))
+
+# Estimate both rules again from the RBA's monthly data and compare: the
+# regressors are those of Code/02a_rr_regression.r in the zip
+beckers_data <- new.env()
+unzip("data-raw/beckers_au.zip", files = "Data/data_final.RData",
+      exdir = tempdir())
+load(file.path(tempdir(), "Data", "data_final.RData"), beckers_data)
+monthly <- as.data.frame(beckers_data$data_mthly)
+lag1 <- function(x) c(NA, x[-length(x)])
+spreads <- c("sprd_ir_bab_ois3", "sprd_ir_lbiz_bab3", "sprd_ir_us_cbb_gb10")
+monthly[c("lagged_cr", spreads)] <- lapply(monthly[c("cr", spreads)], lag1)
+monthly <- monthly[which(monthly$fc_mth == 1 &
+                           as.Date(monthly$Date) >= as.Date("1994-01-01") &
+                           as.Date(monthly$Date) <= as.Date("2018-12-31")), ]
+forecasts <- c("fccpiiq2", "fcgdpq2", "fcurq0", "fcrcpiiq2", "fcrgdpq2")
+residual <- function(x) {
+  unname(residuals(lm(reformulate(x, "cr_chg"), monthly,
+                      na.action = na.exclude)))
+}
+stopifnot(
+  max(abs(residual(c("lagged_cr", forecasts)) - d$bt)) < 1e-10,
+  max(abs(residual(c("lagged_cr", forecasts, spreads)) - d$shock)) < 1e-10
+)
 
 out <- d[, c("date", "shock", "bt", "rate_chg"), drop = FALSE]
 out$series <- "beckers_au"

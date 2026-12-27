@@ -54,14 +54,21 @@ information of the Fed's, stays in MPS_ORTH. Hoesch, Rossi, and
 Sekhposyan (2023, \doi{10.1257/mac.20200068}) find that this information
 channel was important historically and is much weaker in recent years.
 
-\strong{March to December 2020.} The notes in the source workbook recommend
-leaving these months out, or using the raw MPS (\code{mps_raw}) for them,
-because the regression that produces MPS_ORTH excludes them. The
-workbook's monthly sheet still has MPS_ORTH values there, and \code{shock}
-carries them unchanged.
+\strong{March to December 2020.} The notes in the source workbook say that
+MPS_ORTH is not calculated for these months, because the regression that
+produces it leaves them out, and recommend dropping them or using the raw MPS
+(\code{mps_raw}) instead. The workbook's monthly sheet has values there all the
+same, and \code{shock} carries them unchanged: March 2020 is -0.378, the largest
+in the series.
 
-\strong{Vintage.} Bundled from the FRBSF-maintained update covering through
-December 2023. For a frozen vintage, download directly from the source
-URL in \code{\link[=mp_source]{mp_source()}}.
+\strong{September 2001.} Zero, as in the authors' monthly sheet, but not for want
+of an announcement. They leave out the one of 17 September 2001, made before
+markets opened for the first time since the attacks of 11 September.
+
+\strong{Vintage.} The authors' update of 11 October 2024, which runs to December
+2023 and was still the current one in December 2026.
+
+\strong{Terms.} The San Francisco Fed allows reproduction that is credited to it
+and not for private gain; see \url{https://www.frbsf.org/site-policies}.
 }
 \keyword{datasets}

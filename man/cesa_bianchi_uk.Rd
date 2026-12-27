@@ -23,25 +23,29 @@ frequency identification approach." \emph{European Economic Review}
 cesa_bianchi_uk
 }
 \description{
-High-frequency monetary policy surprise for the United Kingdom,
-constructed from tight-window changes in three-month sterling futures
-around Bank of England MPC announcements. Kuttner-style
-identification adapted for the UK. Monthly frequency.
+High-frequency monetary policy surprise for the United Kingdom: changes in
+three-month sterling futures in a 30-minute window around MPC decisions and
+\emph{Inflation Report} publications. Monthly, with each surprise spread over two
+months.
 }
 \details{
-\strong{Identification.} Surprises are extracted as the change in the rate
-implied by three-month sterling futures in a 30-minute window around
-each MPC announcement, isolating the unexpected component of the policy
-decision. The authors publish the series monthly, and the zeros in it are
-theirs. One is October 2008, when the MPC cut Bank Rate at an unscheduled
-meeting on 8 October.
+\strong{Identification.} The surprise is the change in the rate implied by the
+second three-month sterling future, from 10 minutes before the event to 20
+minutes after. The events are the MPC's rate decisions and the publication
+of its quarterly \emph{Inflation Report}. This is how the authors' working paper
+(Bank of England Staff Working Paper 615) describes them; the published
+version was not checked.
 
-\strong{Superseded.} For the same identification strategy with a richer
-asset-price menu and ongoing maintenance, use \link{ukmpd}. The CTV series
-remains useful as a historical reference and for comparisons with
-pre-UKMPD empirical literature.
+\strong{Timing.} The monthly values are not sums. The authors follow Gertler and
+Karadi (2015), who spread a surprise over the month after it: a surprise on
+the 10th of a 30-day month counts for about two thirds in that month and for
+the rest in the next. A turning point can therefore show a month later than
+in \link{ukmpd}, which adds up the surprises of each calendar month.
 
-\strong{Vintage.} Static at the published version (1997-06 to 2015-01).
-No extension maintained by the authors.
+\strong{Zeros.} They are the authors' own. One is October 2008, when the MPC cut
+Bank Rate at an unscheduled meeting on 8 October.
+
+\strong{Coverage.} The file stops in January 2015. For later years use \link{ukmpd},
+which is still updated.
 }
 \keyword{datasets}

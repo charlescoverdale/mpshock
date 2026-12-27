@@ -35,7 +35,8 @@
 #' @return A data frame with one row per quarter, containing a `date`
 #'   column set to the first day of the quarter, the aggregated `shock`
 #'   column, and the series identifier. Class `c("mp_shock",
-#'   "data.frame")`.
+#'   "data.frame")`, with the attributes of `shock` and
+#'   `frequency = "quarterly"`.
 #'
 #' @examples
 #' ns_q <- mp_to_quarterly(mp_shock("nakamura_steinsson"), method = "sum")
@@ -47,6 +48,7 @@ mp_to_quarterly <- function(shock, method = c("sum", "mean", "end")) {
     cli::cli_abort("{.arg shock} must be an {.cls mp_shock} object.")
   }
   method <- match.arg(method)
+  check_one_series(shock)
 
   numeric_cols <- setdiff(
     names(shock)[vapply(shock, is.numeric, logical(1))],
@@ -85,7 +87,7 @@ mp_to_quarterly <- function(shock, method = c("sum", "mean", "end")) {
   row.names(out) <- NULL
 
   class(out) <- c("mp_shock", "data.frame")
-  attr(out, "series") <- attr(shock, "series")
+  out <- copy_provenance(out, shock)
   attr(out, "frequency") <- "quarterly"
   out
 }

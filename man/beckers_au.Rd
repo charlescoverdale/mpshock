@@ -8,8 +8,8 @@
 A data frame with columns:
 \describe{
 \item{date}{\code{Date}. First day of the observation quarter.}
-\item{shock}{\code{numeric}. BT-CS shock (preferred), percentage points.}
-\item{bt}{\code{numeric}. Bishop-Tulip pre-augmentation shock,
+\item{shock}{\code{numeric}. BT-CS shock, percentage points.}
+\item{bt}{\code{numeric}. Bishop-Tulip shock, without credit spreads,
 percentage points.}
 \item{rate_chg}{\code{numeric}. Cash-rate change at that one meeting,
 percentage points. It is not the change over the quarter: 2008 Q4 is
@@ -32,22 +32,23 @@ beckers_au
 \description{
 Narrative Romer-Romer-style monetary policy shock for Australia.
 RBA cash-rate changes are purged of their systematic response to the
-Bank's internal forecasts (Bishop-Tulip 2017 methodology) and further
-augmented with credit-spread information to separate genuine policy
-innovations from responses to financial conditions. Quarterly
-frequency. The headline bundled \code{shock} is Beckers's preferred
-credit-spread-augmented series ("BT-CS"); the pre-augmentation
-Bishop-Tulip series (\code{bt}) is included alongside for comparison.
+Bank's forecasts, as in Bishop and Tulip (2017), and to credit spreads.
+Quarterly frequency. \code{shock} is Beckers's credit-spread-augmented series
+("BT-CS"); the Bishop-Tulip series without credit spreads (\code{bt}) is included
+alongside for comparison.
 }
 \details{
-\strong{Construction.} The BT-CS series regresses cash-rate changes on
-RBA internal forecasts (GDP, unemployment, CPI) plus measures of
-domestic credit spreads, at quarterly frequency. The residual is
-the identified policy shock.
+\strong{Construction.} \code{bt} is the residual from a regression of the change in the
+cash rate on its level the month before, the RBA's forecasts of underlying
+inflation and GDP growth two quarters ahead, its estimate of the current
+unemployment rate, and the revisions to the inflation and GDP forecasts.
+\code{shock} adds three credit spreads at the end of the month before: 3-month
+bank bills over overnight indexed swaps, the large business lending rate over
+bank bills, and US BBB corporate bonds over 10-year Treasuries. Estimating
+both from the paper's data file gives these two columns exactly.
 
-\strong{Frequency note.} This is the only quarterly-frequency series
-currently bundled in \code{mpshock}. \code{\link[=mp_to_quarterly]{mp_to_quarterly()}} is unnecessary;
-pass \code{beckers_au} directly into quarterly VARs or LPs.
+\strong{Frequency.} This is the only quarterly series in the package, so it does
+not need \code{\link[=mp_to_quarterly]{mp_to_quarterly()}}.
 
 \strong{One meeting per quarter.} Beckers measures the shock and the rate
 change at one Board meeting in each quarter: March, June, September and

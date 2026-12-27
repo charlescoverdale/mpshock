@@ -14,22 +14,22 @@
 #' * [mp_to_quarterly()] aggregates monthly series to quarterly.
 #' * [mp_cumulate()] computes cumulative or rolling-window shock sums.
 #'
-#' @section Bundled datasets (v0.1.0):
+#' @section Bundled series:
 #'
 #' United States:
 #' * [nakamura_steinsson]: policy news shock, 2000-02 to 2014-03.
 #' * [bauer_swanson]: orthogonalised MP surprise, 1988-02 to 2023-12.
-#' * [gss_target]: GSS target factor (Swanson extended), 1991-07 to 2015-10.
-#' * [gss_path]: GSS path factor (Swanson extended), 1991-07 to 2015-10.
+#' * [gss_target]: GSS target factor (Swanson extended), 1991-07 to 2019-06.
+#' * [gss_path]: GSS path factor (Swanson extended), 1991-07 to 2019-06.
 #' * [jarocinski_karadi_mp]: pure MP shock, 1990-02 to 2026-09.
 #' * [jarocinski_karadi_cbi]: CB information shock, 1990-02 to 2026-09.
 #' * [miranda_agrippino_ricco]: informationally-robust MP shock, 1991-01 to 2019-06.
 #' * [wu_xia]: shadow federal funds rate, 1990-01 to 2022-02 (shock from
-#'   1990-02); the companion effective federal funds rate runs from 1960-01.
+#'   1990-02); the effective federal funds rate runs from 1960-01.
 #'
 #' United Kingdom:
 #' * [ukmpd]: three-factor UK event-study database (Target / Path / QE),
-#'   1997-06 to the latest BoE vintage.
+#'   1997-06 to 2026-09.
 #' * [cesa_bianchi_uk]: UK high-frequency surprise, 1997-06 to 2015-01.
 #' * [cloyne_hurtgen_uk]: UK narrative shock, 1997-06 to 2009-02.
 #'

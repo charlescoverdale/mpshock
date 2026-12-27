@@ -9,6 +9,7 @@
 ^_pkgdown\.yml$
 ^pkgdown$
 ^LICENSE\.md$
+^README\.Rmd$
 ^\.gitignore$
 ^llms.*\.txt$
 ^paper$

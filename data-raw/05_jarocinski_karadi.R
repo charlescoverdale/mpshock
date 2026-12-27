@@ -6,7 +6,7 @@
 #
 # Data: Marek Jarocinski's maintained update for the US Fed,
 # https://github.com/marekjarocinski/jkshocks_update_fed
-# File: shocks_fed_jk_m.csv
+# File: shocks_fed_jk_m.csv. The repository's README puts the data under CC BY 4.0.
 #
 # The Jarocinski-Karadi decomposition identifies two shocks on FOMC dates
 # via sign restrictions on the joint response of short-rate and stock
@@ -28,8 +28,11 @@ d$date <- as.Date(sprintf("%d-%02d-01", as.integer(d$year),
                           as.integer(d$month)))
 d$mp   <- as.numeric(d$MP_median)
 d$cbi  <- as.numeric(d$CBI_median)
-d <- d[!is.na(d$date), , drop = FALSE]
-d <- d[order(d$date), , drop = FALSE]
+# One row for every month; a row that does not parse is a fault, not something
+# to drop
+stopifnot(!anyNA(d$mp), !anyNA(d$cbi), identical(
+  d$date, seq(as.Date("1990-02-01"), max(d$date), by = "month")
+))
 
 build_one <- function(series_id, value_col) {
   out <- data.frame(
@@ -45,8 +48,8 @@ build_one <- function(series_id, value_col) {
   attr(out, "units") <- "percentage points"
   attr(out, "source_doi") <- "10.1257/mac.20180090"
   attr(out, "source_url") <- "https://github.com/marekjarocinski/jkshocks_update_fed"
-  attr(out, "license") <- "Academic research data; cite Jarocinski and Karadi (2020)"
-  attr(out, "downloaded") <- Sys.Date()
+  attr(out, "license") <- "CC BY 4.0; cite Jarocinski and Karadi (2020)"
+  attr(out, "downloaded") <- as.Date("2026-10-31") # date of the csv
   out
 }
 

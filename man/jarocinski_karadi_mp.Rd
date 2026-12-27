@@ -50,6 +50,9 @@ the median version (\code{MP_median}, \code{CBI_median}). Results are
 set-identified, not point-identified: users should report robustness
 across rotations.
 
+\strong{Licence.} The repository puts the data under a Creative Commons
+Attribution 4.0 International licence.
+
 \strong{Dropped announcements.} The update leaves out an announcement with no
 S&P 500 reading. In January 2008, October 2008, May 2010 and March 2020
 the two shocks therefore do not add up to the month's interest rate

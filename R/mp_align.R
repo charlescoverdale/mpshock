@@ -68,9 +68,7 @@ mp_align <- function(shock, target, by = "date", fill_zero = FALSE) {
   }
   shock_month <- month_id(shock$date)
   target_month <- month_id(target[[by]])
-  if (anyDuplicated(shock_month)) {
-    cli::cli_abort("{.arg shock} must have one row per month.")
-  }
+  check_one_series(shock)
 
   row <- match(target_month, shock_month)
   if (length(row) > 0L && all(is.na(row))) {
@@ -91,7 +89,7 @@ mp_align <- function(shock, target, by = "date", fill_zero = FALSE) {
   cols <- setdiff(names(shock), c("date", "series"))
   new_names <- cols
   clash <- cols %in% names(target)
-  prefix <- attr(shock, "series") %||% shock$series[1L]
+  prefix <- series_name(shock)
   new_names[clash] <- paste0(prefix, "_", cols[clash])
   new_names <- make.unique(c(names(target), new_names), sep = "_")
   new_names <- new_names[-seq_along(target)]

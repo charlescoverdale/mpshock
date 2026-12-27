@@ -16,7 +16,7 @@ test_that("every DOI in mp_list() resolves via CrossRef", {
   dois <- mp_list()$doi
   dois <- dois[nzchar(dois)]
 
-  ua <- "mpshock-test (https://github.com/charlescoverdale/mpshock)"
+  ua <- "mpshock-test"
   for (doi in dois) {
     url <- paste0("https://api.crossref.org/works/", doi)
     # Retry once on transient rate-limit responses (429) or transport

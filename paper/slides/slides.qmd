@@ -3,7 +3,7 @@ title: "mpshock"
 subtitle: "Cross-country monetary policy shocks in R"
 author: "Charles Coverdale"
 institute: "London, United Kingdom"
-date: "2026-12-26"
+date: "2026-12-27"
 date-format: "MMMM YYYY"
 format:
   beamer:
@@ -50,15 +50,13 @@ inconsistent formats.
 
 ## Why it matters
 
-- **Empirical macroeconomists** run impulse responses under several identification strategies as a standard robustness check
-- **Policy institutions** (central banks, Treasuries) want cross-country comparability of monetary stance measures
-- **Graduate students and replicators** lose hours assembling shock files before the interesting analysis begins
-- **Forecasters and strategists** feed shock series into scenario models
+- **Empirical macroeconomists**: checking an impulse response under several identification strategies
+- **Policy institutions** (central banks, Treasuries): comparing policy surprises across countries
+- **Graduate students and replicators**: one format in place of a different spreadsheet for every paper
+- **Forecasters and strategists**: policy surprises as an input to scenarios
 
 ::: notes
-Four stakeholder groups. Point at the graduate student case: every
-applied monetary paper burns time on data plumbing before the
-identification discussion starts. 60 seconds.
+Four groups of users. Point at the graduate student case. 60 seconds.
 :::
 
 
@@ -67,7 +65,7 @@ identification discussion starts. 60 seconds.
 
 - **Replication archives**: Nakamura-Steinsson on Harvard Dataverse, Bauer-Swanson at the San Francisco Fed, Jarocinski-Karadi in a GitHub repository
 - **`hfdshocks`** (R package on GitHub): estimates euro-area surprises only
-- **Bank of England UKMPD**: live-maintained, UK only, spreadsheet format
+- **Bank of England UKMPD**: still updated, UK only, spreadsheet format
 - **Central-bank pages**: Atlanta Fed (Wu-Xia), RBA discussion papers (Hambur-Haque, Beckers)
 
 \vspace{0.5em}
@@ -85,7 +83,7 @@ stitches them together. 45 seconds.
 
 1. **Coverage**: 13 series across the US (8), UK (3), and Australia (2), spanning narrative, high-frequency, sign-restriction, informationally-robust, and shadow-rate identifications
 2. **Interface**: every series loads with `mp_shock(series, start, end)` as a `data.frame` with core columns `date`, `shock`, `series`
-3. **Provenance**: each series carries its DOI, source URL, licence, and download date; a `data-raw/` script per series rebuilds it from source; no runtime network access
+3. **Provenance**: each series carries its DOI, source URL, licence, and download date; a `data-raw/` script per source rebuilds it from the authors' file; no runtime network access
 
 \vspace{0.5em}
 
@@ -178,8 +176,9 @@ u_t = \mathrm{FF4}_t - \textstyle\sum_{h=-1}^{3} \theta_h \, \mathbb{E}_t^{\math
 ::: notes
 Three identification strategies. Do not read them aloud. The HFS is
 the primitive; Bauer-Swanson removes predictable pre-announcement
-variation; MAR projects the surprise on Greenbook forecasts and forecast
-revisions (and its own lags, not shown) to address the information effect. 60 seconds.
+variation; MAR takes out what the Greenbook forecasts and their revisions predict
+(and, after adding up by month, its own past, not shown) to address the
+information effect. 60 seconds.
 :::
 
 
@@ -291,15 +290,14 @@ not the stance of policy. 90 seconds.
 ## What mpshock does not do
 
 - **Data curation, not new econometrics**: no new identification, aggregation rule, or test
-- **Three countries**: euro-area series (Jarocinski-Karadi ECB, Altavilla et al.) are the v0.2.0 priority
-- **Monthly sums of event surprises**, no-meeting months coded zero, missing meetings `NA`
+- **Three countries**: euro-area series (Jarocinski-Karadi ECB, Altavilla et al.) are the next planned addition
+- **Monthly sums of event surprises** (day-weighted in one UK series), no-meeting months coded zero, missing meetings `NA`
 - **Identification is contested**: information effects, sign-restriction critiques, shadow-rate sensitivity
-- **Cut-off dates differ**: four series are static at their published end dates
-- **Licences vary**: cite the underlying paper for any series used
+- **Cut-off dates differ**: most series stop where their authors' files stop
+- **Terms of use vary**: some sources rule out commercial use; cite the underlying paper
 
 ::: notes
-Honest limitations. The Bu-Rogers-Wu recoding is one line after
-loading. 45 seconds.
+Honest limitations. 45 seconds.
 :::
 
 

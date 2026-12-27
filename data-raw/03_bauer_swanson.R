@@ -6,8 +6,9 @@
 #
 # Data maintained by the Federal Reserve Bank of San Francisco at
 # https://www.frbsf.org/research-and-insights/data-and-indicators/
-# monetary-policy-surprises/ as part of public research output. FRBSF
-# research materials are treated as public information.
+# monetary-policy-surprises/. The Bank's site policies allow reproduction that
+# is credited to it and not for private gain:
+# https://www.frbsf.org/site-policies
 #
 # The bundled series is the monthly orthogonalised monetary policy surprise
 # (MPS_ORTH), which removes predictability from public economic information
@@ -34,9 +35,11 @@ d$shock <- as.numeric(d$MPS_ORTH)
 d$mps_raw <- as.numeric(d$MPS)
 d$series <- "bauer_swanson"
 
-# Drop any rows with no date or shock
-d <- d[!is.na(d$date) & !is.na(d$shock), ,  drop = FALSE]
-d <- d[order(d$date), , drop = FALSE]
+# One row for every month; a row that does not parse is a fault, not something
+# to drop
+stopifnot(!anyNA(d$shock), !anyNA(d$mps_raw),
+          identical(d$date, seq(as.Date("1988-02-01"), as.Date("2023-12-01"),
+                                by = "month")))
 
 out <- d[, c("date", "shock", "mps_raw", "series"), drop = FALSE]
 row.names(out) <- NULL
@@ -47,7 +50,7 @@ attr(out, "frequency") <- "monthly"
 attr(out, "units") <- "percentage points"
 attr(out, "source_doi") <- "10.1086/723574"
 attr(out, "source_url") <- "https://www.frbsf.org/research-and-insights/data-and-indicators/monetary-policy-surprises/"
-attr(out, "license") <- "Federal Reserve Bank of San Francisco research output"
+attr(out, "license") <- "Federal Reserve Bank of San Francisco; non-commercial reproduction with credit"
 attr(out, "downloaded") <- as.Date("2026-04-18") # date of the workbook
 
 bauer_swanson <- out

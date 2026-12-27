@@ -1,10 +1,10 @@
 # Build data/hambur_haque_au.rda
 #
-# Source: Hambur, J., & Haque, Q. (2023). "Can We Use High-frequency Yield
-# Data to Better Understand the Effects of Monetary Policy and Its
-# Communication? Yes and No!" Reserve Bank of Australia Research Discussion
-# Paper 2023-04.
-# Published: Economic Record (2024), DOI 10.1111/1475-4932.12786.
+# Source: Hambur, J., & Haque, Q. (2024). "Can we Use High-Frequency Data to
+# Better Understand the Effects of Monetary Policy and its Communication? Yes
+# and No!" Economic Record 100(328): 3-43. DOI 10.1111/1475-4932.12786.
+# First issued as Reserve Bank of Australia Research Discussion Paper 2023-04,
+# "Can We Use High-frequency Yield Data ...".
 #
 # Data: RBA supplementary ZIP at
 # https://www.rba.gov.au/publications/rdp/2023/2023-04/
@@ -17,8 +17,11 @@
 # * action (exp_pc1): current-meeting cash-rate surprise
 # * path   (exp_pc2): forward-guidance surprise
 # * term_premium (tp_dir_pc1): long-end term-premium surprise
-# Each is a principal-component rotation of OIS and AGS yield changes
-# around RBA board meetings, at monthly frequency.
+# The authors' term structure model splits the yield changes around each Board
+# meeting into changes in expected short rates and in term premia (see
+# Code_for_HF_shock_through_ACM1_baseline.m in the zip). Action and path are two
+# rotated principal components of the first; term_premium is the main component
+# of the part of the second that action and path do not explain.
 #
 # The columns of pc_yield_baseline.csv are raw component scores. Their sign and
 # scale are arbitrary, and the authors' code takes yields before minus yields
@@ -46,8 +49,10 @@ d$date <- as.Date(format(as.Date(d$raw_date, format = "%d/%m/%Y"), "%Y-%m-01"))
 d$action       <- as.numeric(d$exp_pc1)
 d$path         <- as.numeric(d$exp_pc2)
 d$term_premium <- as.numeric(d$tp_dir_pc1)
-d <- d[!is.na(d$date), , drop = FALSE]
-d <- d[order(d$date), , drop = FALSE]
+# A row that does not parse is a fault, not something to drop
+stopifnot(!anyNA(d[c("date", "action", "path", "term_premium")]),
+          !is.unsorted(d$date),
+          identical(range(d$date), as.Date(c("2001-04-01", "2019-12-01"))))
 
 # Scale factors, percentage points per unit of score. Figure 5 is quarterly
 # (quarter-end dates), so compare it with quarterly sums of the scores.
@@ -88,7 +93,7 @@ d$term_premium <- d$term_premium * scale_pp[["term_premium"]]
 agg <- aggregate(
   cbind(action, path, term_premium) ~ date,
   data = d,
-  FUN = function(x) sum(x, na.rm = TRUE)
+  FUN = sum
 )
 
 # Pad the sequence. The RBA Board met every month except January, so a January

@@ -9,6 +9,8 @@
 #'   `NULL` (default), computes the full cumulative sum.
 #'
 #' @details
+#' **Order.** The sums follow the dates, whatever the order of the rows.
+#'
 #' **NA handling.** `NA` in a shock marks a meeting with no value at source
 #' (see [mp_shock()]). The full cumulative sum is `NA` in that month and
 #' then carries on from the shocks that were observed, so later values leave
@@ -35,14 +37,16 @@ mp_cumulate <- function(shock, window = NULL) {
   if (!"shock" %in% names(shock)) {
     cli::cli_abort("{.arg shock} must contain a column named {.val shock}.")
   }
+  check_one_series(shock)
 
-  x <- shock$shock
+  by_date <- order(shock$date)
+  x <- shock$shock[by_date]
 
   if (is.null(window)) {
     # A missing meeting is unknown, not zero, but must not wipe out the rest
     total <- cumsum(ifelse(is.na(x), 0, x))
     total[is.na(x)] <- NA_real_
-    shock$shock_cum <- total
+    shock$shock_cum[by_date] <- total
   } else {
     if (!is.numeric(window) || length(window) != 1L || window < 1L ||
         window != round(window)) {
@@ -53,7 +57,7 @@ mp_cumulate <- function(shock, window = NULL) {
       lo <- max(1L, i - window + 1L)
       roll[i] <- sum(x[lo:i])
     }
-    shock$shock_roll <- roll
+    shock$shock_roll[by_date] <- roll
   }
 
   shock

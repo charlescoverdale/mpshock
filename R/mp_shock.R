@@ -7,15 +7,22 @@
 #'   available series.
 #' @param start,end Optional `Date` or character (YYYY-MM-DD) filters on
 #'   the returned series. If `NULL`, returns the full bundled span. Text
-#'   that puts the day or month first is an error.
+#'   that puts the day or month first is an error. Each observation is dated
+#'   by the first day of its month or quarter, so `start = "2008-01-15"`
+#'   leaves January 2008 out. A window with no observations gives a warning.
 #'
 #' @return A data frame with class `c("mp_shock", "data.frame")` and
 #'   columns:
-#' * `date`: `Date`, first day of the observation month.
-#' * `shock`: `numeric`, the shock value in the units published by the
-#'   source (see [mp_source()] and the per-series help files for units
-#'   and scaling conventions).
+#' * `date`: `Date`, first day of the observation month (of the quarter for
+#'   [beckers_au]).
+#' * `shock`: `numeric`, the shock value (see [mp_source()] and the
+#'   per-series help files for units and scaling conventions).
 #' * `series`: `character`, the series identifier.
+#'
+#' The object also has attributes: `series`, `frequency`, `units`,
+#' `source_doi`, `source_url`, `license` and `downloaded` (the date of the
+#' source file). They stay with it through filtering, [mp_cumulate()] and
+#' [mp_to_quarterly()]; read one with `attr(x, "units")`.
 #'
 #' Some series carry additional columns. [bauer_swanson] returns
 #' `mps_raw` alongside `shock` (the orthogonalised surprise);
@@ -27,13 +34,11 @@
 #' @details
 #' **Aggregation.** All event-study series ([nakamura_steinsson],
 #' [bauer_swanson], [gss_target], [gss_path], [jarocinski_karadi_mp],
-#' [jarocinski_karadi_cbi], [miranda_agrippino_ricco]) are bundled at
-#' monthly frequency by summing FOMC-event-level surprises within each
-#' calendar month. Months with no FOMC announcement are coded zero, as in
-#' the monthly files that Jarocinski and Karadi publish. Gertler and Karadi
-#' (2015) do something different: they spread each surprise over the
-#' following month according to the day of the meeting, then average within
-#' the month.
+#' [jarocinski_karadi_cbi], [miranda_agrippino_ricco], [ukmpd] and
+#' [hambur_haque_au]) are at monthly frequency: the surprises of a calendar
+#' month are added up, and months with no announcement are zero. The exception
+#' is [cesa_bianchi_uk], whose authors follow Gertler and Karadi (2015) and
+#' spread each surprise over two months according to the day of the meeting.
 #'
 #' **Missing meetings.** Zero means that there was no announcement in the
 #' month. `NA` means that there was one but the source has no value for it.
@@ -74,8 +79,13 @@ mp_shock <- function(series, start = NULL, end = NULL) {
     dat <- dat[dat$date <= end, , drop = FALSE]
   }
   row.names(dat) <- NULL
+  if (nrow(dat) == 0L) {
+    span <- range(.mp_load_raw(series)$date)
+    cli::cli_warn(c(
+      "No observations of {.val {series}} in this window.",
+      "i" = "The series runs from {span[1]} to {span[2]}."
+    ))
+  }
 
-  class(dat) <- c("mp_shock", "data.frame")
-  attr(dat, "series") <- series
   dat
 }

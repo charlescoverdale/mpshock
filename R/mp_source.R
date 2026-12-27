@@ -1,14 +1,15 @@
 #' Citation and provenance for a shock series
 #'
-#' Returns a single-row data frame with the author, DOI, source URL, and
-#' short description for the named series. Also prints the citation to the
-#' console.
+#' Returns a single-row data frame with the author, DOI, source URL, units,
+#' terms of use, and short description for the named series. Also prints them
+#' to the console.
 #'
 #' @param series Character(1). Name of the series. See [mp_list()] for
 #'   available series.
 #'
 #' @return Invisibly, a one-row data frame with columns `series`, `author`,
-#'   `doi`, `source_url`, `description`.
+#'   `doi`, `source_url`, `description`, `units` and `license`. `doi` is empty
+#'   for [beckers_au], which has none.
 #'
 #' @examples
 #' mp_source("nakamura_steinsson")
@@ -21,13 +22,18 @@ mp_source <- function(series) {
                                        "source_url", "description"),
               drop = FALSE]
   row.names(row) <- NULL
+  dat <- .mp_load_raw(series)
+  row$units <- attr(dat, "units")
+  row$license <- attr(dat, "license")
 
   cli::cli_inform(c(
     "{.strong {row$series}}",
     " " = "{row$author}",
-    " " = "DOI: {row$doi}",
+    if (nzchar(row$doi)) c(" " = "DOI: {row$doi}"),
     " " = "URL: {row$source_url}",
-    " " = "{row$description}"
+    " " = "{row$description}",
+    " " = "Units: {row$units}",
+    " " = "Terms: {row$license}"
   ))
 
   invisible(row)

@@ -79,7 +79,7 @@
       "https://www.atlantafed.org/research-and-data/data/wu-xia-shadow-federal-funds-rate",
       "https://www.bankofengland.co.uk/working-paper/2023/measuring-monetary-policy-in-the-uk-ukmpd",
       "https://sites.google.com/site/ambropo/publications",
-      "https://www.openicpsr.org/openicpsr/project/114114/version/V1/view",
+      "https://sites.google.com/site/ambropo/publications",
       "https://www.rba.gov.au/publications/rdp/2023/2023-04/",
       "https://www.rba.gov.au/publications/rdp/2020/2020-01/"
     ),
@@ -91,12 +91,12 @@
       "Pure monetary policy shock (median decomposition): high-frequency FOMC surprise identified by sign restrictions on the joint rate-stock response.",
       "Central bank information shock (median decomposition): the component of FOMC surprises co-moving rates and stocks in the same direction.",
       "Informationally-robust monetary policy shock: FF4 high-frequency surprise orthogonalised against the Fed's Greenbook information set.",
-      "Shadow federal funds rate: the Wu-Xia estimate of what the fed funds rate would have been during zero-lower-bound episodes. Shock column is the first difference.",
-      "UK Monetary Policy Event-Study Database (UKMPD): three-factor decomposition (Target, Path, QE) of high-frequency surprises around Bank of England MPC announcements. Live-maintained by the BoE.",
-      "UK high-frequency monetary policy surprise: Kuttner-style tight-window surprise around Bank of England MPC announcements, aggregated to monthly.",
-      "UK narrative monetary policy shock: Romer-Romer-style identification using Bank of England Inflation Report forecasts to purge the cash rate of systematic reactions.",
+      "Shadow federal funds rate: the short rate implied by the Wu-Xia term structure model, which can go below the lower bound. Shock column is the first difference.",
+      "UK Monetary Policy Event-Study Database (UKMPD): three-factor decomposition (Target, Path, QE) of high-frequency surprises around Bank of England MPC announcements. Updated by the Bank of England.",
+      "UK high-frequency monetary policy surprise: change in three-month sterling futures in a 30-minute window around MPC decisions and Inflation Reports, spread over two months by day of the month.",
+      "UK narrative monetary policy shock: changes in Bank Rate that forecasts of output growth and inflation do not explain, in the style of Romer and Romer. Extension by Cesa-Bianchi, Thwaites and Vicondoa.",
       "Australian monetary policy surprise: three-component decomposition (action, path, term premium) of OIS and AGS yield moves around RBA cash-rate decisions.",
-      "Australian narrative monetary policy shock: cash-rate changes orthogonal to RBA internal forecasts, augmented with credit-spread information (Beckers's 'BT-CS' headline series), quarterly."
+      "Australian narrative monetary policy shock: cash-rate changes that the RBA's forecasts and credit spreads do not explain (Beckers's 'BT-CS' series), quarterly."
     ),
     stringsAsFactors = FALSE
   )
@@ -111,6 +111,36 @@
     cli::cli_abort("Failed to load series {.val {series}} from package data.")
   }
   env[[series]]
+}
+
+# Attributes that say what a series is and where it came from
+.mp_provenance <- c("series", "frequency", "units", "source_doi", "source_url",
+                    "license", "downloaded", "note")
+
+copy_provenance <- function(to, from) {
+  for (a in .mp_provenance) attr(to, a) <- attr(from, a, exact = TRUE)
+  to
+}
+
+# The series column is the authority: rbind() keeps the attributes of its first
+# argument, whatever the others hold
+series_name <- function(x) {
+  names <- unique(x[["series"]])
+  if (length(names) > 0L) names else attr(x, "series") %||% "(unknown)"
+}
+
+# Two series stacked with rbind() must not be added together
+check_one_series <- function(shock, call = parent.frame()) {
+  if (!inherits(shock$date, "Date") || anyNA(shock$date)) {
+    cli::cli_abort("{.arg shock} must have a {.field date} column of dates.",
+                   call = call)
+  }
+  if (anyDuplicated(format(shock$date, "%Y-%m"))) {
+    cli::cli_abort(c(
+      "{.arg shock} must have one row per month.",
+      "i" = "Handle stacked series one at a time."
+    ), call = call)
+  }
 }
 
 # Columns that hold a level (an interest rate or a running total), which

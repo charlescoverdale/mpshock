@@ -12,12 +12,13 @@ available series.}
 }
 \value{
 Invisibly, a one-row data frame with columns \code{series}, \code{author},
-\code{doi}, \code{source_url}, \code{description}.
+\code{doi}, \code{source_url}, \code{description}, \code{units} and \code{license}. \code{doi} is empty
+for \link{beckers_au}, which has none.
 }
 \description{
-Returns a single-row data frame with the author, DOI, source URL, and
-short description for the named series. Also prints the citation to the
-console.
+Returns a single-row data frame with the author, DOI, source URL, units,
+terms of use, and short description for the named series. Also prints them
+to the console.
 }
 \examples{
 mp_source("nakamura_steinsson")

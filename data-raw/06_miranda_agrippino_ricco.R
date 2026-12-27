@@ -9,7 +9,7 @@
 # File: ff4_instruments_shared.xlsx, sheet "ver_2025"
 #
 # The informationally-robust monetary policy shock is the component of
-# high-frequency FF4 (fourth Eurodollar futures) surprises orthogonal to
+# high-frequency FF4 (fourth federal funds futures) surprises orthogonal to
 # the Greenbook information set, isolating genuinely exogenous policy
 # moves from shifts in the Fed's private information about the economy.
 
@@ -27,11 +27,16 @@ d$date <- as.Date(d$raw_date)
 d$shock <- as.numeric(d$shock)
 d$info  <- as.numeric(d$info)
 d$series <- "miranda_agrippino_ricco"
-d <- d[!is.na(d$date), c("date", "shock", "info", "series"), drop = FALSE]
-d <- d[order(d$date), , drop = FALSE]
+d <- d[, c("date", "shock", "info", "series"), drop = FALSE]
 
 # Align dates to first-of-month for monthly series
 d$date <- as.Date(format(d$date, "%Y-%m-01"))
+
+# One row for every month; a row that does not parse is a fault, not something
+# to drop
+stopifnot(!anyNA(d$shock), !anyNA(d$info),
+          identical(d$date, seq(as.Date("1991-01-01"), as.Date("2019-06-01"),
+                                by = "month")))
 
 miranda_agrippino_ricco <- d
 row.names(miranda_agrippino_ricco) <- NULL
@@ -42,8 +47,8 @@ attr(miranda_agrippino_ricco, "frequency") <- "monthly"
 attr(miranda_agrippino_ricco, "units") <- "percentage points"
 attr(miranda_agrippino_ricco, "source_doi") <- "10.1257/mac.20180124"
 attr(miranda_agrippino_ricco, "source_url") <- "https://github.com/riccardo-degasperi/info-policy-surprises"
-attr(miranda_agrippino_ricco, "license") <- "Academic research data; cite Miranda-Agrippino and Ricco (2021)"
-attr(miranda_agrippino_ricco, "downloaded") <- Sys.Date()
+attr(miranda_agrippino_ricco, "license") <- "No licence stated by the authors; cite Miranda-Agrippino and Ricco (2021) and Degasperi and Ricco (2021)"
+attr(miranda_agrippino_ricco, "downloaded") <- as.Date("2026-04-18") # date of the workbook
 
 stopifnot(nrow(miranda_agrippino_ricco) > 100)
 

@@ -23,6 +23,8 @@ the full cumulative sum. With a finite \code{window}, returns a rolling
 window sum of the last \code{window} observations.
 }
 \details{
+\strong{Order.} The sums follow the dates, whatever the order of the rows.
+
 \strong{NA handling.} \code{NA} in a shock marks a meeting with no value at source
 (see \code{\link[=mp_shock]{mp_shock()}}). The full cumulative sum is \code{NA} in that month and
 then carries on from the shocks that were observed, so later values leave
