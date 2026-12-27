@@ -3,7 +3,7 @@
 month <- function(x) format(x$date, "%Y-%m")
 value <- function(x, months, col = "shock") x[[col]][match(months, month(x))]
 help_text <- function(topic) {
-  rd <- tools::Rd_db("mpshock")[[paste0(topic, ".Rd")]]
+  rd <- help_db("mpshock")[[paste0(topic, ".Rd")]]
   text <- utils::capture.output(
     tools::Rd2txt(rd, options = list(underline_titles = FALSE))
   )
