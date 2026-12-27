@@ -51,6 +51,9 @@ unchanged.
 
 ## Bug fixes from a second reading
 
+* `rlang` is now installed with the package. On a computer without it, every
+  error message was replaced by "there is no package called 'rlang'".
+
 * Choosing columns, as in `x[c("date", "shock")]`, keeps the units, frequency
   and source of a series. It dropped them, so a quarterly series could print as
   monthly. `mp_to_quarterly()` keeps them too.

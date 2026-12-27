@@ -196,7 +196,7 @@ Bundled series by country:
 - **Loader and metadata**: `mp_shock()`, `mp_list()`, `mp_source()`
 - **Helpers**: `mp_align()`, `mp_to_quarterly()`, `mp_cumulate()`
 
-Imports: `cli`, `stats`, `utils`. R $\geq$ 4.1.0.
+Imports: `cli`, `rlang`, `stats`, `utils`. R $\geq$ 4.1.0.
 
 :::
 ::: {.column width="40%"}

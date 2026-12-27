@@ -73,7 +73,7 @@ A monetary policy shock is the component of a central bank's policy decision ort
 
 ## Architecture and dependencies
 
-Each bundled series lives as a compressed R data object under `data/`. The package provides a uniform loader, a provenance accessor, and a small set of transformation helpers. Imports are \CRANpkg{cli}, `stats`, and `utils`. No runtime dependency on \CRANpkg{tidyverse} or any HTTP client, because all data is bundled at build time. R 4.1.0 or later is required.
+Each bundled series lives as a compressed R data object under `data/`. The package provides a uniform loader, a provenance accessor, and a small set of transformation helpers. Imports are \CRANpkg{cli}, \CRANpkg{rlang}, `stats`, and `utils`. No runtime dependency on \CRANpkg{tidyverse} or any HTTP client, because all data is bundled at build time. R 4.1.0 or later is required.
 
 ## The mp_shock class
 

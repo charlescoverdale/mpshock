@@ -14,5 +14,6 @@ importFrom(cli,
   cli_inform,
   cli_warn
 )
+importFrom(rlang,abort)
 importFrom(stats,aggregate)
 importFrom(utils,data)
