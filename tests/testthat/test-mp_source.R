@@ -13,3 +13,12 @@ test_that("mp_source returns a one-row data frame with provenance fields", {
 test_that("mp_source errors on unknown series", {
   expect_error(suppressMessages(mp_source("foo")), "Unknown series")
 })
+
+test_that("citation metadata points at the right paper and version", {
+  for (s in setdiff(mp_list()$series, "beckers_au")) {
+    expect_identical(attr(mp_shock(s), "source_doi"),
+                     mp_list()$doi[mp_list()$series == s], info = s)
+  }
+  expect_match(citation("mpshock")[1]$note, as.character(packageVersion("mpshock")),
+               fixed = TRUE)
+})

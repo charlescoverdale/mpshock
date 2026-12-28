@@ -89,3 +89,54 @@ test_that("mp_shock errors on non-scalar input", {
                "single character string")
   expect_error(mp_shock(1L), "single character string")
 })
+
+test_that("nakamura_steinsson equals the published series at every meeting", {
+  ns <- mp_shock("nakamura_steinsson")
+  expect_length(ns_published, 106L)
+  expect_lt(max(abs(value(ns, names(ns_published)) - ns_published)), 1e-6)
+  other <- ns$shock[!month(ns) %in% names(ns_published)]
+  expect_true(all(is.na(other) | other == 0))
+})
+
+test_that("the GSS factors are labelled as standard deviations", {
+  target <- mp_shock("gss_target")
+  met <- target$shock[target$date < as.Date("2009-01-01")]
+  # Swanson normalises over meetings; the monthly sums are close to that
+  expect_equal(sd(met[!is.na(met) & met != 0]), 1, tolerance = 0.1)
+  expect_identical(attr(target, "units"), "standard deviations")
+  expect_identical(attr(mp_shock("gss_path"), "units"), "standard deviations")
+})
+
+test_that("months whose meeting has no value at source are NA, others zero", {
+  missing <- list(
+    nakamura_steinsson = c("2001-04", "2001-09", "2008-08", "2008-09", "2008-10",
+                           "2008-12", "2009-01", "2009-03", "2009-04", "2009-06",
+                           "2010-05"),
+    gss_target = c("2001-09", "2010-05"),
+    gss_path = c("2001-09", "2010-05"),
+    ukmpd = c("1998-07", "2001-03", "2003-04", "2020-05", "2020-08", "2020-11"),
+    hambur_haque_au = c("2001-12", "2002-02", "2002-03", "2002-04", "2002-05",
+                        "2002-06", "2002-07", "2002-08")
+  )
+  for (s in names(missing)) {
+    x <- mp_shock(s)
+    for (col in setdiff(names(x), c("date", "series"))) {
+      expect_identical(month(x)[is.na(x[[col]])], missing[[s]], info = paste(s, col))
+    }
+  }
+  # Months without a meeting: FOMC February 2009, MPC October 2020, RBA January
+  expect_identical(value(mp_shock("nakamura_steinsson"), "2009-02"), 0)
+  expect_identical(value(mp_shock("ukmpd"), "2020-10"), 0)
+  expect_identical(value(mp_shock("hambur_haque_au"), "2002-01"), 0)
+})
+
+test_that("dates must put the year first", {
+  expect_error(mp_shock("bauer_swanson", start = "01/02/2008"), "YYYY-MM-DD")
+  expect_error(mp_shock("bauer_swanson", end = "31/12/2007"), "YYYY-MM-DD")
+  expect_error(mp_shock("bauer_swanson", start = 2008), "YYYY-MM-DD")
+  expect_error(mp_align(mp_shock("bauer_swanson"), data.frame(date = "01/02/2008")),
+               "YYYY-MM-DD")
+  expect_error(mp_shock("bauer_swanson", start = as.Date(NA)), "single date")
+  # February 2008 to December 2023
+  expect_identical(nrow(mp_shock("bauer_swanson", start = "2008-02-01")), 191L)
+})

@@ -9,3 +9,11 @@ help_db <- function(package) {
     tools::Rd_db(package)
   }
 }
+
+help_text <- function(topic) {
+  rd <- help_db("mpshock")[[paste0(topic, ".Rd")]]
+  text <- utils::capture.output(
+    tools::Rd2txt(rd, options = list(underline_titles = FALSE))
+  )
+  gsub("[[:space:]]+", " ", paste(text, collapse = " "))
+}
