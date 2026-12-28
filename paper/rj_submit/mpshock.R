@@ -3,8 +3,8 @@
 
 ## ----setup, include = FALSE---------------------------------------------------
 knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE,
-                      fig.align = "center", out.width = "100%",
-                      fig.pos = "H", out.extra = "")
+                      fig.align = "center", out.width = "85%",
+                      fig.pos = "!htb", out.extra = "")
 
 
 ## ----cumulative-us, fig.cap = "Cumulative US monetary policy shocks under four identification strategies on a common sample, 2000-02 to 2014-03. Series are Nakamura and Steinsson (2018) policy news shock, Bauer and Swanson (2023) orthogonalised surprise (MPS\\_ORTH), Jarocinski and Karadi (2020) pure monetary policy component under the median decomposition, and Miranda-Agrippino and Ricco (2021) informationally-robust shock. Gaps in the Nakamura-Steinsson line are months whose announcements the authors leave out; the line carries on from the shocks that are observed. Each series is loaded with a single \\texttt{mp\\_shock()} call.", fig.alt = "A line chart showing four cumulative US monetary policy shock series from February 2000 to March 2014. All four series fall during 2001. The Jarocinski-Karadi series falls again from late 2008 and stays near minus 1.2 percentage points, while the Bauer-Swanson and Miranda-Agrippino-Ricco series rise over the same months. The Nakamura-Steinsson line has gaps, the longest from August 2008 to June 2009."----

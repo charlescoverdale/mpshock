@@ -75,7 +75,8 @@ theme_wp_hmap <- function(base_size = 10) {
       plot.title = element_blank(),
       plot.subtitle = element_blank(),
       panel.grid = element_blank(),
-      axis.text = element_text(size = base_size, colour = "grey20",
+      # Smaller than the other charts, or the labels under the tiles touch
+      axis.text = element_text(size = base_size - 2, colour = "grey20",
                                family = fam),
       axis.title = element_blank(),
       axis.ticks = element_blank(),

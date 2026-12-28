@@ -1,6 +1,6 @@
 ---
 title: "mpshock: An R Package for Cross-Country Monetary Policy Shock Analysis"
-date: "2026-12-27"
+date: "2026-12-28"
 abstract: >
   Empirical monetary economics relies on identified policy shock series
   as the exogenous input to impulse response functions, local
@@ -38,13 +38,14 @@ output:
 header-includes:
   - \renewcommand{\address}[1]{}
   - \usepackage{float}
+  - \usepackage{placeins}
 bibliography: RJreferences.bib
 ---
 
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE,
-                      fig.align = "center", out.width = "100%",
-                      fig.pos = "H", out.extra = "")
+                      fig.align = "center", out.width = "85%",
+                      fig.pos = "!htb", out.extra = "")
 ```
 
 # Introduction
@@ -53,13 +54,13 @@ The \pkg{mpshock} package bundles thirteen monetary policy shock and stance seri
 
 The motivating problem is fragmentation. Identified monetary policy shock series live today as XLS and CSV files on individual authors' personal pages, Federal Reserve research data pages, openICPSR replication archives, and GitHub mirrors, with inconsistent column names, date formats, and update cadences. Alternative series for the same central bank are far from interchangeable: on a common US sample, pairwise correlations among four identified shocks run from 0.47 to 0.81 (Section 8). It is therefore worth reporting impulse responses under several identification strategies, and the package makes the inputs quick to assemble.
 
-To my knowledge, \pkg{mpshock} is the first R package to bundle shock series for more than one country in a common schema. Comparable resources cover one currency area or one paper each: the `hfdshocks` R package on GitHub estimates euro-area surprises, and authors publish their own series in replication archives. The package treats provenance as a first-class design property: each bundled dataset carries the DOI, URL, licence, and download date of its upstream source, and each help file discusses identification, known critiques, and aggregation caveats.
+To my knowledge, \pkg{mpshock} is the first R package to bundle shock series for more than one country in a common schema. Comparable resources cover one currency area or one paper each: the `hfdshocks` R package on GitHub estimates euro-area surprises, the San Francisco Fed publishes a US event-study database, and authors publish their own series in replication archives. The package treats provenance as a first-class design property: each bundled dataset carries the DOI, URL, licence, and download date of its upstream source, and each help file discusses identification, known critiques, and aggregation caveats.
 
 # Background
 
 A monetary policy shock is the component of a central bank's policy decision orthogonal to the bank's real-time information set. The bundled series use five identification strategies.
 
-**Narrative identification.** @romer2004new regress policy-rate changes on the Fed's Greenbook forecasts and interpret the residual as the exogenous policy innovation. @cloyne2016macroeconomic produce the United Kingdom equivalent from Bank of England *Inflation Report* forecasts of output growth and inflation, and before 1993 from those of the National Institute of Economic and Social Research. @beckers2020credit produce an Australian series from Reserve Bank of Australia internal forecasts, extending @bishop2017anticipatory with credit-spread information.
+**Narrative identification.** @romer2004new regress policy-rate changes on the Fed's Greenbook forecasts and interpret the residual as the exogenous policy innovation. @cloyne2016macroeconomic produce the United Kingdom equivalent from Bank of England *Inflation Report* forecasts of output growth and inflation, and before 1993 from those of the National Institute of Economic and Social Research. @beckers2020credit produces an Australian series from Reserve Bank of Australia internal forecasts, extending @bishop2017anticipatory with credit-spread information.
 
 **High-frequency identification.** @kuttner2001monetary identifies the unexpected component of policy moves from daily changes in federal funds futures on FOMC announcement days. @gurkaynak2005actions narrow the window to 30 minutes and decompose several futures surprises into two factors: a target factor capturing the current-meeting move and a path factor capturing guidance about future rates. @nakamura2018high refine this using five interest-rate futures and rescaling to one-year Treasury-yield equivalents. @cesabianchi2020monetary produce the UK analogue from three-month sterling futures. @hambur2023monetary measure moves in the Australian yield curve around RBA board meetings and use a term structure model to separate expected rates from term premia.
 
@@ -95,7 +96,7 @@ Three helpers cover the pre-modelling preparation every user needs. `mp_align()`
 
 The GitHub repository has a `data-raw/` directory with an R script for each source. Each script records the upstream URL, the date of the source file, and the exact transformations applied, and stops if a row does not parse or a month is missing. Re-running the scripts regenerates the bundled data from source, subject to upstream availability.
 
-# Series from the US
+# Series from the United States
 
 `nakamura_steinsson` [@nakamura2018high]: policy news shock, first principal component of five interest-rate futures in a 30-minute FOMC window, rescaled to one-year Treasury-yield equivalents. 2000-02 to 2014-03, 170 months, of which 11 are `NA`: the authors' baseline sample of 106 scheduled meetings leaves out unscheduled meetings and the peak of the financial crisis, July 2008 to June 2009. Harvard Dataverse replication archive, CC0 1.0.
 
@@ -109,7 +110,7 @@ The series `bauer_swanson` [@bauer2023reassessment] is the orthogonalised moneta
 
 `wu_xia` [@wu2016measuring]: monthly shadow federal funds rate from the three-factor SRTSM, 1990-01 to 2022-02 (386 observations); the `shock` column is its first difference, which starts a month later. An `effr` column carries the effective federal funds rate back to 1960. Published by the Atlanta Fed, which has suspended updates while the target range is above 0 to 0.25 per cent.
 
-# Series from the UK
+# Series from the United Kingdom
 
 `ukmpd` [@braun2025measuring]: the UK Monetary Policy Event-Study Database, the UK analogue of the Swanson three-factor decomposition. Columns `shock` (Target factor), `path` (Forward Guidance factor), and `qe` (QE factor) are computed from high-frequency surprises in the first four three-month sterling futures (SONIA futures since 2021) and in 2-, 5- and 10-year gilt yields around MPC announcements. The database also covers press conferences, which the package leaves out. The Bank of England still updates it. 1997-06 to 2026-09, 352 months, of which six are `NA` because the database has no value for the only announcement of the month.
 
@@ -117,7 +118,7 @@ The series `bauer_swanson` [@bauer2023reassessment] is the orthogonalised moneta
 
 `cloyne_hurtgen_uk` [@cloyne2016macroeconomic]: UK narrative monetary policy shock, in the extension published with the @cesabianchi2020monetary data. 1997-06 to 2009-02, 141 observations.
 
-# Series from the AU
+# Series from Australia
 
 `hambur_haque_au` [@hambur2023monetary]: three-component high-frequency shock with columns `shock` (action factor, current-meeting cash-rate surprise), `path` (forward guidance), and `term_premium`. The authors publish component scores, whose sign and scale are arbitrary; the package converts them to percentage points, positive for a tightening, using the contributions in Figure 5 of their paper. 2001-04 to 2019-12, 225 months, of which eight are `NA`. RBA Research Discussion Paper 2023-04, CC BY 4.0.
 
@@ -150,6 +151,8 @@ knitr::include_graphics("figures/cross_country.pdf")
 ```
 
 The Australian series ends in December 2019, so the 2020 and 2022 episodes compare the United States and the United Kingdom only. The global financial crisis brings the largest surprises in the UK and Australian samples, and both are easings: $-8.0$ standard deviations in the United Kingdom in November 2008, and $-7.9$ in Australia in October 2008 followed by $-4.5$ in November. Part of each fall is then reversed, by $+4.0$ in the United Kingdom in December 2008 and $+4.3$ in Australia in March 2009. The orthogonalised US series moves the other way in the crisis: its largest value is a tightening surprise of $+3.0$ in September 2008. The largest US value in the window, $-6.1$ in March 2020, should be read with care, because the notes to the source advise against using MPS_ORTH from March to December 2020. From 2010 to 2015, with Bank Rate at 0.5 per cent, the UK target factor is nearly flat, staying within a range of about two standard deviations. In 2022 the lines part: the US surprises add up to $+3.9$ standard deviations and the UK surprises to $-5.4$, although both central banks were raising rates, because on balance the Bank of England raised by less than markets expected. Cumulated standardised shocks are a descriptive device: they show how surprise activity is distributed over time, not the stance of policy.
+
+\FloatBarrier
 
 # Limitations
 

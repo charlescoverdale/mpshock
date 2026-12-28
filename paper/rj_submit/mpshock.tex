@@ -16,13 +16,13 @@ The \pkg{mpshock} package bundles thirteen monetary policy shock and stance seri
 
 The motivating problem is fragmentation. Identified monetary policy shock series live today as XLS and CSV files on individual authors' personal pages, Federal Reserve research data pages, openICPSR replication archives, and GitHub mirrors, with inconsistent column names, date formats, and update cadences. Alternative series for the same central bank are far from interchangeable: on a common US sample, pairwise correlations among four identified shocks run from 0.47 to 0.81 (Section 8). It is therefore worth reporting impulse responses under several identification strategies, and the package makes the inputs quick to assemble.
 
-To my knowledge, \pkg{mpshock} is the first R package to bundle shock series for more than one country in a common schema. Comparable resources cover one currency area or one paper each: the \texttt{hfdshocks} R package on GitHub estimates euro-area surprises, and authors publish their own series in replication archives. The package treats provenance as a first-class design property: each bundled dataset carries the DOI, URL, licence, and download date of its upstream source, and each help file discusses identification, known critiques, and aggregation caveats.
+To my knowledge, \pkg{mpshock} is the first R package to bundle shock series for more than one country in a common schema. Comparable resources cover one currency area or one paper each: the \texttt{hfdshocks} R package on GitHub estimates euro-area surprises, the San Francisco Fed publishes a US event-study database, and authors publish their own series in replication archives. The package treats provenance as a first-class design property: each bundled dataset carries the DOI, URL, licence, and download date of its upstream source, and each help file discusses identification, known critiques, and aggregation caveats.
 
 \section{Background}\label{background}
 
 A monetary policy shock is the component of a central bank's policy decision orthogonal to the bank's real-time information set. The bundled series use five identification strategies.
 
-\textbf{Narrative identification.} \citet{romer2004new} regress policy-rate changes on the Fed's Greenbook forecasts and interpret the residual as the exogenous policy innovation. \citet{cloyne2016macroeconomic} produce the United Kingdom equivalent from Bank of England \emph{Inflation Report} forecasts of output growth and inflation, and before 1993 from those of the National Institute of Economic and Social Research. \citet{beckers2020credit} produce an Australian series from Reserve Bank of Australia internal forecasts, extending \citet{bishop2017anticipatory} with credit-spread information.
+\textbf{Narrative identification.} \citet{romer2004new} regress policy-rate changes on the Fed's Greenbook forecasts and interpret the residual as the exogenous policy innovation. \citet{cloyne2016macroeconomic} produce the United Kingdom equivalent from Bank of England \emph{Inflation Report} forecasts of output growth and inflation, and before 1993 from those of the National Institute of Economic and Social Research. \citet{beckers2020credit} produces an Australian series from Reserve Bank of Australia internal forecasts, extending \citet{bishop2017anticipatory} with credit-spread information.
 
 \textbf{High-frequency identification.} \citet{kuttner2001monetary} identifies the unexpected component of policy moves from daily changes in federal funds futures on FOMC announcement days. \citet{gurkaynak2005actions} narrow the window to 30 minutes and decompose several futures surprises into two factors: a target factor capturing the current-meeting move and a path factor capturing guidance about future rates. \citet{nakamura2018high} refine this using five interest-rate futures and rescaling to one-year Treasury-yield equivalents. \citet{cesabianchi2020monetary} produce the UK analogue from three-month sterling futures. \citet{hambur2023monetary} measure moves in the Australian yield curve around RBA board meetings and use a term structure model to separate expected rates from term premia.
 
@@ -58,7 +58,7 @@ Three helpers cover the pre-modelling preparation every user needs. \texttt{mp\_
 
 The GitHub repository has a \texttt{data-raw/} directory with an R script for each source. Each script records the upstream URL, the date of the source file, and the exact transformations applied, and stops if a row does not parse or a month is missing. Re-running the scripts regenerates the bundled data from source, subject to upstream availability.
 
-\section{Series from the US}\label{series-from-the-us}
+\section{Series from the United States}\label{series-from-the-united-states}
 
 \texttt{nakamura\_steinsson} \citep{nakamura2018high}: policy news shock, first principal component of five interest-rate futures in a 30-minute FOMC window, rescaled to one-year Treasury-yield equivalents. 2000-02 to 2014-03, 170 months, of which 11 are \texttt{NA}: the authors' baseline sample of 106 scheduled meetings leaves out unscheduled meetings and the peak of the financial crisis, July 2008 to June 2009. Harvard Dataverse replication archive, CC0 1.0.
 
@@ -72,7 +72,7 @@ The series \texttt{bauer\_swanson} \citep{bauer2023reassessment} is the orthogon
 
 \texttt{wu\_xia} \citep{wu2016measuring}: monthly shadow federal funds rate from the three-factor SRTSM, 1990-01 to 2022-02 (386 observations); the \texttt{shock} column is its first difference, which starts a month later. An \texttt{effr} column carries the effective federal funds rate back to 1960. Published by the Atlanta Fed, which has suspended updates while the target range is above 0 to 0.25 per cent.
 
-\section{Series from the UK}\label{series-from-the-uk}
+\section{Series from the United Kingdom}\label{series-from-the-united-kingdom}
 
 \texttt{ukmpd} \citep{braun2025measuring}: the UK Monetary Policy Event-Study Database, the UK analogue of the Swanson three-factor decomposition. Columns \texttt{shock} (Target factor), \texttt{path} (Forward Guidance factor), and \texttt{qe} (QE factor) are computed from high-frequency surprises in the first four three-month sterling futures (SONIA futures since 2021) and in 2-, 5- and 10-year gilt yields around MPC announcements. The database also covers press conferences, which the package leaves out. The Bank of England still updates it. 1997-06 to 2026-09, 352 months, of which six are \texttt{NA} because the database has no value for the only announcement of the month.
 
@@ -80,7 +80,7 @@ The series \texttt{bauer\_swanson} \citep{bauer2023reassessment} is the orthogon
 
 \texttt{cloyne\_hurtgen\_uk} \citep{cloyne2016macroeconomic}: UK narrative monetary policy shock, in the extension published with the \citet{cesabianchi2020monetary} data. 1997-06 to 2009-02, 141 observations.
 
-\section{Series from the AU}\label{series-from-the-au}
+\section{Series from Australia}\label{series-from-australia}
 
 \texttt{hambur\_haque\_au} \citep{hambur2023monetary}: three-component high-frequency shock with columns \texttt{shock} (action factor, current-meeting cash-rate surprise), \texttt{path} (forward guidance), and \texttt{term\_premium}. The authors publish component scores, whose sign and scale are arbitrary; the package converts them to percentage points, positive for a tightening, using the contributions in Figure 5 of their paper. 2001-04 to 2019-12, 225 months, of which eight are \texttt{NA}. RBA Research Discussion Paper 2023-04, CC BY 4.0.
 
@@ -94,9 +94,9 @@ The event-study series are bundled at monthly frequency, as sums of the surprise
 
 Figure \ref{fig:cumulative-us} plots cumulative Federal Reserve monetary policy shocks under four identification strategies on the common sample February 2000 to March 2014. All four fall over 2001, as the Federal Reserve cut rates, by between 0.3 and 0.9 percentage points. They part company in the financial crisis: from September 2008 to June 2009 the Jarocinski-Karadi series falls by 0.35 percentage points, while Bauer-Swanson rises by 0.32 and Miranda-Agrippino-Ricco by 0.24. By March 2014 the Jarocinski-Karadi series stands at about \(-1.2\) percentage points and the other three are within 0.3 of zero. The Nakamura-Steinsson series leaves most crisis meetings out, so its level afterwards is not strictly comparable: without the same 11 months, Jarocinski-Karadi would end at \(-0.6\).
 
-\begin{figure}[H]
+\begin{figure}[!htb]
 
-{\centering \includegraphics[width=1\linewidth,alt={A line chart showing four cumulative US monetary policy shock series from February 2000 to March 2014. All four series fall during 2001. The Jarocinski-Karadi series falls again from late 2008 and stays near minus 1.2 percentage points, while the Bauer-Swanson and Miranda-Agrippino-Ricco series rise over the same months. The Nakamura-Steinsson line has gaps, the longest from August 2008 to June 2009.},]{figures/cumulative_us} 
+{\centering \includegraphics[width=0.85\linewidth,alt={A line chart showing four cumulative US monetary policy shock series from February 2000 to March 2014. All four series fall during 2001. The Jarocinski-Karadi series falls again from late 2008 and stays near minus 1.2 percentage points, while the Bauer-Swanson and Miranda-Agrippino-Ricco series rise over the same months. The Nakamura-Steinsson line has gaps, the longest from August 2008 to June 2009.},]{figures/cumulative_us} 
 
 }
 
@@ -105,9 +105,9 @@ Figure \ref{fig:cumulative-us} plots cumulative Federal Reserve monetary policy 
 
 Figure \ref{fig:correlations} presents the pairwise correlation matrix across the seven bundled US shock series, on the 159 months for which all seven have a value. Among the four identified-shock series (Nakamura-Steinsson, Bauer-Swanson, Jarocinski-Karadi pure policy, and Miranda-Agrippino-Ricco) the pairwise correlations run from 0.47 to 0.81: the series share a common component but are far from interchangeable. The closest pair is Nakamura-Steinsson and Bauer-Swanson; the least close is Jarocinski-Karadi and Miranda-Agrippino-Ricco. If each pair uses every month available to it, crisis meetings included, the range is 0.58 to 0.81. \citet{brennan2024monetary} examine why published shock series disagree. The practical implication: report results under several identification strategies rather than selecting a single preferred shock.
 
-\begin{figure}[H]
+\begin{figure}[!htb]
 
-{\centering \includegraphics[width=1\linewidth,alt={A correlation heatmap showing pairwise Pearson correlations among seven US monetary policy shock series on their common monthly sample 2000 to 2014. Cells are shaded from dark blue for strong positive correlations to orange for negative correlations, with numeric values in each cell. Among the four identified-shock series the values run from 0.47 to 0.81.},]{figures/us_correlations} 
+{\centering \includegraphics[width=0.85\linewidth,alt={A correlation heatmap showing pairwise Pearson correlations among seven US monetary policy shock series on their common monthly sample 2000 to 2014. Cells are shaded from dark blue for strong positive correlations to orange for negative correlations, with numeric values in each cell. Among the four identified-shock series the values run from 0.47 to 0.81.},]{figures/us_correlations} 
 
 }
 
@@ -118,9 +118,9 @@ Figure \ref{fig:correlations} presents the pairwise correlation matrix across th
 
 Figure \ref{fig:cross-country} plots cumulative monthly monetary policy shocks for the United States, United Kingdom, and Australia, 2005 to 2022. The traces are \texttt{bauer\_swanson} (MPS\_ORTH), the \texttt{ukmpd} Target factor, and the \texttt{hambur\_haque\_au} action factor, each loaded with one call.
 
-\begin{figure}[H]
+\begin{figure}[!htb]
 
-{\centering \includegraphics[width=1\linewidth,alt={A line chart showing three cumulative standardised monetary policy shock series for the United States, United Kingdom, and Australia from January 2005 to December 2022. During the global financial crisis the Australian line drops by about 12 standard deviations and then recovers most of the fall, the UK line drops and partly rebounds, and the US line rises. Two shaded vertical bands mark the global financial crisis and the COVID-19 monetary response period. The UK line is nearly flat from 2010 to 2015. In 2022 the US line rises and the UK line falls. The Australian line ends in 2019.},]{figures/cross_country} 
+{\centering \includegraphics[width=0.85\linewidth,alt={A line chart showing three cumulative standardised monetary policy shock series for the United States, United Kingdom, and Australia from January 2005 to December 2022. During the global financial crisis the Australian line drops by about 12 standard deviations and then recovers most of the fall, the UK line drops and partly rebounds, and the US line rises. Two shaded vertical bands mark the global financial crisis and the COVID-19 monetary response period. The UK line is nearly flat from 2010 to 2015. In 2022 the US line rises and the UK line falls. The Australian line ends in 2019.},]{figures/cross_country} 
 
 }
 
@@ -128,6 +128,8 @@ Figure \ref{fig:cross-country} plots cumulative monthly monetary policy shocks f
 \end{figure}
 
 The Australian series ends in December 2019, so the 2020 and 2022 episodes compare the United States and the United Kingdom only. The global financial crisis brings the largest surprises in the UK and Australian samples, and both are easings: \(-8.0\) standard deviations in the United Kingdom in November 2008, and \(-7.9\) in Australia in October 2008 followed by \(-4.5\) in November. Part of each fall is then reversed, by \(+4.0\) in the United Kingdom in December 2008 and \(+4.3\) in Australia in March 2009. The orthogonalised US series moves the other way in the crisis: its largest value is a tightening surprise of \(+3.0\) in September 2008. The largest US value in the window, \(-6.1\) in March 2020, should be read with care, because the notes to the source advise against using MPS\_ORTH from March to December 2020. From 2010 to 2015, with Bank Rate at 0.5 per cent, the UK target factor is nearly flat, staying within a range of about two standard deviations. In 2022 the lines part: the US surprises add up to \(+3.9\) standard deviations and the UK surprises to \(-5.4\), although both central banks were raising rates, because on balance the Bank of England raised by less than markets expected. Cumulated standardised shocks are a descriptive device: they show how surprise activity is distributed over time, not the stance of policy.
+
+\FloatBarrier
 
 \section{Limitations}\label{limitations}
 

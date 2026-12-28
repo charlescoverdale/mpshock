@@ -3,7 +3,7 @@ title: "mpshock"
 subtitle: "Cross-country monetary policy shocks in R"
 author: "Charles Coverdale"
 institute: "London, United Kingdom"
-date: "2026-12-27"
+date: "2026-12-28"
 date-format: "MMMM YYYY"
 format:
   beamer:
@@ -87,7 +87,7 @@ stitches them together. 45 seconds.
 
 \vspace{0.5em}
 
-On CRAN; results here use corrected data in development version 0.1.2.9000. Feeds `lpirfs`, `BVAR`, and `vars`\footnote{\scriptsize Adammer (2019) \textit{lpirfs}, Kuschnig and Vashold (2021) \textit{BVAR}, Pfaff (2008) \textit{vars}: R packages for impulse response estimation.}.
+On CRAN; results here use corrected data in development version 0.1.2.9000. Feeds `lpirfs`, `BVAR`, and `vars`\footnote{\scriptsize Adämmer (2019) \textit{lpirfs}, Kuschnig and Vashold (2021) \textit{BVAR}, Pfaff (2008) \textit{vars}: R packages for impulse response estimation.}.
 
 ::: notes
 Three selling points. Emphasise the cross-country coverage: that is
@@ -261,7 +261,7 @@ US and UK only. 45 seconds.
 
 
 
-## Easing surprises in the UK and Australia, not in the US
+## In the crisis, easing surprises in the UK and Australia, not the US
 
 ```{=latex}
 \begin{center}

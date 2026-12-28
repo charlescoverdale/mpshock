@@ -15,6 +15,7 @@ M.~Acosta.
 P.~Ad{\"a}mmer.
 \newblock \texttt{lpirfs}: An {R} package to estimate impulse response functions by local projections.
 \newblock \emph{R Journal}, 11\penalty0 (2):\penalty0 421--438, 2019.
+\newblock \doi{10.32614/RJ-2019-052}.
 
 \bibitem[Bauer and Swanson(2023{\natexlab{a}})]{bauer2023alternative}
 M.~D. Bauer and E.~T. Swanson.
@@ -30,7 +31,7 @@ M.~D. Bauer and E.~T. Swanson.
 
 \bibitem[Beckers(2020)]{beckers2020credit}
 B.~Beckers.
-\newblock Credit spreads, monetary policy and the price puzzle in {Australia}.
+\newblock Credit spreads, monetary policy and the price puzzle.
 \newblock Technical Report Research Discussion Paper 2020-01, Reserve Bank of Australia, 2020.
 
 \bibitem[Bishop and Tulip(2017)]{bishop2017anticipatory}
@@ -46,7 +47,7 @@ M.~A. Bolhuis, S.~Das, and B.~Yao.
 \bibitem[Braun et~al.(2025)Braun, Miranda-Agrippino, and Saha]{braun2025measuring}
 R.~Braun, S.~Miranda-Agrippino, and T.~Saha.
 \newblock Measuring monetary policy in the {UK}: The {UK} monetary policy event-study database.
-\newblock \emph{Journal of Monetary Economics}, 149, 2025.
+\newblock \emph{Journal of Monetary Economics}, 149:\penalty0 103645, 2025.
 \newblock \doi{10.1016/j.jmoneco.2024.103645}.
 
 \bibitem[Brennan et~al.(2024)Brennan, Jacobson, Matthes, and Walker]{brennan2024monetary}
