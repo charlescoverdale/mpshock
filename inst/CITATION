@@ -153,11 +153,12 @@ bibentry(
 bibentry(
   bibtype = "TechReport",
   key = "beckers_2020",
-  title = "Credit Spreads, Monetary Policy and the Price Puzzle in Australia",
+  title = "Credit Spreads, Monetary Policy and the Price Puzzle",
   author = person("Benjamin", "Beckers"),
   institution = "Reserve Bank of Australia",
   number = "RDP 2020-01",
   year = 2020,
+  doi = "10.47688/rdp2020-01",
   url = "https://www.rba.gov.au/publications/rdp/2020/2020-01/",
   header = "For the `beckers_au` series, additionally cite:"
 )

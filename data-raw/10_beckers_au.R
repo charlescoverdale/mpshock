@@ -1,7 +1,7 @@
 # Build data/beckers_au.rda
 #
 # Source: Beckers, B. (2020). "Credit Spreads, Monetary Policy and the
-# Price Puzzle in Australia." Reserve Bank of Australia Research
+# Price Puzzle." Reserve Bank of Australia Research
 # Discussion Paper 2020-01.
 #
 # Data: RBA supplementary ZIP, Results/rr_shocks.xlsx

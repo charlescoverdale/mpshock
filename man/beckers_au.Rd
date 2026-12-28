@@ -19,8 +19,8 @@ percentage points. It is not the change over the quarter: 2008 Q4 is
 }
 \source{
 Beckers, B. (2020). "Credit Spreads, Monetary Policy and the
-Price Puzzle in Australia." Reserve Bank of Australia Research
-Discussion Paper 2020-01.
+Price Puzzle." Reserve Bank of Australia Research
+Discussion Paper 2020-01. \doi{10.47688/rdp2020-01}.
 \url{https://www.rba.gov.au/publications/rdp/2020/2020-01/}.
 CC BY 4.0. Bishop-Tulip methodology: Bishop, J., & Tulip, P.
 (2017). "Anticipatory Monetary Policy and the Price Puzzle." RBA
@@ -55,7 +55,9 @@ change at one Board meeting in each quarter: March, June, September and
 December to 1999, then February, May, August and November. Changes at
 the quarter's other meetings are not in the series.
 
-\strong{Licence.} RBA research output under Creative Commons Attribution
-4.0 International.
+\strong{Licence.} The RBA puts the material on its website, where the data file
+is, under Creative Commons Attribution 4.0 International; see
+\url{https://www.rba.gov.au/copyright/}. The paper itself, from January 2020,
+carries an older notice that asks for the Bank's consent to reproduce it.
 }
 \keyword{datasets}

@@ -22,5 +22,8 @@ ukmpd                     Copyright Bank of England, built on data from LSEG:
 cesa_bianchi_uk,          No licence stated by the authors; cite Cesa-Bianchi,
 cloyne_hurtgen_uk         Thwaites and Vicondoa (2020) and Cloyne and Hurtgen
                           (2016).
-hambur_haque_au,          CC BY 4.0 (Reserve Bank of Australia).
-beckers_au
+hambur_haque_au,          CC BY 4.0, the Reserve Bank of Australia's terms for
+beckers_au                its website: https://www.rba.gov.au/copyright/. Credit
+                          the authors and the Bank. The 2020 paper behind
+                          beckers_au has an older notice that asks for the
+                          Bank's consent to reproduce the paper.
