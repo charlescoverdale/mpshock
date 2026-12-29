@@ -26,9 +26,8 @@ bauer_swanson
 \description{
 The monthly orthogonalised monetary policy surprise series (MPS_ORTH)
 from Bauer and Swanson (2023), with the raw MPS alongside. The
-orthogonalised series removes predictability from public economic
-information available before each FOMC meeting, isolating a genuinely
-exogenous monetary-policy innovation.
+orthogonalised series removes what six pieces of public economic
+information, available before each FOMC meeting, could have predicted.
 }
 \details{
 \strong{Orthogonalisation.} MPS_ORTH is the OLS residual from regressing

@@ -110,23 +110,30 @@ No series is the right one. Whichever you choose, run your work again with a sec
 
 ### 3. Do the series agree?
 
-`mp_cumulate()` adds the surprises up. Here are four series for the Federal Reserve, which all set out to measure the same thing:
+`mp_cumulate()` adds the surprises up. Here are four series for the Federal Reserve, which all set out to measure the same thing. Three of them are built to average zero, so they come back to zero over their own span whatever the Fed did. The fourth is not. To compare like with like, take each one's average out first:
 
-```{r agree, fig.width = 8, fig.height = 4.5, fig.alt = "Line chart of four US series, added up from February 2000 to March 2014. All four fall in 2001. From late 2008 the Jarocinski-Karadi line falls further while the others rise or stay level."}
+```{r agree, fig.width = 8, fig.height = 4.5, fig.alt = "Line chart of four US series, each less its own average, added up from February 2000 to March 2014. All four fall in 2001. From late 2008 the Jarocinski-Karadi line falls while the Bauer-Swanson and Miranda-Agrippino-Ricco lines rise. All four end at zero, because their averages have been taken out."}
 names <- c("bauer_swanson", "miranda_agrippino_ricco", "nakamura_steinsson", "jarocinski_karadi_mp")
-total <- lapply(names, function(s) mp_cumulate(mp_shock(s, start = "2000-02-01", end = "2014-03-31")))
+total <- lapply(names, function(s) {
+  x <- mp_shock(s, start = "2000-02-01", end = "2014-03-31")
+  x$shock <- x$shock - mean(x$shock, na.rm = TRUE)   # take out its own average
+  mp_cumulate(x)
+})
 
 colours <- c("#1f4e79", "#7f7f7f", "#e0a030", "#c0504d")
 par(mar = c(3, 4.5, 2.5, 1), las = 1, bty = "l")
-plot(shock_cum ~ date, total[[1]], type = "n", ylim = c(-1.5, 0.75), yaxs = "i",
+plot(shock_cum ~ date, total[[1]], type = "n", ylim = c(-1.1, 0.4), yaxs = "i",
      xlab = "", ylab = "Percentage points")
 for (i in 1:4) lines(shock_cum ~ date, total[[i]], col = colours[i], lwd = 2)
 legend("bottomleft", c("Bauer and Swanson", "Miranda-Agrippino and Ricco", "Nakamura and Steinsson",
                        "Jarocinski and Karadi"), col = colours, lwd = 2, bty = "n")
-title("Federal Reserve surprises, added up since February 2000", adj = 0, font.main = 1)
+title("Federal Reserve surprises less their average, added up", adj = 0, font.main = 1)
 ```
 
 ```{r, include = FALSE}
+# The first three have a mean of zero over their whole span, the fourth has not
+whole <- sapply(names, function(s) sum(mp_shock(s)$shock, na.rm = TRUE))
+stopifnot(abs(whole[1:3]) < 1e-6, whole[4] < -2)
 r <- lapply(total, function(x) as.data.frame(x)[c("date", "shock")])
 m <- Reduce(function(a, b) merge(a, b, by = "date"), Map(function(x, n) setNames(x, c("date", n)), r, names))
 k <- cor(m[-1], use = "pairwise.complete.obs"); k <- range(k[upper.tri(k)])
@@ -139,11 +146,15 @@ value <- function(i, month) { x <- as.data.frame(total[[i]]); x$shock_cum[x$date
 fall01 <- sapply(1:4, function(i) value(i, "2001-12") - value(i, "2000-12"))
 crisis <- sapply(c(1, 2, 4), function(i) value(i, "2009-06") - value(i, "2008-08"))
 ends <- sapply(1:4, function(i) value(i, "2014-03"))
+jk08 <- value(4, "2008-11") - value(4, "2008-10")
+stopifnot(abs(jk08 / crisis[3] - 0.5) < 0.03)
 hi <- max(sapply(total, function(x) max(x$shock_cum, na.rm = TRUE))); lo <- min(sapply(total, function(x) min(x$shock_cum, na.rm = TRUE)))
-stopifnot(all(fall01 < -0.2), crisis[1:2] > 0.2, crisis[3] < -0.3, ends[4] < -1, abs(ends[1:3]) < 0.35, hi < 0.75, lo > -1.5, sum(is.na(total[[3]]$shock)) == 11)
+stopifnot(all(fall01 < -0.2), crisis[1:2] > 0.2, crisis[3] < -0.25, abs(ends) < 1e-6, hi < 0.4, lo > -0.6, sum(is.na(total[[3]]$shock)) == 11)
 ```
 
-They agree about 2001, when the Fed cut faster than expected. They disagree about the financial crisis: one says that policy kept surprising on the loose side, and two say the opposite. Nakamura and Steinsson leave most of the crisis out, hence the gaps. Month by month, the correlation between any two of the four is between `r sprintf("%.2f", k[1])` and `r sprintf("%.2f", k[2])` (`r sprintf("%.2f", kp[1])` to `r sprintf("%.2f", kp[2])` on the `r nrow(us)` months that every US series covers, as in the paper).
+All the lines end at zero because of that step, so where a line ends tells you nothing. What you can compare is when it rises and falls.
+
+They agree about 2001, when the Fed cut faster than expected. They disagree about the financial crisis: Jarocinski and Karadi say that policy kept surprising on the loose side, and two of the others say the opposite. About half of the Jarocinski and Karadi fall is a single press release, of 25 November 2008 on buying mortgage bonds. It did not come from a Fed policy meeting, and Bauer and Swanson leave it out. Nakamura and Steinsson leave most of the crisis out, hence the gaps. Month by month, the correlation between any two of the four is between `r sprintf("%.2f", k[1])` and `r sprintf("%.2f", k[2])` (`r sprintf("%.2f", kp[1])` to `r sprintf("%.2f", kp[2])` on the `r nrow(us)` months that every US series covers, as in the paper).
 
 ### 4. How do I join a series to my own data?
 
@@ -215,7 +226,9 @@ Cite the paper behind each series you use, as well as the package. The [last tab
 
 ### Good to know
 
-- **Zero and missing are different.** Zero means no announcement that month. `NA` means that there was one, but the authors have no value for it. In files that the authors publish by month, a few zeros are announcements they leave out: September 2001 in `bauer_swanson`, for example.
+- **Zero and missing are different.** Zero means no announcement that month. `NA` means that there was one, but the authors have no value for it. In files that the authors publish by month, a few zeros are announcements they leave out: September 2001 in `bauer_swanson`, for example. In `cesa_bianchi_uk` every zero is a month with an announcement, so keep them.
+- **`nakamura_steinsson` leaves out unscheduled meetings.** January 2001 reads as almost no surprise, although the Fed cut by half a point on 3 January, between scheduled meetings. The [help page](https://charlescoverdale.github.io/mpshock/reference/nakamura_steinsson.html) lists the months concerned.
+- **Where a running total ends means little.** Seven series average zero by construction, so they add up to zero. The [help page of `mp_cumulate()`](https://charlescoverdale.github.io/mpshock/reference/mp_cumulate.html) says which.
 - **Units.** Percentage points, except `gss_target` and `gss_path`, which are in standard deviations. The interest rate behind each series differs too, so compare shapes and not sizes.
 - **`wu_xia` is not a shock.** It is an estimated interest rate. Its `shock` column is only the change from month to month.
 - **The pandemic.** The notes that come with `bauer_swanson` advise against using its values for March to December 2020.

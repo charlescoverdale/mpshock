@@ -9,6 +9,18 @@
 #'   `NULL` (default), computes the full cumulative sum.
 #'
 #' @details
+#' **Do not read anything into where a line ends.** Seven of the series are
+#' regression residuals or principal components, so their average is zero by
+#' construction: [nakamura_steinsson], [bauer_swanson], [gss_target],
+#' [gss_path], [miranda_agrippino_ricco], [hambur_haque_au] and [beckers_au].
+#' Added up over their whole span they come back to zero, whatever the central
+#' bank did. The others, [jarocinski_karadi_mp], [jarocinski_karadi_cbi],
+#' [ukmpd], [cesa_bianchi_uk], [cloyne_hurtgen_uk] and [wu_xia], do not. A gap
+#' between two lines at the end of a sample can therefore be a matter of how the
+#' series were built. Compare when the lines rise and fall. To put several
+#' series in one chart, first take each one's own average over the dates in the
+#' chart out of it, as in the last example. Every line then ends at zero.
+#'
 #' **Order.** The sums follow the dates, whatever the order of the rows.
 #'
 #' **NA handling.** `NA` in a shock marks a meeting with no value at source
@@ -28,6 +40,11 @@
 #'
 #' roll <- mp_cumulate(mp_shock("nakamura_steinsson"), window = 12)
 #' head(roll, 15)
+#'
+#' # To compare series, take each one's own average out first
+#' jk <- mp_shock("jarocinski_karadi_mp", start = "2000-02-01", end = "2014-03-31")
+#' jk$shock <- jk$shock - mean(jk$shock, na.rm = TRUE)
+#' tail(mp_cumulate(jk))
 #'
 #' @export
 mp_cumulate <- function(shock, window = NULL) {

@@ -187,6 +187,15 @@ ggsave(file.path(fig_dir, "us_correlations.pdf"),
 
 # ---- 3. Cumulative US shocks -------------------------------------------------
 
+# Some series are residuals or principal components, whose mean is zero over
+# their own sample, and some are not. A running total of the first kind has to
+# come back to zero. Taking each series' own mean over the window out puts them
+# all on the same footing: every line ends at zero.
+centre <- function(d) {
+  d$shock <- d$shock - mean(d$shock, na.rm = TRUE)
+  d
+}
+
 cum_df <- do.call(rbind, lapply(
   c("nakamura_steinsson", "bauer_swanson",
     "jarocinski_karadi_mp", "miranda_agrippino_ricco"),
@@ -194,7 +203,7 @@ cum_df <- do.call(rbind, lapply(
     d <- mp_shock(s, start = as.character(window_start),
                      end = as.character(window_end))
     # NA where the source has no value for a meeting: a gap in the line
-    data.frame(date = d$date, series = s, shock_cum = mp_cumulate(d)$shock_cum)
+    data.frame(date = d$date, series = s, shock_cum = mp_cumulate(centre(d))$shock_cum)
   }
 ))
 cum_df$series <- factor(cum_df$series,
@@ -213,7 +222,7 @@ p_cum <- ggplot(cum_df, aes(date, shock_cum, colour = series,
                expand = expansion(add = c(30, 30))) +
   scale_colour_manual(values = c(ok_blue, ok_red, ok_green, ok_orange)) +
   scale_linetype_manual(values = c("solid", "longdash", "dotted", "dotdash")) +
-  labs(x = NULL, y = "Cumulative shock (percentage points)",
+  labs(x = NULL, y = "Cumulative shock, less own mean (pp)",
        title = NULL, subtitle = NULL) +
   guides(colour = guide_legend(nrow = 2), linetype = guide_legend(nrow = 2)) +
   theme_wp(base_size = 10)
@@ -224,14 +233,14 @@ ggsave(file.path(fig_dir, "cumulative_us.pdf"),
 # ---- 4. Cross-country cumulative shocks --------------------------------------
 
 standardise_and_cumulate <- function(series, country, from, to) {
-  # Divide by the FULL-sample standard deviation of nonzero obs, so the
-  # normalisation is consistent across the plotted window. All three series
+  # Take out the mean over the plotted window (see centre() above), then divide
+  # by the FULL-sample standard deviation of nonzero obs. All three series
   # are in percentage points, but on different interest rates, and the
   # usual size of a surprise differs between countries.
   full <- mp_shock(series)
   sd_full <- sd(full$shock[!is.na(full$shock) & full$shock != 0])
-  d <- mp_shock(series, start = from, end = to)
-  data.frame(date = d$date, country = country,
+  d <- centre(mp_shock(series, start = from, end = to))
+  data.frame(date = d$date, country = country, z = d$shock / sd_full,
              shock_cum = mp_cumulate(d)$shock_cum / sd_full)
 }
 
@@ -268,7 +277,7 @@ p_cross <- ggplot(cross_country, aes(date, shock_cum,
                                    "United Kingdom" = "longdash",
                                    "Australia"      = "dotted")) +
   labs(x = NULL,
-       y = "Cumulative standardised shock (SD units)",
+       y = "Cumulative shock, less own mean (SD units)",
        title = NULL, subtitle = NULL) +
   theme_wp(base_size = 10)
 
@@ -322,19 +331,27 @@ four <- c("nakamura_steinsson", "bauer_swanson", "jarocinski_karadi_mp",
 pairs_of <- function(m) m[upper.tri(m)]
 common <- cor_mat[four, four]
 all_months <- cor(panel[, four], use = "pairwise.complete.obs")
+# As plotted: each series less its own mean over the window
 fall <- function(s, from, to) {
-  x <- panel[[s]][panel$date >= as.Date(from) & panel$date <= as.Date(to)]
-  sum(x, na.rm = TRUE)
+  x <- panel[[s]] - mean(panel[[s]], na.rm = TRUE)
+  sum(x[panel$date >= as.Date(from) & panel$date <= as.Date(to)], na.rm = TRUE)
 }
+whole <- vapply(us_series, function(s) sum(mp_shock(s)$shock, na.rm = TRUE), 0)
+jk_nov08 <- fall("jarocinski_karadi_mp", "2008-11-01", "2008-11-30")
 us_2001 <- vapply(four, fall, 0, "2001-01-01", "2001-12-31")
 crisis <- vapply(four, fall, 0, "2008-09-01", "2009-06-30")
 total <- vapply(four, fall, 0, "2000-02-01", "2014-03-31")
 ns_missing <- is.na(panel$nakamura_steinsson)
-sd_units <- function(series, month) {
-  x <- mp_shock(series)
-  sd_full <- sd(x$shock[!is.na(x$shock) & x$shock != 0])
-  x$shock[format(x$date, "%Y-%m") == month] / sd_full
+sd_units <- function(country, month) {
+  x <- cross_country[cross_country$country == country, ]
+  x$z[format(x$date, "%Y-%m") == month]
 }
+z_sum <- function(country, from, to) {
+  x <- cross_country[cross_country$country == country, ]
+  sum(x$z[x$date >= as.Date(from) & x$date <= as.Date(to)], na.rm = TRUE)
+}
+raw_us <- mp_shock("bauer_swanson")
+raw_us_sd <- sd(raw_us$shock[raw_us$shock != 0])
 path_of <- function(country, from, to) {
   x <- cross_country[cross_country$country == country, ]
   x$shock_cum[x$date >= as.Date(from) & x$date <= as.Date(to)]
@@ -349,21 +366,29 @@ stopifnot(
   near(range(pairs_of(all_months)), c(0.58, 0.81), 2),
   max(pairs_of(common)) == common["nakamura_steinsson", "bauer_swanson"],
   min(pairs_of(common)) == common["jarocinski_karadi_mp", "miranda_agrippino_ricco"],
-  near(range(us_2001), c(-0.9, -0.3), 1),
+  # Which series sum to zero over their own span
+  all(abs(whole[!grepl("^jarocinski", names(whole))]) < 0.001),
+  near(whole["jarocinski_karadi_mp"], -2.5, 1),
+  near(range(us_2001), c(-0.8, -0.3), 1),
+  near(us_2001["nakamura_steinsson"], -0.30, 2),
   near(crisis[c("jarocinski_karadi_mp", "bauer_swanson", "miranda_agrippino_ricco")],
-       c(-0.35, 0.32, 0.24), 2),
-  near(total["jarocinski_karadi_mp"], -1.2, 1),
-  all(abs(total[setdiff(four, "jarocinski_karadi_mp")]) < 0.3),
-  near(sum(panel$jarocinski_karadi_mp[!ns_missing]), -0.6, 1),
-  near(sd_units("ukmpd", "2008-11"), -8.0, 1),
-  near(sd_units("ukmpd", "2008-12"), 4.0, 1),
-  near(sd_units("hambur_haque_au", "2008-10"), -7.9, 1),
-  near(sd_units("hambur_haque_au", "2008-11"), -4.5, 1),
-  near(sd_units("hambur_haque_au", "2009-03"), 4.3, 1),
-  near(sd_units("bauer_swanson", "2008-09"), 3.0, 1),
-  near(sd_units("bauer_swanson", "2020-03"), -6.1, 1),
-  near(over_2022("United States"), 3.9, 1),
-  near(over_2022("United Kingdom"), -5.4, 1),
+       c(-0.28, 0.33, 0.23), 2),
+  near(jk_nov08, -0.14, 2),
+  mp_shock("bauer_swanson", "2008-11-01", "2008-11-30")$shock == 0,
+  all(abs(total) < 1e-10),
+  near(sd_units("United Kingdom", "2008-11"), -8.0, 1),
+  near(sd_units("United Kingdom", "2008-12"), 4.0, 1),
+  near(sd_units("Australia", "2008-10"), -7.9, 1),
+  near(sd_units("Australia", "2008-11"), -4.5, 1),
+  near(sd_units("Australia", "2009-03"), 4.3, 1),
+  near(sd_units("United States", "2008-09"), 2.9, 1),
+  near(sd_units("United States", "2020-03"), -6.1, 1),
+  near(over_2022("United States"), 3.2, 1),
+  near(over_2022("United Kingdom"), -5.6, 1),
+  # The US line from 2010 to 2015: up as published, down once centred
+  near(sum(raw_us$shock[raw_us$date >= as.Date("2010-01-01") &
+                          raw_us$date <= as.Date("2015-12-31")]) / raw_us_sd, 0.9, 1),
+  near(z_sum("United States", "2010-01-01", "2015-12-31"), -2.9, 1),
   diff(range(path_of("United Kingdom", "2010-01-01", "2015-12-31"), na.rm = TRUE)) < 2.5,
   nrow(mp_shock("gss_target")) == 336L, sum(is.na(mp_shock("gss_path")$shock)) == 2L,
   nrow(mp_shock("bauer_swanson")) == 431L, nrow(mp_shock("ukmpd")) == 352L,

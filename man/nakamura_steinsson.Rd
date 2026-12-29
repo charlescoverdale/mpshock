@@ -54,10 +54,20 @@ scheduled meetings. It leaves out every unscheduled meeting and the peak
 of the financial crisis, July 2008 to June 2009. The shock is \code{NA} in the
 11 months whose announcements are all left out: April 2001, September
 2001, August, September, October and December 2008, January, March, April
-and June 2009, and May 2010. A month that also had a scheduled meeting
-holds the value for that meeting alone: January 2008, for example, does
-not include the cut of 22 January. The authors' file
-\code{PolicyNewsShocksWeb.xlsx}, on Jon Steinsson's page at Berkeley, has a
-second series from 1995 that includes most of these meetings.
+and June 2009, and May 2010.
+
+\strong{Months that hold only part of the news.} Four months had a scheduled
+meeting and an unscheduled announcement as well, and hold the value for the
+scheduled one alone. January 2001 matters most: it reads as almost no
+surprise, in the month of the unscheduled half-point cut of 3 January. The
+authors' file \code{PolicyNewsShocksWeb.xlsx}, on Jon Steinsson's page at
+Berkeley (\url{https://eml.berkeley.edu/~jsteinsson/papers/PolicyNewsShocksWeb.xlsx}),
+has a second series from 1995 with most of the announcements left out here:\tabular{llll}{
+   Month \tab Here \tab Second series, all announcements \tab Left out here \cr
+   January 2001 \tab 0.002 \tab -0.134 \tab 3 January \cr
+   August 2007 \tab -0.007 \tab 0.025 \tab 10 and 17 August \cr
+   January 2008 \tab -0.073 \tab -0.084 \tab 22 January \cr
+   March 2008 \tab 0.038 \tab 0.050 \tab 11 March \cr
+}
 }
 \keyword{datasets}

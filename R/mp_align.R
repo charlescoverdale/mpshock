@@ -23,6 +23,11 @@
 #' month of the quarter, so date a quarterly panel the same way. If no
 #' target row matches, the function warns.
 #'
+#' **Quarterly and yearly data.** A monthly shock joined to rows that are three
+#' or twelve months apart gives each row the value of its own month, and leaves
+#' the months in between out. That is rarely what you want, so the function
+#' warns. Add the months up first: [mp_to_quarterly()] does it for quarters.
+#'
 #' **What `fill_zero` leaves as `NA`.** Rows outside the span of the series;
 #' months the series itself records as `NA`, because the source has no value
 #' for that meeting (see [mp_shock()]); columns that are not shocks
@@ -82,6 +87,18 @@ mp_align <- function(shock, target, by = "date", fill_zero = FALSE) {
   # A quarterly observation covers three months, so the span of the series
   # runs past the month of its last row
   step <- if (length(shock_month) > 1L) min(diff(sort(shock_month))) else 1L
+
+  # Rows a quarter or a year apart take one month each and skip the rest
+  apart <- diff(sort(unique(target_month)))
+  if (length(apart) > 0L && !all(is.na(row)) && min(apart) %% 3L == 0L &&
+      min(apart) > step && all(apart %% min(apart) == 0L)) {
+    every <- if (step == 1L) "month" else paste(step, "months")
+    cli::cli_warn(c(
+      "Rows of {.arg target} are {min(apart)} months apart, but {.arg shock} has a value every {every}.",
+      "!" = "Each row gets the value for its own month only. The others are left out.",
+      "i" = "To count them all, add them up first, for example with {.fn mp_to_quarterly}."
+    ))
+  }
   gap <- is.na(row) & !is.na(target_month) &
     target_month >= min(shock_month) &
     target_month <= max(shock_month) + step - 1L

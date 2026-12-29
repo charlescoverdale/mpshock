@@ -73,6 +73,10 @@ Cloyne and Hurtgen (2016) data start in 1975.
 \strong{Terms.} The workbook states no licence of its own. The Bank's general
 terms allow personal use and internal, non-commercial use within an
 organisation, and ask you to request permission for anything else; see
-\url{https://www.bankofengland.co.uk/legal}. The underlying prices are from LSEG.
+\url{https://www.bankofengland.co.uk/legal}. The underlying prices are from LSEG,
+and the Bank sends anybody who wants to re-use those to LSEG.
+
+If you publish work that rests on this series, take your own copy from the Bank's
+page below.
 }
 \keyword{datasets}

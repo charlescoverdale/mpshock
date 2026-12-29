@@ -131,31 +131,44 @@ with a second.
 ### 3. Do the series agree?
 
 `mp_cumulate()` adds the surprises up. Here are four series for the
-Federal Reserve, which all set out to measure the same thing:
+Federal Reserve, which all set out to measure the same thing. Three of
+them are built to average zero, so they come back to zero over their own
+span whatever the Fed did. The fourth is not. To compare like with like,
+take each one’s average out first:
 
 ``` r
 names <- c("bauer_swanson", "miranda_agrippino_ricco", "nakamura_steinsson", "jarocinski_karadi_mp")
-total <- lapply(names, function(s) mp_cumulate(mp_shock(s, start = "2000-02-01", end = "2014-03-31")))
+total <- lapply(names, function(s) {
+  x <- mp_shock(s, start = "2000-02-01", end = "2014-03-31")
+  x$shock <- x$shock - mean(x$shock, na.rm = TRUE)   # take out its own average
+  mp_cumulate(x)
+})
 
 colours <- c("#1f4e79", "#7f7f7f", "#e0a030", "#c0504d")
 par(mar = c(3, 4.5, 2.5, 1), las = 1, bty = "l")
-plot(shock_cum ~ date, total[[1]], type = "n", ylim = c(-1.5, 0.75), yaxs = "i",
+plot(shock_cum ~ date, total[[1]], type = "n", ylim = c(-1.1, 0.4), yaxs = "i",
      xlab = "", ylab = "Percentage points")
 for (i in 1:4) lines(shock_cum ~ date, total[[i]], col = colours[i], lwd = 2)
 legend("bottomleft", c("Bauer and Swanson", "Miranda-Agrippino and Ricco", "Nakamura and Steinsson",
                        "Jarocinski and Karadi"), col = colours, lwd = 2, bty = "n")
-title("Federal Reserve surprises, added up since February 2000", adj = 0, font.main = 1)
+title("Federal Reserve surprises less their average, added up", adj = 0, font.main = 1)
 ```
 
-<img src="man/figures/README-agree-1.png" alt="Line chart of four US series, added up from February 2000 to March 2014. All four fall in 2001. From late 2008 the Jarocinski-Karadi line falls further while the others rise or stay level."  />
+<img src="man/figures/README-agree-1.png" alt="Line chart of four US series, each less its own average, added up from February 2000 to March 2014. All four fall in 2001. From late 2008 the Jarocinski-Karadi line falls while the Bauer-Swanson and Miranda-Agrippino-Ricco lines rise. All four end at zero, because their averages have been taken out."  />
+
+All the lines end at zero because of that step, so where a line ends
+tells you nothing. What you can compare is when it rises and falls.
 
 They agree about 2001, when the Fed cut faster than expected. They
-disagree about the financial crisis: one says that policy kept
-surprising on the loose side, and two say the opposite. Nakamura and
-Steinsson leave most of the crisis out, hence the gaps. Month by month,
-the correlation between any two of the four is between 0.58 and 0.81
-(0.47 to 0.81 on the 159 months that every US series covers, as in the
-paper).
+disagree about the financial crisis: Jarocinski and Karadi say that
+policy kept surprising on the loose side, and two of the others say the
+opposite. About half of the Jarocinski and Karadi fall is a single press
+release, of 25 November 2008 on buying mortgage bonds. It did not come
+from a Fed policy meeting, and Bauer and Swanson leave it out. Nakamura
+and Steinsson leave most of the crisis out, hence the gaps. Month by
+month, the correlation between any two of the four is between 0.58 and
+0.81 (0.47 to 0.81 on the 159 months that every US series covers, as in
+the paper).
 
 ### 4. How do I join a series to my own data?
 
@@ -249,7 +262,17 @@ Cite the paper behind each series you use, as well as the package. The
   month. `NA` means that there was one, but the authors have no value
   for it. In files that the authors publish by month, a few zeros are
   announcements they leave out: September 2001 in `bauer_swanson`, for
-  example.
+  example. In `cesa_bianchi_uk` every zero is a month with an
+  announcement, so keep them.
+- **`nakamura_steinsson` leaves out unscheduled meetings.** January 2001
+  reads as almost no surprise, although the Fed cut by half a point on 3
+  January, between scheduled meetings. The [help
+  page](https://charlescoverdale.github.io/mpshock/reference/nakamura_steinsson.html)
+  lists the months concerned.
+- **Where a running total ends means little.** Seven series average zero
+  by construction, so they add up to zero. The [help page of
+  `mp_cumulate()`](https://charlescoverdale.github.io/mpshock/reference/mp_cumulate.html)
+  says which.
 - **Units.** Percentage points, except `gss_target` and `gss_path`,
   which are in standard deviations. The interest rate behind each series
   differs too, so compare shapes and not sizes.

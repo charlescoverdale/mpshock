@@ -59,6 +59,13 @@ the two shocks therefore do not add up to the month's interest rate
 surprise. The zeros in September 2001 and May 2010 are announcements left
 out, not months without one.
 
+\strong{An announcement that other series do not count.} The file includes the
+Federal Reserve's press release of 25 November 2008 on buying mortgage-backed
+securities, which did not come from an FOMC meeting. \link{bauer_swanson},
+\link{nakamura_steinsson} and \link{gss_target} have zero in that month. The release
+alone is -0.146, out of -0.352 for September 2008 to June 2009, so allow for
+it when you compare the series over the financial crisis.
+
 \strong{Critiques.} Acosta (2021, "The Perceived Causes of Monetary Policy
 Surprises", working paper) notes that stock
 returns and interest rate surprises are negatively correlated at high

@@ -126,12 +126,16 @@ constraint for cross-country work. 25 seconds.
 
 \vspace{-0.4em}
 
-{\footnotesize\itshape Common sample 2000-02 to 2014-03. By 2014 JK sits near $-1.2$ pp; the other three are within 0.3 of zero. Gaps in NS: meetings the authors leave out.}
+{\footnotesize\itshape 2000-02 to 2014-03. Each series less its own mean, so every line ends at zero by construction: compare the movements, not the levels. Gaps in NS: meetings the authors leave out.}
 ```
 
 ::: notes
-All four fall over 2001. In the crisis JK falls by 0.35 points while
-BS and MAR rise by 0.3 and 0.2. Each is one mp\_shock() call. 25 seconds.
+Most of these series are residuals or principal components, so they add up
+to zero over their own sample whatever the Fed did. Taking every mean out
+puts them on the same footing. All four fall over 2001. In the crisis JK
+falls by 0.28 points while BS and MAR rise by 0.3 and 0.2. Half of the JK
+fall is one press release, of 25 November 2008, which BS leaves out.
+25 seconds.
 :::
 
 
@@ -248,11 +252,11 @@ user's macro data. Then hand off to lpirfs, BVAR, or vars. 60 seconds.
 
 ## Case study: cross-country shocks, 2005 to 2022
 
-**Data.** `bauer_swanson` (US, MPS\_ORTH), `ukmpd` Target factor (UK), `hambur_haque_au` action factor (Australia). Each is divided by its standard deviation of nonzero shocks, then cumulated.
+**Data.** `bauer_swanson` (US, MPS\_ORTH), `ukmpd` Target factor (UK), `hambur_haque_au` action factor (Australia). Each has its own mean over the window taken out and is divided by its standard deviation of nonzero shocks, then cumulated.
 
 **Question.** *Do monetary policy surprises in the US, UK, and Australia cluster around the same global episodes?*
 
-**Why this case.** Three central banks, one call each. Standardising makes the lines comparable, because the usual size of a surprise differs between countries.
+**Why this case.** Three central banks, one call each. The usual size of a surprise differs between countries, and the UK series is not centred at zero as the other two are. Standardising deals with both.
 
 ::: notes
 Setup only. Name the three series and the standardisation. The
@@ -271,14 +275,14 @@ US and UK only. 45 seconds.
 
 \vspace{-0.4em}
 
-{\footnotesize\itshape Shading: GFC (Sep 2008 to Jun 2009) and COVID-19 (Mar to Jun 2020). Australia ends in December 2019. A fall means easier than markets expected.}
+{\footnotesize\itshape Shading: GFC (Sep 2008 to Jun 2009) and COVID-19 (Mar to Jun 2020). Australia ends in December 2019. A fall means easier than markets expected. Every line ends at zero by construction.}
 ```
 
 ::: notes
 The money slide. The crisis brings the largest UK and Australian
 surprises, and both are easings: 8 standard deviations each, in November
 and October 2008. The orthogonalised US series goes the other way, with
-a tightening surprise of 3 in September 2008. From 2010 to 2015, with
+a tightening surprise of 2.9 in September 2008. From 2010 to 2015, with
 Bank Rate at 0.5 per cent, the UK target factor is nearly flat. In 2022
 the US surprises add up to a tightening and the UK ones to an easing,
 although both banks were raising rates. The source advises care with the
@@ -293,6 +297,7 @@ not the stance of policy. 90 seconds.
 - **Data curation, not new econometrics**: no new identification, aggregation rule, or test
 - **Three countries**: euro-area series (Jarocinski-Karadi ECB, Altavilla et al.) are the next planned addition
 - **Monthly sums of event surprises** (day-weighted in one UK series), no-meeting months coded zero, missing meetings `NA`
+- **Running totals have no meaningful level**: seven series average zero by construction
 - **Identification is contested**: information effects, sign-restriction critiques, shadow-rate sensitivity
 - **Cut-off dates differ**: most series stop where their authors' files stop
 - **Terms of use vary**: some sources rule out commercial use; cite the underlying paper

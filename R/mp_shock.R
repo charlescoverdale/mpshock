@@ -41,15 +41,23 @@
 #' spread each surprise over two months according to the day of the meeting.
 #'
 #' **Missing meetings.** Zero means that there was no announcement in the
-#' month. `NA` means that there was one but the source has no value for it.
+#' month, except in [cesa_bianchi_uk] (see below). `NA` means that there was one
+#' but the source has no value for it.
 #' [nakamura_steinsson], [gss_target], [gss_path], [ukmpd] and
 #' [hambur_haque_au] have such months; each help page lists them. The other
 #' monthly series are published by their authors as monthly files, and any
 #' zeros in them are the authors' own. A few of those are announcements that
 #' the authors leave out: September 2001 in [bauer_swanson], for example.
 #'
+#' All 14 zeros in [cesa_bianchi_uk] are months in which the Bank of England did
+#' announce a decision, October 2008 among them. A month that is not missing can
+#' still lack a meeting: in four months, January 2001 among them,
+#' [nakamura_steinsson] holds one announcement and leaves out another. Its help
+#' page lists them.
+#'
 #' To leave months without a meeting out of an estimation, recode their
-#' zeros as `NA` after loading.
+#' zeros as `NA` after loading. Do not do this with [cesa_bianchi_uk]: it would
+#' throw away 14 months that had one.
 #'
 #' **Scaling.** Units differ across series. [nakamura_steinsson] is
 #' rescaled to one-year nominal Treasury-yield equivalents; [gss_target]

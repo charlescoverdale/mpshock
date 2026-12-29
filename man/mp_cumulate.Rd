@@ -23,6 +23,18 @@ the full cumulative sum. With a finite \code{window}, returns a rolling
 window sum of the last \code{window} observations.
 }
 \details{
+\strong{Do not read anything into where a line ends.} Seven of the series are
+regression residuals or principal components, so their average is zero by
+construction: \link{nakamura_steinsson}, \link{bauer_swanson}, \link{gss_target},
+\link{gss_path}, \link{miranda_agrippino_ricco}, \link{hambur_haque_au} and \link{beckers_au}.
+Added up over their whole span they come back to zero, whatever the central
+bank did. The others, \link{jarocinski_karadi_mp}, \link{jarocinski_karadi_cbi},
+\link{ukmpd}, \link{cesa_bianchi_uk}, \link{cloyne_hurtgen_uk} and \link{wu_xia}, do not. A gap
+between two lines at the end of a sample can therefore be a matter of how the
+series were built. Compare when the lines rise and fall. To put several
+series in one chart, first take each one's own average over the dates in the
+chart out of it, as in the last example. Every line then ends at zero.
+
 \strong{Order.} The sums follow the dates, whatever the order of the rows.
 
 \strong{NA handling.} \code{NA} in a shock marks a meeting with no value at source
@@ -38,5 +50,10 @@ head(cum)
 
 roll <- mp_cumulate(mp_shock("nakamura_steinsson"), window = 12)
 head(roll, 15)
+
+# To compare series, take each one's own average out first
+jk <- mp_shock("jarocinski_karadi_mp", start = "2000-02-01", end = "2014-03-31")
+jk$shock <- jk$shock - mean(jk$shock, na.rm = TRUE)
+tail(mp_cumulate(jk))
 
 }

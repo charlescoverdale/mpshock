@@ -81,6 +81,11 @@ head(cum)
 
 roll <- mp_cumulate(mp_shock("nakamura_steinsson"), window = 12)
 head(roll, 15)
+
+# To compare series, take each one's own average out first
+jk <- mp_shock("jarocinski_karadi_mp", start = "2000-02-01", end = "2014-03-31")
+jk$shock <- jk$shock - mean(jk$shock, na.rm = TRUE)
+tail(mp_cumulate(jk))
 ```
 
 ---

@@ -29,11 +29,22 @@
 #' of the financial crisis, July 2008 to June 2009. The shock is `NA` in the
 #' 11 months whose announcements are all left out: April 2001, September
 #' 2001, August, September, October and December 2008, January, March, April
-#' and June 2009, and May 2010. A month that also had a scheduled meeting
-#' holds the value for that meeting alone: January 2008, for example, does
-#' not include the cut of 22 January. The authors' file
-#' `PolicyNewsShocksWeb.xlsx`, on Jon Steinsson's page at Berkeley, has a
-#' second series from 1995 that includes most of these meetings.
+#' and June 2009, and May 2010.
+#'
+#' **Months that hold only part of the news.** Four months had a scheduled
+#' meeting and an unscheduled announcement as well, and hold the value for the
+#' scheduled one alone. January 2001 matters most: it reads as almost no
+#' surprise, in the month of the unscheduled half-point cut of 3 January. The
+#' authors' file `PolicyNewsShocksWeb.xlsx`, on Jon Steinsson's page at
+#' Berkeley (<https://eml.berkeley.edu/~jsteinsson/papers/PolicyNewsShocksWeb.xlsx>),
+#' has a second series from 1995 with most of the announcements left out here:
+#'
+#' | Month | Here | Second series, all announcements | Left out here |
+#' |---|---|---|---|
+#' | January 2001 | 0.002 | -0.134 | 3 January |
+#' | August 2007 | -0.007 | 0.025 | 10 and 17 August |
+#' | January 2008 | -0.073 | -0.084 | 22 January |
+#' | March 2008 | 0.038 | 0.050 | 11 March |
 #'
 #' @format A data frame with columns:
 #' \describe{
@@ -55,9 +66,8 @@
 #'
 #' The monthly orthogonalised monetary policy surprise series (MPS_ORTH)
 #' from Bauer and Swanson (2023), with the raw MPS alongside. The
-#' orthogonalised series removes predictability from public economic
-#' information available before each FOMC meeting, isolating a genuinely
-#' exogenous monetary-policy innovation.
+#' orthogonalised series removes what six pieces of public economic
+#' information, available before each FOMC meeting, could have predicted.
 #'
 #' @details
 #' **Orthogonalisation.** MPS_ORTH is the OLS residual from regressing
@@ -237,6 +247,13 @@
 #' surprise. The zeros in September 2001 and May 2010 are announcements left
 #' out, not months without one.
 #'
+#' **An announcement that other series do not count.** The file includes the
+#' Federal Reserve's press release of 25 November 2008 on buying mortgage-backed
+#' securities, which did not come from an FOMC meeting. [bauer_swanson],
+#' [nakamura_steinsson] and [gss_target] have zero in that month. The release
+#' alone is -0.146, out of -0.352 for September 2008 to June 2009, so allow for
+#' it when you compare the series over the financial crisis.
+#'
 #' **Critiques.** Acosta (2021, "The Perceived Causes of Monetary Policy
 #' Surprises", working paper) notes that stock
 #' returns and interest rate surprises are negatively correlated at high
@@ -314,8 +331,9 @@
 #' Fed's Greenbook (since 2010, Tealbook) forecasts for output growth, inflation
 #' and unemployment and on the revisions to them. The residuals are summed
 #' within the month, and the part that the series' own past predicts is then
-#' removed (Miranda-Agrippino and Ricco 2021). Months without a meeting are
-#' zero.
+#' removed (Miranda-Agrippino and Ricco 2021). Months without an announcement
+#' are zero. November 2008 had no FOMC meeting but holds 0.061: the Federal
+#' Reserve announced on the 25th that it would buy mortgage-backed securities.
 #'
 #' **Extension to 2019.** The published series covers 1991 to 2009.
 #' Degasperi and Ricco (2021), whose note is in the same repository as the
@@ -441,7 +459,11 @@
 #' **Terms.** The workbook states no licence of its own. The Bank's general
 #' terms allow personal use and internal, non-commercial use within an
 #' organisation, and ask you to request permission for anything else; see
-#' <https://www.bankofengland.co.uk/legal>. The underlying prices are from LSEG.
+#' <https://www.bankofengland.co.uk/legal>. The underlying prices are from LSEG,
+#' and the Bank sends anybody who wants to re-use those to LSEG.
+#'
+#' If you publish work that rests on this series, take your own copy from the Bank's
+#' page below.
 #'
 #' @format A data frame with columns:
 #' \describe{
@@ -482,8 +504,12 @@
 #' the rest in the next. A turning point can therefore show a month later than
 #' in [ukmpd], which adds up the surprises of each calendar month.
 #'
-#' **Zeros.** They are the authors' own. One is October 2008, when the MPC cut
-#' Bank Rate at an unscheduled meeting on 8 October.
+#' **Zeros.** They are the authors' own, and none of them means that there was
+#' no announcement. The MPC announced a decision in every one of the 14 months:
+#' June 2000, April 2001, September 2002, July and September 2006, October 2008,
+#' April 2010, January, June, July and August 2011, January 2012, and April and
+#' October 2014. In October 2008 it cut Bank Rate at an unscheduled meeting on
+#' the 8th. Do not recode these zeros as missing.
 #'
 #' **Coverage.** The file stops in January 2015. For later years use [ukmpd],
 #' which is still updated.

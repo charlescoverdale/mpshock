@@ -7,6 +7,10 @@ author:
     email: charles.f.coverdale@gmail.com
     url: https://github.com/charlescoverdale/mpshock
 abstract: >
+  \textbf{Superseded.} This is a draft of April 2026, kept for the record.
+  Some of its numbers, figures and descriptions of other papers are wrong.
+  Do not quote it: the current paper is \texttt{paper/rj\_submit/mpshock.pdf}
+  in the same repository.
   Empirical monetary economics relies on identified policy shock series
   as the exogenous input to impulse response functions, local
   projections, and proxy-SVARs. Those series live today as Excel and

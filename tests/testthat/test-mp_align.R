@@ -109,3 +109,37 @@ test_that("mp_align stops on stacked or empty series", {
   expect_error(mp_align(rbind(bs, bs), panel), "one row per month")
   expect_error(mp_align(bs[0, ], panel), "no rows")
 })
+
+test_that("mp_align says when a quarterly or yearly panel leaves months out", {
+  bs <- mp_shock("bauer_swanson")
+  on <- function(from, by, n) data.frame(date = seq(as.Date(from), by = by, length.out = n))
+  expect_warning(q <- mp_align(bs, on("2008-01-01", "quarter", 4)), "3 months apart")
+  # The value is still that of the row's own month
+  expect_equal(q$shock, value(bs, c("2008-01", "2008-04", "2008-07", "2008-10")))
+  expect_warning(mp_align(bs, on("2008-01-01", "quarter", 2)), "3 months apart")
+  expect_warning(mp_align(bs, on("2005-12-31", "year", 4)), "12 months apart")
+  expect_warning(mp_align(bs, on("2008-01-01", "6 months", 3)), "6 months apart")
+  # End of quarter, a gap in the panel, two countries, rows out of order
+  ends <- as.Date(c("2008-12-31", "2008-03-31", "2007-06-30", "2007-09-30"))
+  expect_warning(mp_align(bs, data.frame(id = rep(1:2, each = 4), date = ends)),
+                 "3 months apart")
+  # Quarterly shocks on yearly rows lose three quarters in four
+  expect_warning(mp_align(mp_to_quarterly(bs), on("2005-01-01", "year", 4)),
+                 "every 3 months")
+})
+
+test_that("mp_align is silent when no month is left out", {
+  bs <- mp_shock("bauer_swanson")
+  on <- function(from, by, n) data.frame(date = seq(as.Date(from), by = by, length.out = n))
+  expect_no_warning(mp_align(bs, on("2008-01-01", "month", 24)))
+  expect_no_warning(mp_align(bs, on("2008-01-01", "day", 200)))
+  expect_no_warning(mp_align(mp_to_quarterly(bs), on("2008-01-01", "quarter", 4)))
+  expect_no_warning(mp_align(mp_shock("beckers_au"), on("2008-01-01", "quarter", 4)))
+  expect_no_warning(mp_align(mp_shock("beckers_au"), on("2008-01-01", "month", 12)))
+  # Months picked by hand, not a quarterly panel
+  picked <- as.Date(c("2008-01-01", "2008-04-01", "2008-12-01", "2010-01-01"))
+  expect_no_warning(mp_align(bs, data.frame(date = picked)))
+  # One row, and a panel with no match at all, which has its own warning
+  expect_no_warning(mp_align(bs, data.frame(date = as.Date("2008-01-31"))))
+  expect_warning(mp_align(bs, on("2030-01-01", "quarter", 4)), "No row")
+})

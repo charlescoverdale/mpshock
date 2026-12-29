@@ -40,6 +40,11 @@ before running impulse responses or local projections.
 month of the quarter, so date a quarterly panel the same way. If no
 target row matches, the function warns.
 
+\strong{Quarterly and yearly data.} A monthly shock joined to rows that are three
+or twelve months apart gives each row the value of its own month, and leaves
+the months in between out. That is rarely what you want, so the function
+warns. Add the months up first: \code{\link[=mp_to_quarterly]{mp_to_quarterly()}} does it for quarters.
+
 \strong{What \code{fill_zero} leaves as \code{NA}.} Rows outside the span of the series;
 months the series itself records as \code{NA}, because the source has no value
 for that meeting (see \code{\link[=mp_shock]{mp_shock()}}); columns that are not shocks

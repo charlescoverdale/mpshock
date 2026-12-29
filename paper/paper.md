@@ -3,6 +3,10 @@ title: "mpshock: A Multi-Country Monetary Policy Shock Database for R"
 author: "Charles Coverdale"
 date: April 2026
 abstract: |
+  **Superseded.** This is a draft of April 2026, kept for the record. Some of
+  its numbers, figures and descriptions of other papers are wrong. Do not quote
+  it: the current paper is `rj_submit/mpshock.pdf`.
+
   Empirical monetary economics relies on identified policy shock series as the
   exogenous input to impulse response functions, local projections, and
   proxy-SVARs. Those series live today as Excel and CSV files. They are
