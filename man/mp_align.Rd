@@ -43,7 +43,9 @@ target row matches, the function warns.
 \strong{Quarterly and yearly data.} A monthly shock joined to rows that are three
 or twelve months apart gives each row the value of its own month, and leaves
 the months in between out. That is rarely what you want, so the function
-warns. Add the months up first: \code{\link[=mp_to_quarterly]{mp_to_quarterly()}} does it for quarters.
+warns. Bring the shock to quarters first with \code{\link[=mp_to_quarterly]{mp_to_quarterly()}}, which adds
+shocks up and averages interest rates such as the shadow rate in \link{wu_xia}. For
+years, do the same by hand.
 
 \strong{What \code{fill_zero} leaves as \code{NA}.} Rows outside the span of the series;
 months the series itself records as \code{NA}, because the source has no value

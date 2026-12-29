@@ -119,6 +119,10 @@ test_that("mp_align says when a quarterly or yearly panel leaves months out", {
   expect_warning(mp_align(bs, on("2008-01-01", "quarter", 2)), "3 months apart")
   expect_warning(mp_align(bs, on("2005-12-31", "year", 4)), "12 months apart")
   expect_warning(mp_align(bs, on("2008-01-01", "6 months", 3)), "6 months apart")
+  # An interest rate must not be added up, so the advice does not say so
+  said <- capture_warnings(mp_align(mp_shock("wu_xia"), on("2009-01-01", "quarter", 4)))
+  expect_match(said, "mp_to_quarterly")
+  expect_no_match(said, "add")
   # End of quarter, a gap in the panel, two countries, rows out of order
   ends <- as.Date(c("2008-12-31", "2008-03-31", "2007-06-30", "2007-09-30"))
   expect_warning(mp_align(bs, data.frame(id = rep(1:2, each = 4), date = ends)),
