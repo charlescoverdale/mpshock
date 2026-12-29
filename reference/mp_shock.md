@@ -89,7 +89,10 @@ and
 [hambur_haque_au](https://charlescoverdale.github.io/mpshock/reference/hambur_haque_au.md)
 have such months; each help page lists them. The other monthly series
 are published by their authors as monthly files, and any zeros in them
-are the authors' own.
+are the authors' own. A few of those are announcements that the authors
+leave out: September 2001 in
+[bauer_swanson](https://charlescoverdale.github.io/mpshock/reference/bauer_swanson.md),
+for example.
 
 To leave months without a meeting out of an estimation, recode their
 zeros as `NA` after loading.

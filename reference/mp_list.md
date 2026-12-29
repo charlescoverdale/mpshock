@@ -89,19 +89,19 @@ mp_list()
 #> 10 10.1016/j.euroecorev.2020.103375
 #> 11             10.1257/mac.20150093
 #> 12          10.1111/1475-4932.12786
-#> 13                                 
+#> 13              10.47688/rdp2020-01
 #>                                                                                      source_url
 #> 1               https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/HZOXKN
 #> 2    https://www.frbsf.org/research-and-insights/data-and-indicators/monetary-policy-surprises/
-#> 3                                                       https://sites.socsci.uci.edu/~swanson2/
-#> 4                                                       https://sites.socsci.uci.edu/~swanson2/
+#> 3                                 https://sites.socsci.uci.edu/~swanson2/researchpublished.html
+#> 4                                 https://sites.socsci.uci.edu/~swanson2/researchpublished.html
 #> 5                                        https://github.com/marekjarocinski/jkshocks_update_fed
 #> 6                                        https://github.com/marekjarocinski/jkshocks_update_fed
 #> 7                                   https://github.com/riccardo-degasperi/info-policy-surprises
 #> 8            https://www.atlantafed.org/research-and-data/data/wu-xia-shadow-federal-funds-rate
 #> 9  https://www.bankofengland.co.uk/working-paper/2023/measuring-monetary-policy-in-the-uk-ukmpd
-#> 10                                           https://sites.google.com/site/ambropo/publications
-#> 11                                           https://sites.google.com/site/ambropo/publications
+#> 10                                            https://ambrogiocesabianchi.com/publications.html
+#> 11                                            https://ambrogiocesabianchi.com/publications.html
 #> 12                                        https://www.rba.gov.au/publications/rdp/2023/2023-04/
 #> 13                                        https://www.rba.gov.au/publications/rdp/2020/2020-01/
 #>                                                                                                                                                                                                  description

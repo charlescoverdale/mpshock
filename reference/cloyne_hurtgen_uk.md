@@ -35,7 +35,7 @@ Journal: Macroeconomics* 8(4): 75-102.
 [doi:10.1257/mac.20150093](https://doi.org/10.1257/mac.20150093) . Data:
 workbook of Cesa-Bianchi, Thwaites, and Vicondoa (2020,
 [doi:10.1016/j.euroecorev.2020.103375](https://doi.org/10.1016/j.euroecorev.2020.103375)
-), <https://sites.google.com/site/ambropo/publications>.
+), <https://ambrogiocesabianchi.com/publications.html>.
 
 ## Details
 

@@ -179,15 +179,17 @@ Reserve Bank of Australia Research Discussion Paper 2023-04.
       note = {Reserve Bank of Australia Research Discussion Paper 2023-04},
     }
 
-Beckers B (2020). “Credit Spreads, Monetary Policy and the Price Puzzle
-in Australia.” Technical Report RDP 2020-01, Reserve Bank of Australia.
+Beckers B (2020). “Credit Spreads, Monetary Policy and the Price
+Puzzle.” Technical Report RDP 2020-01, Reserve Bank of Australia.
+[doi:10.47688/rdp2020-01](https://doi.org/10.47688/rdp2020-01).
 <https://www.rba.gov.au/publications/rdp/2020/2020-01/>.
 
     @TechReport{beckers_2020,
-      title = {Credit Spreads, Monetary Policy and the Price Puzzle in Australia},
+      title = {Credit Spreads, Monetary Policy and the Price Puzzle},
       author = {Benjamin Beckers},
       institution = {Reserve Bank of Australia},
       number = {RDP 2020-01},
       year = {2020},
+      doi = {10.47688/rdp2020-01},
       url = {https://www.rba.gov.au/publications/rdp/2020/2020-01/},
     }

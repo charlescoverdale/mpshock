@@ -34,7 +34,7 @@ Swanson, E. T. (2021). "Measuring the Effects of Federal Reserve Forward
 Guidance and Asset Purchases on Financial Markets." *Journal of Monetary
 Economics* 118: 32-53.
 [doi:10.1016/j.jmoneco.2020.09.003](https://doi.org/10.1016/j.jmoneco.2020.09.003)
-. Data: <https://sites.socsci.uci.edu/~swanson2/>.
+. Data: <https://sites.socsci.uci.edu/~swanson2/researchpublished.html>.
 
 ## Details
 

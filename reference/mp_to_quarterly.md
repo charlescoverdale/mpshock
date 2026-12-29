@@ -62,7 +62,8 @@ shock is `NA` from 2008 Q3 to 2009 Q2, for example. To add up the
 observed months instead, set the missing months to zero first. Months
 before the start or after the end of the series are not counted as
 missing, so the first and last quarters may cover fewer than three
-months.
+months. Nor are months whose rows you have dropped, so do not remove the
+`NA` rows before calling this function.
 
 ## Examples
 

@@ -21,9 +21,7 @@ mp_source(series)
 ## Value
 
 Invisibly, a one-row data frame with columns `series`, `author`, `doi`,
-`source_url`, `description`, `units` and `license`. `doi` is empty for
-[beckers_au](https://charlescoverdale.github.io/mpshock/reference/beckers_au.md),
-which has none.
+`source_url`, `description`, `units` and `license`.
 
 ## Examples
 

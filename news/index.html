@@ -37,34 +37,42 @@
 <div class="section level3">
 <h3 id="two-series-were-cut-short-development-version">Two series were cut short<a class="anchor" aria-label="anchor" href="#two-series-were-cut-short-development-version"></a></h3>
 <ul><li>
-<p><code>gss_target</code> and <code>gss_path</code> now run to June 2019, the end of Swanson’s sample. They stopped at October 2015. In his workbook the dates of the last 29 announcements are stored as text, and the build script dropped every row whose date was not a number. <strong>Results change</strong> for any sample that reaches past October 2015: the two series go from 290 to 334 months with a value. Values up to October 2015 are the same.</p>
+<p><code>gss_target</code> and <code>gss_path</code> now run to June 2019, the end of Swanson’s sample. They stopped at October 2015. In his workbook the dates of the last 29 announcements are stored as text, and the build script dropped every row whose date was not a number. <strong>Results change</strong> for any sample that reaches past October 2015: the two series go from 292 months to 336. Values up to October 2015 are the same, apart from two missing meetings (see below).</p>
 <p>Every build script now stops if a row does not parse or a month is missing.</p>
 </li>
 </ul></div>
 <div class="section level3">
 <h3 id="terms-of-use-development-version">Terms of use<a class="anchor" aria-label="anchor" href="#terms-of-use-development-version"></a></h3>
-<ul><li>
-<code>wu_xia</code> was labelled as public domain. The Federal Reserve Bank of Atlanta holds the copyright; it allows reproduction with attribution, not for commercial gain. <code>ukmpd</code> was labelled only as a working paper supplement. The Bank of England’s terms allow personal use and internal non-commercial use, and ask you to request permission for anything else. The help pages, the <code>license</code> attribute, <code><a href="../reference/mp_source.html">mp_source()</a></code>, the README and the new <code>LICENSE.note</code> give the terms of every series.</li>
+<ul><li><p><code>wu_xia</code> was labelled as public domain. The Federal Reserve Bank of Atlanta holds the copyright; it allows reproduction with attribution, not for commercial gain. <code>ukmpd</code> was labelled only as a working paper supplement. The Bank of England’s terms allow personal use and internal non-commercial use, and ask you to request permission for anything else. The help pages, the <code>license</code> attribute, <code><a href="../reference/mp_source.html">mp_source()</a></code>, the README and the new <code>LICENSE.note</code> give the terms of every series.</p></li>
+<li><p><code>beckers_au</code> and <code>hambur_haque_au</code>: the CC BY 4.0 licence is the one that the Reserve Bank of Australia gives for its website, where the data files are. The help page of <code>beckers_au</code> now says so, and says that the 2020 paper itself has an older notice.</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
+<ul><li>The README is shorter. It starts with what a monetary policy shock is, helps you to choose a series, and lists the terms of use of each with a link.</li>
+<li>The links for <code>cesa_bianchi_uk</code> and <code>cloyne_hurtgen_uk</code> go to Ambrogio Cesa-Bianchi’s new site. The old page only says that he has moved. The link for <code>gss_target</code> and <code>gss_path</code> goes to the page that has the workbook.</li>
+<li>The paper behind <code>beckers_au</code> is called “Credit Spreads, Monetary Policy and the Price Puzzle”. The help page and <code>citation("mpshock")</code> added “in Australia”. They now give its DOI, 10.47688/rdp2020-01, as do <code><a href="../reference/mp_list.html">mp_list()</a></code>, <code><a href="../reference/mp_source.html">mp_source()</a></code> and the <code>source_doi</code> attribute, which had none.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="corrected-descriptions-of-the-series-development-version">Corrected descriptions of the series<a class="anchor" aria-label="anchor" href="#corrected-descriptions-of-the-series-development-version"></a></h3>
-<p>These help pages described the authors’ methods wrongly. The data are unchanged.</p>
+<p>These help pages described the authors’ methods wrongly or left something out. The data are unchanged.</p>
 <ul><li>
 <code>cesa_bianchi_uk</code>: the monthly values are not sums. The authors spread each surprise over two months by the day of the meeting, and they include <em>Inflation Report</em> publications as well as MPC decisions.</li>
 <li>
 <code>ukmpd</code>: the factors come from short sterling futures and gilt yields, not from OIS rates or the FTSE 100. The help now says what a value of 1 means for each factor.</li>
 <li>
-<code>cloyne_hurtgen_uk</code>: the forecasts are of output growth and inflation, up to two quarters ahead, not of unemployment as well and up to two years. The bundled column is an extension of the original series.</li>
+<code>cloyne_hurtgen_uk</code>: the forecasts are of output growth and inflation, up to two quarters ahead, not of unemployment as well and up to two years.</li>
 <li>
 <code>beckers_au</code>: one of the three credit spreads is for US corporate bonds; they are not all domestic. The series was estimated again from the RBA’s data file and matches.</li>
 <li>
 <code>hambur_haque_au</code>: the components come from a term structure model that separates expected rates from term premia.</li>
 <li>
-<code>gss_target</code> and <code>gss_path</code>: the path factor is scaled over the whole sample, not to 2008, and there are two zero restrictions, not one.</li>
+<code>gss_target</code> and <code>gss_path</code>: the rotation has two zero restrictions, not one. All factors come from one estimation over the whole sample.</li>
 <li>
-<code>miranda_agrippino_ricco</code>: forecasts are taken out at each announcement first; adding up by month comes after.</li>
+<code>miranda_agrippino_ricco</code>: after adding up by month, the authors also take out what the series’ own past predicts.</li>
 <li>
-<code>bauer_swanson</code>: the zero in September 2001 is an announcement the authors leave out.</li>
+<code>bauer_swanson</code>: the slope predictor is the 10-year less the 3-month Treasury yield, not less the 2-year. The regression behind the monthly file includes March to December 2020, although the authors’ notes say that it does not. The zero in September 2001 is an announcement that the authors leave out.</li>
+<li>
+<code>jarocinski_karadi_mp</code> and <code>jarocinski_karadi_cbi</code>: the zeros in September 2001 and May 2010 are announcements that the authors leave out.</li>
 <li>
 <code>wu_xia</code>: a claim about the gap to another shadow rate had no source and is gone.</li>
 </ul></div>
@@ -74,21 +82,19 @@
 <li><p>Choosing columns, as in <code>x[c("date", "shock")]</code>, keeps the units, frequency and source of a series. It dropped them, so a quarterly series could print as monthly. <code><a href="../reference/mp_to_quarterly.html">mp_to_quarterly()</a></code> keeps them too.</p></li>
 <li><p><code><a href="../reference/mp_to_quarterly.html">mp_to_quarterly()</a></code> and <code><a href="../reference/mp_cumulate.html">mp_cumulate()</a></code> stop if given two series stacked with <code><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind()</a></code>. They added the two together.</p></li>
 <li><p><code><a href="../reference/mp_cumulate.html">mp_cumulate()</a></code> follows the dates. It followed the order of the rows.</p></li>
-<li><p><code><a href="../reference/mp_shock.html">mp_shock()</a></code> warns when <code>start</code> and <code>end</code> leave nothing.</p></li>
-<li><p><code><a href="../reference/mp_source.html">mp_source()</a></code> also gives units and terms of use, and leaves out the DOI line for <code>beckers_au</code>, which has none.</p></li>
+<li><p><code><a href="../reference/mp_shock.html">mp_shock()</a></code> warns when <code>start</code> and <code>end</code> leave nothing, and <code><a href="../reference/mp_to_quarterly.html">mp_to_quarterly()</a></code> says so if it is given nothing. It stopped with an error about dates.</p></li>
+<li><p><code><a href="../reference/mp_source.html">mp_source()</a></code> also gives units and terms of use.</p></li>
 <li><p><code>citation("mpshock")</code> prints Bauer, Swanson, Wu and Xia. It printed “D. Bauer”, “T. Swanson”, “Cynthia Wu” and “Dora Xia” as surnames.</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="corrected-claims-about-other-papers-development-version">Corrected claims about other papers<a class="anchor" aria-label="anchor" href="#corrected-claims-about-other-papers-development-version"></a></h3>
 <p>Every paper cited in the help was looked up, and the papers behind specific claims were read. These claims were wrong:</p>
-<ul><li>Bu, Rogers and Wu (2021) do not argue that months without a meeting should be <code>NA</code>. They set those observations to zero.</li>
+<ul><li>Bu, Rogers and Wu (2021) do not argue that months without a meeting should be <code>NA</code>. In their own monthly model, which uses the sum of the shocks so far, such a month adds nothing.</li>
 <li>The post-2013 values of <code>miranda_agrippino_ricco</code> do not use Survey of Professional Forecasters data. Degasperi and Ricco extend the series with the Fed’s own forecasts, by the original method.</li>
 <li>Acosta does not argue that information shocks are an artefact: he finds that they matter about as much as monetary shocks. His doubt is about using stock prices to tell the two apart.</li>
 <li>Hoesch, Rossi and Sekhposyan (2023) find that the information channel has weakened in recent years, not that other orthogonalisations differ.</li>
 <li>Krippner (2020) works with the three-factor Wu-Xia model throughout, so it does not show that shadow rates depend on the number of factors.</li>
 <li>A 2018 discussion by Ramey could not be traced and is gone.</li>
-<li>
-<code>bauer_swanson</code>: the slope predictor is the second principal component of Treasury yields, not the 10-year yield minus the 2-year.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
