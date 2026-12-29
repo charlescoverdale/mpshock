@@ -50,9 +50,11 @@ fed <- mp_shock("bauer_swanson")   # Federal Reserve surprises, month by month s
 | What it is | R package | R package on GitHub | Spreadsheet with R code, from the San Francisco Fed | Spreadsheets and text files |
 
 For the latest Federal Reserve meeting, or surprises by the day, use the
-USMPD. For the euro area, use `hfdshocks`. Use `mpshock` when you want a
-published series now, or want to know if your result survives a change
-of series.
+USMPD. For the euro area, use `hfdshocks`.
+
+We built `mpshock` to make the published series easy to use. Each one
+takes a line of code and comes in the same layout, so you can also check
+whether your result holds with a different series.
 
 ## Installation
 
