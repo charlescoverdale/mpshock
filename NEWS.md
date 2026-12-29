@@ -21,6 +21,19 @@
   `license` attribute, `mp_source()`, the README and the new `LICENSE.note`
   give the terms of every series.
 
+* `beckers_au` and `hambur_haque_au`: the CC BY 4.0 licence is the one that
+  the Reserve Bank of Australia gives for its website, where the data files
+  are. The help page of `beckers_au` now says so, and says that the 2020 paper
+  itself has an older notice.
+
+## Documentation
+
+* The README is shorter. It starts with what a monetary policy shock is, helps
+  you to choose a series, and lists the terms of use of each with a link.
+* The paper behind `beckers_au` is called "Credit Spreads, Monetary Policy and
+  the Price Puzzle". The help page and `citation("mpshock")` added "in
+  Australia". They now give its DOI.
+
 ## Corrected descriptions of the series
 
 These help pages described the authors' methods wrongly. The data are
@@ -62,7 +75,7 @@ unchanged.
 * `mp_cumulate()` follows the dates. It followed the order of the rows.
 * `mp_shock()` warns when `start` and `end` leave nothing.
 * `mp_source()` also gives units and terms of use, and leaves out the DOI line
-  for `beckers_au`, which has none.
+  for `beckers_au`.
 * `citation("mpshock")` prints Bauer, Swanson, Wu and Xia. It printed "D.
   Bauer", "T. Swanson", "Cynthia Wu" and "Dora Xia" as surnames.
 

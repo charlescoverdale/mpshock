@@ -178,7 +178,7 @@ mp_source(series)
 
 **Returns**
 
-Invisibly, a one-row data frame with columns `series`, `author`, `doi`, `source_url`, `description`, `units` and `license`. `doi` is empty for beckers_au, which has none.
+Invisibly, a one-row data frame with columns `series`, `author`, `doi`, `source_url`, `description`, `units` and `license`. `doi` is empty for beckers_au, whose DOI is \Sexpr[results=rd]{tools:::Rd_expr_doi("#1")}10.47688/rdp2020-01tools:::Rd_expr_doi("10.47688/rdp2020-01").
 
 **Example**
 
