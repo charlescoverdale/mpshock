@@ -96,7 +96,9 @@ target row matches, the function warns.</p>
 <p><strong>Quarterly and yearly data.</strong> A monthly shock joined to rows that are three
 or twelve months apart gives each row the value of its own month, and leaves
 the months in between out. That is rarely what you want, so the function
-warns. Add the months up first: <code><a href="mp_to_quarterly.html">mp_to_quarterly()</a></code> does it for quarters.</p>
+warns. Bring the shock to quarters first with <code><a href="mp_to_quarterly.html">mp_to_quarterly()</a></code>, which adds
+shocks up and averages interest rates such as the shadow rate in <a href="wu_xia.html">wu_xia</a>. For
+years, do the same by hand.</p>
 <p><strong>What <code>fill_zero</code> leaves as <code>NA</code>.</strong> Rows outside the span of the series;
 months the series itself records as <code>NA</code>, because the source has no value
 for that meeting (see <code><a href="mp_shock.html">mp_shock()</a></code>); columns that are not shocks
