@@ -66,9 +66,9 @@ left out, not months without one.
 
 **Critiques.** Acosta (2021, "The Perceived Causes of Monetary Policy
 Surprises", working paper) notes that stock returns and interest rate
-surprises are negatively correlated at high frequency, which he says
-leaves a limited role for stock prices in telling the two shocks apart.
-Using newspaper text instead, he finds information shocks about as
+surprises are negatively correlated at high frequency, which leaves a
+limited role for stock prices in telling the two shocks apart. Using
+newspaper text instead, the paper finds information shocks about as
 important as monetary shocks. Bauer and Swanson (2023,
 [doi:10.1257/aer.20201220](https://doi.org/10.1257/aer.20201220) ) argue
 instead that what looks like an information effect is the Fed and
