@@ -6,6 +6,9 @@ output: github_document
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.path = "man/figures/README-", dpi = 150)
+# The style of the charts. Their code is in the chunks with echo = FALSE
+source(".github/chart-style.R")
+knitr::opts_chunk$set(dev = "ragg_png", dpi = 200, fig.width = 8, fig.height = 4.6)
 options(cli.width = 80, cli.unicode = FALSE, cli.num_colors = 1, width = 80)
 library(mpshock)
 all <- mp_list()
@@ -21,17 +24,17 @@ stopifnot(nrow(all) == 13, round(at("2008-12"), 2) == 0.21, round(at("2008-11"),
 
 # mpshock
 
-[![CRAN status](https://www.r-pkg.org/badges/version/mpshock)](https://CRAN.R-project.org/package=mpshock) [![CRAN downloads](https://cranlogs.r-pkg.org/badges/mpshock)](https://CRAN.R-project.org/package=mpshock) [![Total Downloads](https://cranlogs.r-pkg.org/badges/grand-total/mpshock)](https://CRAN.R-project.org/package=mpshock) [![R-CMD-check](https://github.com/charlescoverdale/mpshock/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/charlescoverdale/mpshock/actions/workflows/R-CMD-check.yaml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![CRAN status](https://www.r-pkg.org/badges/version/mpshock)](https://CRAN.R-project.org/package=mpshock) [![CRAN downloads](https://cranlogs.r-pkg.org/badges/mpshock)](https://CRAN.R-project.org/package=mpshock) [![Total Downloads](https://cranlogs.r-pkg.org/badges/grand-total/mpshock)](https://CRAN.R-project.org/package=mpshock) [![R-CMD-check](https://github.com/charlescoverdale/mpshock/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/charlescoverdale/mpshock/actions/workflows/R-CMD-check.yaml) [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-**mpshock** has ready-made measures of surprise interest rate moves in the United States, the United Kingdom and Australia.
+Thirteen published series of monetary policy shocks for the United States, the United Kingdom and Australia, as data frames.
 
-## When is a rate cut a rate rise?
+## What is a monetary policy shock?
 
-On 4 December 2008 the Bank of England cut its interest rate from 3 per cent to 2. Within half an hour, market interest rates had gone *up*. Traders had expected an even bigger cut, so the cut itself was no news. The news was that the Bank had stopped about `r sprintf("%.1f", at("2008-12"))` points short of what they expected. For the economy, that was a small surprise rise.
+A monetary policy shock is the part of a change in interest rates that people did not expect. Central banks raise rates when the economy is strong and cut them when it is weak, so comparing the economy after rises and after cuts doesn't show what interest rates do. Researchers use the unexpected part instead, because it should not depend on where the economy was heading.
 
-Economists call that surprise a **monetary policy shock**, and it is the part worth studying. Central banks raise rates when the economy is running hot and cut them when it is sinking. So comparing the economy after rises with the economy after cuts tells you as much about what central banks react to as about what they cause. A surprise is closer to an experiment: ideally, it has nothing to do with where the economy was heading. Follow inflation or jobs after the surprises, and you can see what interest rates themselves do.
+For example, on 4 December 2008 the Bank of England cut its interest rate from 3 per cent to 2. Financial markets had expected a larger cut, and market interest rates rose by about `r sprintf("%.1f", at("2008-12"))` points within half an hour. In these data that counts as a small rise.
 
-Researchers have spent decades measuring these surprises, but each paper has its own file, with its own dates, units and gaps. `mpshock` puts `r nrow(all)` of the best-known series in one format, with the paper to cite and the terms of use of each. It works offline.
+Each series comes from a published paper, with its own file, dates and units. `mpshock` has them all in one format, with the paper to cite and the terms of use of each. It works offline.
 
 ## How is this different from what already exists?
 
@@ -74,15 +77,26 @@ subset(uk, date >= "2008-10-01" & date <= "2009-03-01")
 
 `shock` is the surprise in percentage points, and a positive value means tighter than expected. In November 2008 the Bank cut by 1.5 points and `r sprintf("%.1f", -at("2008-11"))` of that was a surprise. In December it cut by 1 point and the surprise was the other way. The columns `path` and `qe` are surprises about later rates and about bond buying.
 
-```{r chart, fig.width = 8, fig.height = 4.2, fig.alt = "Bar chart of surprises in the Bank of England's interest rate, month by month from 1997 to 2026. The largest is a cut of 0.42 points in November 2008. There are almost none from 2010 to 2015."}
-par(mar = c(3, 4.5, 2.5, 1), las = 1, bty = "l")
-plot(shock ~ date, uk, type = "h", lwd = 2, col = "#1f4e79", ylim = c(-0.5, 0.3), yaxs = "i",
-     xlab = "", ylab = "Percentage points")
-abline(h = 0, col = "grey60")
-text(as.Date(c("2009-03-01", "2009-05-01", "2023-01-01")), c(-0.42, 0.22, 0.2),
-     c("November 2008", "December 2008", "June 2023"), pos = c(4, 4, 2), col = "grey30")
-title("Surprises in the Bank of England's interest rate", adj = 0, font.main = 1)
+```{r chart, echo = FALSE, fig.cap = "", fig.alt = "Bar chart of surprises in the Bank of England's interest rate, month by month from 1997 to 2026. The largest is a cut of 0.42 points in November 2008. There are almost none from 2010 to 2015."}
+local({
+  u <- as.data.frame(uk)
+  mark <- u[format(u$date, "%Y-%m") %in% c("2008-11", "2008-12", "2023-06"), ]
+  stopifnot(nrow(mark) == 3)
+  ggplot(u, aes(date, shock)) +
+    geom_segment(aes(xend = date, yend = 0), colour = "#8fb0d0", linewidth = 0.7, na.rm = TRUE) +
+    geom_segment(data = mark, aes(xend = date, yend = 0), colour = blue, linewidth = 1.2) +
+    geom_hline(yintercept = 0, colour = ink, linewidth = 0.4) +
+    tag(mark$date + c(150, 150, -150), mark$shock + c(0, 0, 0.01), minus(sprintf(c("November 2008: %.2f", "December 2008: +%.2f", "June 2023: +%.2f"), mark$shock)), blue, hjust = c(0, 0, 1)) +
+    scale_y_continuous(breaks = seq(-0.4, 0.2, 0.2), limits = c(-0.47, 0.28), expand = c(0, 0), labels = minus) +
+    scale_x_date(breaks = as.Date(paste0(seq(2000, 2025, 5), "-01-01")), date_labels = "%Y") +
+    words("The Bank of England's biggest surprise was in November 2008",
+          "How far each month's interest rate decisions surprised financial markets, percentage points",
+          "Braun, Miranda-Agrippino and Saha (2025)") +
+    theme_readme()
+})
 ```
+
+<sub>The code for the charts on this page is in [README.Rmd](https://github.com/charlescoverdale/mpshock/blob/main/README.Rmd).</sub>
 
 ```{r, include = FALSE}
 u <- as.data.frame(uk); big <- u[order(-abs(u$shock)), ]
@@ -112,22 +126,33 @@ No series is the right one. Whichever you choose, run your work again with a sec
 
 `mp_cumulate()` adds the surprises up. Here are four series for the Federal Reserve, which all set out to measure the same thing. Three of them are built to average zero, so they come back to zero over their own span whatever the Fed did. The fourth is not. To compare like with like, take each one's average out first:
 
-```{r agree, fig.width = 8, fig.height = 4.5, fig.alt = "Line chart of four US series, each less its own average, added up from February 2000 to March 2014. All four fall in 2001. From late 2008 the Jarocinski-Karadi line falls while the Bauer-Swanson and Miranda-Agrippino-Ricco lines rise. All four end at zero, because their averages have been taken out."}
+```{r}
 names <- c("bauer_swanson", "miranda_agrippino_ricco", "nakamura_steinsson", "jarocinski_karadi_mp")
 total <- lapply(names, function(s) {
   x <- mp_shock(s, start = "2000-02-01", end = "2014-03-31")
   x$shock <- x$shock - mean(x$shock, na.rm = TRUE)   # take out its own average
   mp_cumulate(x)
 })
+```
 
-colours <- c("#1f4e79", "#7f7f7f", "#e0a030", "#c0504d")
-par(mar = c(3, 4.5, 2.5, 1), las = 1, bty = "l")
-plot(shock_cum ~ date, total[[1]], type = "n", ylim = c(-1.1, 0.4), yaxs = "i",
-     xlab = "", ylab = "Percentage points")
-for (i in 1:4) lines(shock_cum ~ date, total[[i]], col = colours[i], lwd = 2)
-legend("bottomleft", c("Bauer and Swanson", "Miranda-Agrippino and Ricco", "Nakamura and Steinsson",
-                       "Jarocinski and Karadi"), col = colours, lwd = 2, bty = "n")
-title("Federal Reserve surprises less their average, added up", adj = 0, font.main = 1)
+```{r agree, echo = FALSE, fig.cap = "", fig.alt = "Line chart of four US series, each less its own average, added up from February 2000 to March 2014. All four fall in 2001. From late 2008 the Jarocinski-Karadi line falls while the Bauer-Swanson and Miranda-Agrippino-Ricco lines rise. All four end at zero, because their averages have been taken out."}
+local({
+  who <- c("Bauer and Swanson", "Miranda-Agrippino and Ricco", "Nakamura and Steinsson", "Jaroci\u0144ski and Karadi")
+  paint <- setNames(c(blue, "#6b7684", gold, red), who)
+  long <- do.call(rbind, Map(function(x, n) data.frame(as.data.frame(x)[c("date", "shock_cum")], who = n), total, who))
+  long <- long[!is.na(long$shock_cum), ]
+  ggplot(long, aes(date, shock_cum, colour = who)) +
+    geom_hline(yintercept = 0, colour = ink, linewidth = 0.4) +
+    geom_line(linewidth = 1) +
+    scale_colour_manual(values = paint, breaks = who, guide = guide_legend(nrow = 2)) +
+    scale_y_continuous(breaks = seq(-1, 0.4, 0.2), labels = function(x) minus(sprintf("%.1f", x))) +
+    scale_x_date(date_breaks = "2 years", date_labels = "%Y") +
+    words("Measures of US rate surprises agree on 2001, but not on 2008",
+          "Surprises added up since February 2000, each less its own average, percentage points",
+          "The four papers named in the chart") +
+    theme_readme() + theme(legend.position = "top", legend.justification = "left", legend.title = element_blank(), legend.margin = margin(0, 0, 0, -8),
+                           legend.text = element_text(size = 11, colour = ink), legend.key.width = unit(18, "pt"))
+})
 ```
 
 ```{r, include = FALSE}

@@ -10,33 +10,31 @@ downloads](https://cranlogs.r-pkg.org/badges/mpshock)](https://CRAN.R-project.or
 [![Total
 Downloads](https://cranlogs.r-pkg.org/badges/grand-total/mpshock)](https://CRAN.R-project.org/package=mpshock)
 [![R-CMD-check](https://github.com/charlescoverdale/mpshock/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/charlescoverdale/mpshock/actions/workflows/R-CMD-check.yaml)
+[![Lifecycle:
+stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 [![License:
 MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-**mpshock** has ready-made measures of surprise interest rate moves in
-the United States, the United Kingdom and Australia.
+Thirteen published series of monetary policy shocks for the United
+States, the United Kingdom and Australia, as data frames.
 
-## When is a rate cut a rate rise?
+## What is a monetary policy shock?
 
-On 4 December 2008 the Bank of England cut its interest rate from 3 per
-cent to 2. Within half an hour, market interest rates had gone *up*.
-Traders had expected an even bigger cut, so the cut itself was no news.
-The news was that the Bank had stopped about 0.2 points short of what
-they expected. For the economy, that was a small surprise rise.
+A monetary policy shock is the part of a change in interest rates that
+people did not expect. Central banks raise rates when the economy is
+strong and cut them when it is weak, so comparing the economy after
+rises and after cuts doesn’t show what interest rates do. Researchers
+use the unexpected part instead, because it should not depend on where
+the economy was heading.
 
-Economists call that surprise a **monetary policy shock**, and it is the
-part worth studying. Central banks raise rates when the economy is
-running hot and cut them when it is sinking. So comparing the economy
-after rises with the economy after cuts tells you as much about what
-central banks react to as about what they cause. A surprise is closer to
-an experiment: ideally, it has nothing to do with where the economy was
-heading. Follow inflation or jobs after the surprises, and you can see
-what interest rates themselves do.
+For example, on 4 December 2008 the Bank of England cut its interest
+rate from 3 per cent to 2. Financial markets had expected a larger cut,
+and market interest rates rose by about 0.2 points within half an hour.
+In these data that counts as a small rise.
 
-Researchers have spent decades measuring these surprises, but each paper
-has its own file, with its own dates, units and gaps. `mpshock` puts 13
-of the best-known series in one format, with the paper to cite and the
-terms of use of each. It works offline.
+Each series comes from a published paper, with its own file, dates and
+units. `mpshock` has them all in one format, with the paper to cite and
+the terms of use of each. It works offline.
 
 ## How is this different from what already exists?
 
@@ -97,17 +95,10 @@ tighter than expected. In November 2008 the Bank cut by 1.5 points and
 surprise was the other way. The columns `path` and `qe` are surprises
 about later rates and about bond buying.
 
-``` r
-par(mar = c(3, 4.5, 2.5, 1), las = 1, bty = "l")
-plot(shock ~ date, uk, type = "h", lwd = 2, col = "#1f4e79", ylim = c(-0.5, 0.3), yaxs = "i",
-     xlab = "", ylab = "Percentage points")
-abline(h = 0, col = "grey60")
-text(as.Date(c("2009-03-01", "2009-05-01", "2023-01-01")), c(-0.42, 0.22, 0.2),
-     c("November 2008", "December 2008", "June 2023"), pos = c(4, 4, 2), col = "grey30")
-title("Surprises in the Bank of England's interest rate", adj = 0, font.main = 1)
-```
-
 <img src="man/figures/README-chart-1.png" alt="Bar chart of surprises in the Bank of England's interest rate, month by month from 1997 to 2026. The largest is a cut of 0.42 points in November 2008. There are almost none from 2010 to 2015."  />
+
+<sub>The code for the charts on this page is in
+[README.Rmd](https://github.com/charlescoverdale/mpshock/blob/main/README.Rmd).</sub>
 
 From 2010 to 2015 the Bank’s rate stayed at 0.5 per cent, and there was
 little to be surprised by.
@@ -143,15 +134,6 @@ total <- lapply(names, function(s) {
   x$shock <- x$shock - mean(x$shock, na.rm = TRUE)   # take out its own average
   mp_cumulate(x)
 })
-
-colours <- c("#1f4e79", "#7f7f7f", "#e0a030", "#c0504d")
-par(mar = c(3, 4.5, 2.5, 1), las = 1, bty = "l")
-plot(shock_cum ~ date, total[[1]], type = "n", ylim = c(-1.1, 0.4), yaxs = "i",
-     xlab = "", ylab = "Percentage points")
-for (i in 1:4) lines(shock_cum ~ date, total[[i]], col = colours[i], lwd = 2)
-legend("bottomleft", c("Bauer and Swanson", "Miranda-Agrippino and Ricco", "Nakamura and Steinsson",
-                       "Jarocinski and Karadi"), col = colours, lwd = 2, bty = "n")
-title("Federal Reserve surprises less their average, added up", adj = 0, font.main = 1)
 ```
 
 <img src="man/figures/README-agree-1.png" alt="Line chart of four US series, each less its own average, added up from February 2000 to March 2014. All four fall in 2001. From late 2008 the Jarocinski-Karadi line falls while the Bauer-Swanson and Miranda-Agrippino-Ricco lines rise. All four end at zero, because their averages have been taken out."  />
