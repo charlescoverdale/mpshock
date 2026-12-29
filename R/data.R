@@ -134,7 +134,7 @@
 #'
 #' **Identification.** Swanson (2021) takes the first three principal
 #' components of the changes in federal funds futures, Eurodollar futures and
-#' Treasury yields in a 30-minute window around each FOMC announcement. He then
+#' Treasury yields in a 30-minute window around each FOMC announcement. The paper then
 #' rotates them so that (i) forward guidance and (ii) asset purchases have no
 #' effect on the current federal funds rate, and (iii) the asset purchase
 #' factor is as small as possible before the policy rate reached zero, from 1991
@@ -143,7 +143,7 @@
 #'
 #' **Relation to GSS 2005.** Gurkaynak, Sack, and Swanson (2005) have two
 #' factors, target and path. The third, for large-scale asset purchases, is
-#' Swanson's addition. It is not bundled here; his workbook has it.
+#' Swanson's addition. It is not bundled here; the workbook has it.
 #'
 #' **Monthly aggregation.** Event-level factors are summed within
 #' calendar months. Months with no FOMC announcement are coded 0. September
@@ -240,8 +240,8 @@
 #' **Critiques.** Acosta (2021, "The Perceived Causes of Monetary Policy
 #' Surprises", working paper) notes that stock
 #' returns and interest rate surprises are negatively correlated at high
-#' frequency, which he says leaves a limited role for stock prices in
-#' telling the two shocks apart. Using newspaper text instead, he finds
+#' frequency, which leaves a limited role for stock prices in
+#' telling the two shocks apart. Using newspaper text instead, the paper finds
 #' information shocks about as important as monetary shocks. Bauer and
 #' Swanson (2023, \doi{10.1257/aer.20201220}) argue instead that what looks
 #' like an information effect is the Fed and private forecasters responding

@@ -3,7 +3,7 @@
 ## Two series were cut short
 
 * `gss_target` and `gss_path` now run to June 2019, the end of Swanson's
-  sample. They stopped at October 2015. In his workbook the dates of the last
+  sample. They stopped at October 2015. In the workbook the dates of the last
   29 announcements are stored as text, and the build script dropped every row
   whose date was not a number. **Results change** for any sample that reaches
   past October 2015: the two series go from 292 months to 336. Values up to
@@ -31,7 +31,7 @@
 * The README is shorter. It starts with what a monetary policy shock is, helps
   you to choose a series, and lists the terms of use of each with a link.
 * The links for `cesa_bianchi_uk` and `cloyne_hurtgen_uk` go to Ambrogio
-  Cesa-Bianchi's new site. The old page only says that he has moved. The link
+  Cesa-Bianchi's new site. The old page only points to the new one. The link
   for `gss_target` and `gss_path` goes to the page that has the workbook.
 * The paper behind `beckers_au` is called "Credit Spreads, Monetary Policy and
   the Price Puzzle". The help page and `citation("mpshock")` added "in
@@ -98,8 +98,8 @@ claims were read. These claims were wrong:
 * The post-2013 values of `miranda_agrippino_ricco` do not use Survey of
   Professional Forecasters data. Degasperi and Ricco extend the series with
   the Fed's own forecasts, by the original method.
-* Acosta does not argue that information shocks are an artefact: he finds
-  that they matter about as much as monetary shocks. His doubt is about using
+* Acosta does not argue that information shocks are an artefact: the
+  paper finds that they matter about as much as monetary shocks. Its doubt is about using
   stock prices to tell the two apart.
 * Hoesch, Rossi and Sekhposyan (2023) find that the information channel has
   weakened in recent years, not that other orthogonalisations differ.
@@ -219,8 +219,8 @@ Data refresh. No code changes.
 
 * `jarocinski_karadi_mp` and `jarocinski_karadi_cbi` now run to September
   2026 (previously January 2024). They were built from Jarocinski's
-  frozen January 2024 snapshot repository; they now come from his
-  maintained repository, `jkshocks_update_fed`, which he updates after
+  frozen January 2024 snapshot repository; they now come from the
+  maintained repository, `jkshocks_update_fed`, which is updated after
   FOMC meetings. Because the policy factor is re-estimated on the longer
   sample, earlier values are revised slightly (the first observation
   moves from 0.0087 to 0.0089).

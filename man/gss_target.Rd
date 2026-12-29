@@ -39,7 +39,7 @@ is scaled over the whole sample instead, July 1991 to June 2019.
 
 \strong{Identification.} Swanson (2021) takes the first three principal
 components of the changes in federal funds futures, Eurodollar futures and
-Treasury yields in a 30-minute window around each FOMC announcement. He then
+Treasury yields in a 30-minute window around each FOMC announcement. The paper then
 rotates them so that (i) forward guidance and (ii) asset purchases have no
 effect on the current federal funds rate, and (iii) the asset purchase
 factor is as small as possible before the policy rate reached zero, from 1991
@@ -48,7 +48,7 @@ so new meetings cannot simply be added to the end of the series.
 
 \strong{Relation to GSS 2005.} Gurkaynak, Sack, and Swanson (2005) have two
 factors, target and path. The third, for large-scale asset purchases, is
-Swanson's addition. It is not bundled here; his workbook has it.
+Swanson's addition. It is not bundled here; the workbook has it.
 
 \strong{Monthly aggregation.} Event-level factors are summed within
 calendar months. Months with no FOMC announcement are coded 0. September
