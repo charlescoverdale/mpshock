@@ -33,7 +33,7 @@ test_that("mp_list covers three countries", {
   expect_setequal(unique(m$country), c("US", "UK", "AU"))
 })
 
-test_that("mp_list returns 13 series in v0.1.0", {
+test_that("mp_list returns 13 series", {
   m <- mp_list()
   expect_equal(nrow(m), 13L)
 })
@@ -44,8 +44,9 @@ test_that("mp_list dates and counts are sensible", {
   expect_s3_class(m$end, "Date")
   expect_true(all(m$end >= m$start))
   expect_true(all(m$n > 0L))
-  # `beckers_au` has no DOI (RBA RDP); every other series does
-  expect_true(all(m$doi[m$series != "beckers_au"] != ""))
+  expect_match(m$doi, "^10\\.")
+  # Crossref: Beckers, "Credit Spreads, Monetary Policy and the Price Puzzle"
+  expect_identical(m$doi[m$series == "beckers_au"], "10.47688/rdp2020-01")
   expect_true(all(grepl("^https?://", m$source_url)))
 })
 

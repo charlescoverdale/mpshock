@@ -15,7 +15,7 @@ test_that("mp_source errors on unknown series", {
 })
 
 test_that("citation metadata points at the right paper and version", {
-  for (s in setdiff(mp_list()$series, "beckers_au")) {
+  for (s in mp_list()$series) {
     expect_identical(attr(mp_shock(s), "source_doi"),
                      mp_list()$doi[mp_list()$series == s], info = s)
   }

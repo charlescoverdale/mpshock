@@ -48,7 +48,7 @@ fed <- mp_shock("bauer_swanson")   # Federal Reserve surprises, month by month s
 |  | **mpshock** | [**hfdshocks**](https://github.com/martinbaumgaertner/hfdshocks) | [**USMPD**](https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/) | **Authors’ own files** |
 |----|----|----|----|----|
 | Covers | United States, United Kingdom, Australia | Euro area | United States | One paper each |
-| What you get | Finished series, one value a month or quarter | Surprises it works out from the European Central Bank’s data | How dozens of prices moved around each Federal Reserve event | One finished series, in its own layout |
+| What you get | Finished series, one value a month or quarter | Surprises it works out from the European Central Bank’s data | How some 30 prices moved around each Federal Reserve event, and surprises worked out from them | One finished series, in its own layout |
 | What it is | R package | R package on GitHub | Spreadsheet with R code, from the San Francisco Fed | Spreadsheets and text files |
 
 For the latest Federal Reserve meeting, or surprises by the day, use the
@@ -68,7 +68,7 @@ install.packages("mpshock")
 ```
 
 This page describes version 0.1.2.9000. The CRAN version, 0.1.2, has
-errors in five of the series, so use the one on GitHub until the next
+errors in six of the series, so use the one on GitHub until the next
 release. The [change
 log](https://github.com/charlescoverdale/mpshock/blob/main/NEWS.md)
 lists them.
@@ -153,7 +153,9 @@ They agree about 2001, when the Fed cut faster than expected. They
 disagree about the financial crisis: one says that policy kept
 surprising on the loose side, and two say the opposite. Nakamura and
 Steinsson leave most of the crisis out, hence the gaps. Month by month,
-the correlation between any two of the four is between 0.58 and 0.81.
+the correlation between any two of the four is between 0.58 and 0.81
+(0.47 to 0.81 on the 159 months that every US series covers, as in the
+paper).
 
 ### 4. How do I join a series to my own data?
 
@@ -245,7 +247,9 @@ Cite the paper behind each series you use, as well as the package. The
 
 - **Zero and missing are different.** Zero means no announcement that
   month. `NA` means that there was one, but the authors have no value
-  for it.
+  for it. In files that the authors publish by month, a few zeros are
+  announcements they leave out: September 2001 in `bauer_swanson`, for
+  example.
 - **Units.** Percentage points, except `gss_target` and `gss_path`,
   which are in standard deviations. The interest rate behind each series
   differs too, so compare shapes and not sizes.
@@ -296,8 +300,8 @@ describes the series and compares them.
 ## Licence
 
 The code is under the MIT licence. **The series are not.** Each belongs
-to its authors or publisher, on these terms, checked on 28 December
-2026:
+to its authors or publisher, on these terms, checked on 28 and 29
+December 2026:
 
 | Series | What you may do | Where it says so |
 |----|----|----|
@@ -307,9 +311,9 @@ to its authors or publisher, on these terms, checked on 28 December
 | `bauer_swanson` | Reproduce it with credit to the Federal Reserve Bank of San Francisco, but not for private gain | [Its site policies](https://www.frbsf.org/site-policies/) |
 | `wu_xia` | Reproduce it with credit to the Federal Reserve Bank of Atlanta, but not for commercial gain | [Its terms of use](https://www.atlantafed.org/en/terms-of-use) |
 | `ukmpd` | Use it yourself, or inside one organisation for something that is not commercial. Ask the Bank of England for anything else. The prices behind it belong to LSEG | [Bank of England](https://www.bankofengland.co.uk/legal) |
-| `gss_target`, `gss_path` | No terms stated. Cite the paper | [Eric Swanson’s page](https://sites.socsci.uci.edu/~swanson2/) |
+| `gss_target`, `gss_path` | No terms stated. Cite the paper | [Eric Swanson’s page](https://sites.socsci.uci.edu/~swanson2/researchpublished.html) |
 | `miranda_agrippino_ricco` | No terms stated. Cite the paper, and Degasperi and Ricco (2021), who extended it | [The authors’ repository](https://github.com/riccardo-degasperi/info-policy-surprises) |
-| `cesa_bianchi_uk`, `cloyne_hurtgen_uk` | No terms stated. Cite the papers | [Ambrogio Cesa-Bianchi’s page](https://sites.google.com/site/ambropo/publications) |
+| `cesa_bianchi_uk`, `cloyne_hurtgen_uk` | No terms stated. Cite the papers | [Ambrogio Cesa-Bianchi’s page](https://ambrogiocesabianchi.com/publications.html) |
 
 “No terms stated” does not mean that anything goes. If you want to
 publish or sell the numbers themselves, ask the authors first.

@@ -45,7 +45,8 @@ value at source (see \code{\link[=mp_shock]{mp_shock()}}), so the quarter's tota
 To add up the observed months instead, set the missing months to zero
 first. Months before the start or after the end of the series are not
 counted as missing, so the first and last quarters may cover fewer than
-three months.
+three months. Nor are months whose rows you have dropped, so do not remove
+the \code{NA} rows before calling this function.
 }
 \examples{
 ns_q <- mp_to_quarterly(mp_shock("nakamura_steinsson"), method = "sum")

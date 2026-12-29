@@ -6,8 +6,8 @@
   sample. They stopped at October 2015. In his workbook the dates of the last
   29 announcements are stored as text, and the build script dropped every row
   whose date was not a number. **Results change** for any sample that reaches
-  past October 2015: the two series go from 290 to 334 months with a value.
-  Values up to October 2015 are the same.
+  past October 2015: the two series go from 292 months to 336. Values up to
+  October 2015 are the same, apart from two missing meetings (see below).
 
   Every build script now stops if a row does not parse or a month is missing.
 
@@ -30,14 +30,18 @@
 
 * The README is shorter. It starts with what a monetary policy shock is, helps
   you to choose a series, and lists the terms of use of each with a link.
+* The links for `cesa_bianchi_uk` and `cloyne_hurtgen_uk` go to Ambrogio
+  Cesa-Bianchi's new site. The old page only says that he has moved. The link
+  for `gss_target` and `gss_path` goes to the page that has the workbook.
 * The paper behind `beckers_au` is called "Credit Spreads, Monetary Policy and
   the Price Puzzle". The help page and `citation("mpshock")` added "in
-  Australia". They now give its DOI.
+  Australia". They now give its DOI, 10.47688/rdp2020-01, as do `mp_list()`,
+  `mp_source()` and the `source_doi` attribute, which had none.
 
 ## Corrected descriptions of the series
 
-These help pages described the authors' methods wrongly. The data are
-unchanged.
+These help pages described the authors' methods wrongly or left something out.
+The data are unchanged.
 
 * `cesa_bianchi_uk`: the monthly values are not sums. The authors spread each
   surprise over two months by the day of the meeting, and they include
@@ -46,19 +50,22 @@ unchanged.
   from OIS rates or the FTSE 100. The help now says what a value of 1 means for
   each factor.
 * `cloyne_hurtgen_uk`: the forecasts are of output growth and inflation, up to
-  two quarters ahead, not of unemployment as well and up to two years. The
-  bundled column is an extension of the original series.
+  two quarters ahead, not of unemployment as well and up to two years.
 * `beckers_au`: one of the three credit spreads is for US corporate bonds; they
   are not all domestic. The series was estimated again from the RBA's data file
   and matches.
 * `hambur_haque_au`: the components come from a term structure model that
   separates expected rates from term premia.
-* `gss_target` and `gss_path`: the path factor is scaled over the whole sample,
-  not to 2008, and there are two zero restrictions, not one.
-* `miranda_agrippino_ricco`: forecasts are taken out at each announcement
-  first; adding up by month comes after.
-* `bauer_swanson`: the zero in September 2001 is an announcement the authors
-  leave out.
+* `gss_target` and `gss_path`: the rotation has two zero restrictions, not one.
+  All factors come from one estimation over the whole sample.
+* `miranda_agrippino_ricco`: after adding up by month, the authors also take
+  out what the series' own past predicts.
+* `bauer_swanson`: the slope predictor is the 10-year less the 3-month Treasury
+  yield, not less the 2-year. The regression behind the monthly file includes
+  March to December 2020, although the authors' notes say that it does not. The
+  zero in September 2001 is an announcement that the authors leave out.
+* `jarocinski_karadi_mp` and `jarocinski_karadi_cbi`: the zeros in September
+  2001 and May 2010 are announcements that the authors leave out.
 * `wu_xia`: a claim about the gap to another shadow rate had no source and is
   gone.
 
@@ -73,9 +80,10 @@ unchanged.
 * `mp_to_quarterly()` and `mp_cumulate()` stop if given two series stacked with
   `rbind()`. They added the two together.
 * `mp_cumulate()` follows the dates. It followed the order of the rows.
-* `mp_shock()` warns when `start` and `end` leave nothing.
-* `mp_source()` also gives units and terms of use, and leaves out the DOI line
-  for `beckers_au`.
+* `mp_shock()` warns when `start` and `end` leave nothing, and
+  `mp_to_quarterly()` says so if it is given nothing. It stopped with an error
+  about dates.
+* `mp_source()` also gives units and terms of use.
 * `citation("mpshock")` prints Bauer, Swanson, Wu and Xia. It printed "D.
   Bauer", "T. Swanson", "Cynthia Wu" and "Dora Xia" as surnames.
 
@@ -85,7 +93,8 @@ Every paper cited in the help was looked up, and the papers behind specific
 claims were read. These claims were wrong:
 
 * Bu, Rogers and Wu (2021) do not argue that months without a meeting should
-  be `NA`. They set those observations to zero.
+  be `NA`. In their own monthly model, which uses the sum of the shocks so far,
+  such a month adds nothing.
 * The post-2013 values of `miranda_agrippino_ricco` do not use Survey of
   Professional Forecasters data. Degasperi and Ricco extend the series with
   the Fed's own forecasts, by the original method.
@@ -97,8 +106,6 @@ claims were read. These claims were wrong:
 * Krippner (2020) works with the three-factor Wu-Xia model throughout, so it
   does not show that shadow rates depend on the number of factors.
 * A 2018 discussion by Ramey could not be traced and is gone.
-* `bauer_swanson`: the slope predictor is the second principal component of
-  Treasury yields, not the 10-year yield minus the 2-year.
 
 ## Bug fixes
 

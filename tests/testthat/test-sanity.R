@@ -86,10 +86,6 @@ test_that("GSS target and path come from the same event-level source", {
 })
 
 test_that("no-meeting months are coded zero in the event-study series", {
-  # Pick a month that is universally known to have had no FOMC meeting:
-  # October 2000 (meetings were Aug 22 and Oct 3, Nov 15 in 2000).
-  # December 2004 is another quiet month (meetings were Nov 10 and Dec 14).
-  # Use 2005-02 which had no scheduled meeting (meetings Feb 2 and Mar 22).
   ns <- mp_shock("nakamura_steinsson",
                  start = "2003-01-01", end = "2003-12-31")
   # Months with no FOMC meeting should be exactly 0 under the sum

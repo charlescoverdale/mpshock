@@ -18,7 +18,7 @@ of Monetary Policy: A New Measure for the United Kingdom."
 \emph{American Economic Journal: Macroeconomics} 8(4): 75-102.
 \doi{10.1257/mac.20150093}. Data: workbook of Cesa-Bianchi, Thwaites, and
 Vicondoa (2020, \doi{10.1016/j.euroecorev.2020.103375}),
-\url{https://sites.google.com/site/ambropo/publications}.
+\url{https://ambrogiocesabianchi.com/publications.html}.
 }
 \usage{
 cloyne_hurtgen_uk

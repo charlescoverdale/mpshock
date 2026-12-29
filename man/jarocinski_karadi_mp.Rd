@@ -56,7 +56,8 @@ Attribution 4.0 International licence.
 \strong{Dropped announcements.} The update leaves out an announcement with no
 S&P 500 reading. In January 2008, October 2008, May 2010 and March 2020
 the two shocks therefore do not add up to the month's interest rate
-surprise.
+surprise. The zeros in September 2001 and May 2010 are announcements left
+out, not months without one.
 
 \strong{Critiques.} Acosta (2021, "The Perceived Causes of Monetary Policy
 Surprises", working paper) notes that stock

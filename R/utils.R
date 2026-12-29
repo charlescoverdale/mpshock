@@ -66,20 +66,20 @@
       "10.1016/j.euroecorev.2020.103375",
       "10.1257/mac.20150093",
       "10.1111/1475-4932.12786",
-      ""
+      "10.47688/rdp2020-01"
     ),
     source_url = c(
       "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/HZOXKN",
       "https://www.frbsf.org/research-and-insights/data-and-indicators/monetary-policy-surprises/",
-      "https://sites.socsci.uci.edu/~swanson2/",
-      "https://sites.socsci.uci.edu/~swanson2/",
+      "https://sites.socsci.uci.edu/~swanson2/researchpublished.html",
+      "https://sites.socsci.uci.edu/~swanson2/researchpublished.html",
       "https://github.com/marekjarocinski/jkshocks_update_fed",
       "https://github.com/marekjarocinski/jkshocks_update_fed",
       "https://github.com/riccardo-degasperi/info-policy-surprises",
       "https://www.atlantafed.org/research-and-data/data/wu-xia-shadow-federal-funds-rate",
       "https://www.bankofengland.co.uk/working-paper/2023/measuring-monetary-policy-in-the-uk-ukmpd",
-      "https://sites.google.com/site/ambropo/publications",
-      "https://sites.google.com/site/ambropo/publications",
+      "https://ambrogiocesabianchi.com/publications.html",
+      "https://ambrogiocesabianchi.com/publications.html",
       "https://www.rba.gov.au/publications/rdp/2023/2023-04/",
       "https://www.rba.gov.au/publications/rdp/2020/2020-01/"
     ),

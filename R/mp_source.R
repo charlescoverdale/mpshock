@@ -8,8 +8,7 @@
 #'   available series.
 #'
 #' @return Invisibly, a one-row data frame with columns `series`, `author`,
-#'   `doi`, `source_url`, `description`, `units` and `license`. `doi` is empty
-#'   for [beckers_au], whose DOI is \doi{10.47688/rdp2020-01}.
+#'   `doi`, `source_url`, `description`, `units` and `license`.
 #'
 #' @examples
 #' mp_source("nakamura_steinsson")
@@ -29,7 +28,7 @@ mp_source <- function(series) {
   cli::cli_inform(c(
     "{.strong {row$series}}",
     " " = "{row$author}",
-    if (nzchar(row$doi)) c(" " = "DOI: {row$doi}"),
+    " " = "DOI: {row$doi}",
     " " = "URL: {row$source_url}",
     " " = "{row$description}",
     " " = "Units: {row$units}",

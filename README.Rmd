@@ -43,7 +43,7 @@ fed <- mp_shock("bauer_swanson")   # Federal Reserve surprises, month by month s
 | | **mpshock** | [**hfdshocks**](https://github.com/martinbaumgaertner/hfdshocks) | [**USMPD**](https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/) | **Authors' own files** |
 |---|---|---|---|---|
 | Covers | United States, United Kingdom, Australia | Euro area | United States | One paper each |
-| What you get | Finished series, one value a month or quarter | Surprises it works out from the European Central Bank's data | How dozens of prices moved around each Federal Reserve event | One finished series, in its own layout |
+| What you get | Finished series, one value a month or quarter | Surprises it works out from the European Central Bank's data | How some 30 prices moved around each Federal Reserve event, and surprises worked out from them | One finished series, in its own layout |
 | What it is | R package | R package on GitHub | Spreadsheet with R code, from the San Francisco Fed | Spreadsheets and text files |
 
 For the latest Federal Reserve meeting, or surprises by the day, use the USMPD. For the euro area, use `hfdshocks`. Use `mpshock` when you want a published series now, or want to know if your result survives a change of series.
@@ -59,7 +59,7 @@ devtools::install_github("charlescoverdale/mpshock")
 install.packages("mpshock")
 ```
 
-This page describes version `r as.character(packageVersion("mpshock"))`. The CRAN version, 0.1.2, has errors in five of the series, so use the one on GitHub until the next release. The [change log](https://github.com/charlescoverdale/mpshock/blob/main/NEWS.md) lists them.
+This page describes version `r as.character(packageVersion("mpshock"))`. The CRAN version, 0.1.2, has errors in six of the series, so use the one on GitHub until the next release. The [change log](https://github.com/charlescoverdale/mpshock/blob/main/NEWS.md) lists them.
 
 ## Examples
 
@@ -130,6 +130,11 @@ title("Federal Reserve surprises, added up since February 2000", adj = 0, font.m
 r <- lapply(total, function(x) as.data.frame(x)[c("date", "shock")])
 m <- Reduce(function(a, b) merge(a, b, by = "date"), Map(function(x, n) setNames(x, c("date", n)), r, names))
 k <- cor(m[-1], use = "pairwise.complete.obs"); k <- range(k[upper.tri(k)])
+# The paper compares the same four on the months for which every US series has a value
+us <- lapply(all$series[all$country == "US"], function(s) setNames(as.data.frame(mp_shock(s))[c("date", "shock")], c("date", s)))
+us <- Reduce(function(a, b) merge(a, b, by = "date"), us); us <- us[complete.cases(us), ]
+kp <- cor(us[names]); kp <- range(kp[upper.tri(kp)])
+stopifnot(nrow(us) == 159, round(kp, 2) == c(0.47, 0.81))
 value <- function(i, month) { x <- as.data.frame(total[[i]]); x$shock_cum[x$date == as.Date(paste0(month, "-01"))] }
 fall01 <- sapply(1:4, function(i) value(i, "2001-12") - value(i, "2000-12"))
 crisis <- sapply(c(1, 2, 4), function(i) value(i, "2009-06") - value(i, "2008-08"))
@@ -138,7 +143,7 @@ hi <- max(sapply(total, function(x) max(x$shock_cum, na.rm = TRUE))); lo <- min(
 stopifnot(all(fall01 < -0.2), crisis[1:2] > 0.2, crisis[3] < -0.3, ends[4] < -1, abs(ends[1:3]) < 0.35, hi < 0.75, lo > -1.5, sum(is.na(total[[3]]$shock)) == 11)
 ```
 
-They agree about 2001, when the Fed cut faster than expected. They disagree about the financial crisis: one says that policy kept surprising on the loose side, and two say the opposite. Nakamura and Steinsson leave most of the crisis out, hence the gaps. Month by month, the correlation between any two of the four is between `r sprintf("%.2f", k[1])` and `r sprintf("%.2f", k[2])`.
+They agree about 2001, when the Fed cut faster than expected. They disagree about the financial crisis: one says that policy kept surprising on the loose side, and two say the opposite. Nakamura and Steinsson leave most of the crisis out, hence the gaps. Month by month, the correlation between any two of the four is between `r sprintf("%.2f", k[1])` and `r sprintf("%.2f", k[2])` (`r sprintf("%.2f", kp[1])` to `r sprintf("%.2f", kp[2])` on the `r nrow(us)` months that every US series covers, as in the paper).
 
 ### 4. How do I join a series to my own data?
 
@@ -210,7 +215,7 @@ Cite the paper behind each series you use, as well as the package. The [last tab
 
 ### Good to know
 
-- **Zero and missing are different.** Zero means no announcement that month. `NA` means that there was one, but the authors have no value for it.
+- **Zero and missing are different.** Zero means no announcement that month. `NA` means that there was one, but the authors have no value for it. In files that the authors publish by month, a few zeros are announcements they leave out: September 2001 in `bauer_swanson`, for example.
 - **Units.** Percentage points, except `gss_target` and `gss_path`, which are in standard deviations. The interest rate behind each series differs too, so compare shapes and not sizes.
 - **`wu_xia` is not a shock.** It is an estimated interest rate. Its `shock` column is only the change from month to month.
 - **The pandemic.** The notes that come with `bauer_swanson` advise against using its values for March to December 2020.
@@ -237,7 +242,7 @@ A [working paper](https://charlescoverdale.github.io/publications/mpshock/) desc
 
 ## Licence
 
-The code is under the MIT licence. **The series are not.** Each belongs to its authors or publisher, on these terms, checked on 28 December 2026:
+The code is under the MIT licence. **The series are not.** Each belongs to its authors or publisher, on these terms, checked on 28 and 29 December 2026:
 
 | Series | What you may do | Where it says so |
 |---|---|---|
@@ -247,9 +252,9 @@ The code is under the MIT licence. **The series are not.** Each belongs to its a
 | `bauer_swanson` | Reproduce it with credit to the Federal Reserve Bank of San Francisco, but not for private gain | [Its site policies](https://www.frbsf.org/site-policies/) |
 | `wu_xia` | Reproduce it with credit to the Federal Reserve Bank of Atlanta, but not for commercial gain | [Its terms of use](https://www.atlantafed.org/en/terms-of-use) |
 | `ukmpd` | Use it yourself, or inside one organisation for something that is not commercial. Ask the Bank of England for anything else. The prices behind it belong to LSEG | [Bank of England](https://www.bankofengland.co.uk/legal) |
-| `gss_target`, `gss_path` | No terms stated. Cite the paper | [Eric Swanson's page](https://sites.socsci.uci.edu/~swanson2/) |
+| `gss_target`, `gss_path` | No terms stated. Cite the paper | [Eric Swanson's page](https://sites.socsci.uci.edu/~swanson2/researchpublished.html) |
 | `miranda_agrippino_ricco` | No terms stated. Cite the paper, and Degasperi and Ricco (2021), who extended it | [The authors' repository](https://github.com/riccardo-degasperi/info-policy-surprises) |
-| `cesa_bianchi_uk`, `cloyne_hurtgen_uk` | No terms stated. Cite the papers | [Ambrogio Cesa-Bianchi's page](https://sites.google.com/site/ambropo/publications) |
+| `cesa_bianchi_uk`, `cloyne_hurtgen_uk` | No terms stated. Cite the papers | [Ambrogio Cesa-Bianchi's page](https://ambrogiocesabianchi.com/publications.html) |
 
 "No terms stated" does not mean that anything goes. If you want to publish or sell the numbers themselves, ask the authors first.
 

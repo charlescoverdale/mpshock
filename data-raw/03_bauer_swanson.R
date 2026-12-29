@@ -41,6 +41,20 @@ stopifnot(!anyNA(d$shock), !anyNA(d$mps_raw),
           identical(d$date, seq(as.Date("1988-02-01"), as.Date("2023-12-01"),
                                 by = "month")))
 
+# The help page says how the authors get MPS_ORTH: the residual from one
+# regression on all 300 months with an announcement, March to December 2020
+# included, although their notes say that those months are left out
+x <- c("NFP_SURP", "NFP_12M", "SP500_3M", "SLOPE_3M", "BCOM_3M", "TR_SKEW")
+reg <- as.data.frame(lapply(d[c("MPS", "MPS_ORTH", x)], as.numeric))
+met <- !is.na(reg$SLOPE_3M)
+covid <- d$date >= as.Date("2020-03-01") & d$date <= as.Date("2020-12-01")
+gap <- function(use) {
+  fit <- lm(reformulate(x, "MPS"), reg[use, ])
+  abs(reg$MPS - predict(fit, reg) - reg$MPS_ORTH)[met & !covid]
+}
+stopifnot(sum(met) == 300L, all(reg$MPS_ORTH[!met] == 0), max(gap(met)) < 1e-12,
+          round(max(gap(met & !covid)), 2) == 0.04)
+
 out <- d[, c("date", "shock", "mps_raw", "series"), drop = FALSE]
 row.names(out) <- NULL
 

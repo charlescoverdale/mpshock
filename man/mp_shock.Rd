@@ -57,7 +57,8 @@ month. \code{NA} means that there was one but the source has no value for it.
 \link{nakamura_steinsson}, \link{gss_target}, \link{gss_path}, \link{ukmpd} and
 \link{hambur_haque_au} have such months; each help page lists them. The other
 monthly series are published by their authors as monthly files, and any
-zeros in them are the authors' own.
+zeros in them are the authors' own. A few of those are announcements that
+the authors leave out: September 2001 in \link{bauer_swanson}, for example.
 
 To leave months without a meeting out of an estimation, recode their
 zeros as \code{NA} after loading.

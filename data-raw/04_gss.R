@@ -85,7 +85,7 @@ build_one <- function(series_id, values_df, value_col) {
   attr(out, "frequency") <- "monthly"
   attr(out, "units") <- "standard deviations"
   attr(out, "source_doi") <- "10.1016/j.jmoneco.2020.09.003"
-  attr(out, "source_url") <- "https://sites.socsci.uci.edu/~swanson2/"
+  attr(out, "source_url") <- "https://sites.socsci.uci.edu/~swanson2/researchpublished.html"
   attr(out, "license") <- "No licence stated by the author; cite Swanson (2021)"
   attr(out, "downloaded") <- as.Date("2026-04-18") # date of the workbook
   out

@@ -61,10 +61,11 @@ quarterly 1994-Q1 to 2018-Q4.
 
 For general background on shock identification, see Ramey (2016),
 "Macroeconomic Shocks and Their Propagation," \emph{Handbook of
-Macroeconomics} 2: 71-162. For a recent cross-series comparison of
-the identification strategies bundled here, see Brennan, Jacobson,
-Matthes, and Walker (2024), "Monetary Policy Shocks: Data or Methods?"
-\emph{FEDS Working Paper} 2024-011.
+Macroeconomics} 2: 71-162, \doi{10.1016/bs.hesmac.2016.03.003}. For why
+published US series based on market prices differ, and when that matters, see
+Brennan, Jacobson, Matthes, and Walker (2024), "Monetary Policy Shocks: Data
+or Methods?" \emph{Finance and Economics Discussion Series} 2024-011,
+\doi{10.17016/FEDS.2024.011}.
 }
 
 \seealso{

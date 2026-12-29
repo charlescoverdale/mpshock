@@ -35,12 +35,13 @@ exogenous monetary-policy innovation.
 the raw MPS on six pre-announcement predictors: surprise in the most
 recent nonfarm payrolls release, trailing 12-month employment growth,
 log S&P 500 change over the prior three months, change in the slope of
-the Treasury yield curve over the same window (the second principal
-component of 1-to-10-year zero-coupon yields), log change in the
+the Treasury yield curve over the same window, log change in the
 Bloomberg Commodity Spot Price index over the same window, and the
-option-implied skewness of the 10-year Treasury yield, averaged over the
-month before. Bauer and Swanson (2023) define each one next to their
-equation 14.
+option-implied skewness of the 10-year Treasury yield. Bauer and Swanson
+(2023) define each one next to their equation 14. The monthly file, which is
+the one bundled here, measures the slope in another way than the paper: as
+the 10-year less the 3-month Treasury yield, not as the second principal
+component of 1-to-10-year zero-coupon yields.
 
 \strong{Relation to \link{nakamura_steinsson}.} Both series use a first
 principal component of tight-window futures surprises. MPS_ORTH
@@ -59,7 +60,9 @@ MPS_ORTH is not calculated for these months, because the regression that
 produces it leaves them out, and recommend dropping them or using the raw MPS
 (\code{mps_raw}) instead. The workbook's monthly sheet has values there all the
 same, and \code{shock} carries them unchanged: March 2020 is -0.378, the largest
-in the series.
+in the series. The months are in the regression too. Run on all 300 months
+with an announcement, it gives the authors' monthly column exactly; without
+March to December 2020, the other months would move by up to 0.04.
 
 \strong{September 2001.} Zero, as in the authors' monthly sheet, but not for want
 of an announcement. They leave out the one of 17 September 2001, made before

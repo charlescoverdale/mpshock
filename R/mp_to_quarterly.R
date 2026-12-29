@@ -30,7 +30,8 @@
 #' To add up the observed months instead, set the missing months to zero
 #' first. Months before the start or after the end of the series are not
 #' counted as missing, so the first and last quarters may cover fewer than
-#' three months.
+#' three months. Nor are months whose rows you have dropped, so do not remove
+#' the `NA` rows before calling this function.
 #'
 #' @return A data frame with one row per quarter, containing a `date`
 #'   column set to the first day of the quarter, the aggregated `shock`
@@ -48,6 +49,9 @@ mp_to_quarterly <- function(shock, method = c("sum", "mean", "end")) {
     cli::cli_abort("{.arg shock} must be an {.cls mp_shock} object.")
   }
   method <- match.arg(method)
+  if (nrow(shock) == 0L) {
+    cli::cli_abort("{.arg shock} has no rows.")
+  }
   check_one_series(shock)
 
   numeric_cols <- setdiff(

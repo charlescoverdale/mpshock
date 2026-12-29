@@ -69,3 +69,8 @@ test_that("mp_to_quarterly 'end' takes the last month whatever the row order", {
   bs <- mp_shock("bauer_swanson", start = "2008-01-01", end = "2008-03-31")
   expect_equal(mp_to_quarterly(bs[3:1, ], "end")$shock, 0.1397657, tolerance = 1e-6)
 })
+
+test_that("a series with no rows is refused in plain words", {
+  none <- mp_shock("bauer_swanson")[0, ]
+  expect_error(mp_to_quarterly(none), "has no rows")
+})

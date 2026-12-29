@@ -17,7 +17,7 @@ Cesa-Bianchi, A., Thwaites, G., & Vicondoa, A. (2020).
 "Monetary policy transmission in the United Kingdom: A high
 frequency identification approach." \emph{European Economic Review}
 123: 103375. \doi{10.1016/j.euroecorev.2020.103375}. Data:
-\url{https://sites.google.com/site/ambropo/publications}.
+\url{https://ambrogiocesabianchi.com/publications.html}.
 }
 \usage{
 cesa_bianchi_uk
@@ -32,9 +32,8 @@ months.
 \strong{Identification.} The surprise is the change in the rate implied by the
 second three-month sterling future, from 10 minutes before the event to 20
 minutes after. The events are the MPC's rate decisions and the publication
-of its quarterly \emph{Inflation Report}. This is how the authors' working paper
-(Bank of England Staff Working Paper 615) describes them; the published
-version was not checked.
+of its quarterly \emph{Inflation Report}. This is how the final manuscript, on
+Ambrogio Cesa-Bianchi's page, describes them.
 
 \strong{Timing.} The monthly values are not sums. The authors follow Gertler and
 Karadi (2015), who spread a surprise over the month after it: a surprise on

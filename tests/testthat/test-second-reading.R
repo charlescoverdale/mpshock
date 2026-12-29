@@ -113,10 +113,10 @@ test_that("a window with no observations says so", {
                  "No observations")
 })
 
-test_that("mp_source gives units and terms, and no empty DOI", {
+test_that("mp_source gives the DOI, units and terms", {
   out <- NULL
   text <- capture_messages(out <- mp_source("beckers_au"))
-  expect_no_match(text, "DOI")
+  expect_match(text, "DOI: 10.47688/rdp2020-01", fixed = TRUE)
   expect_match(text, "percentage points")
   expect_match(text, "CC BY 4.0")
   expect_identical(out$units, "percentage points")

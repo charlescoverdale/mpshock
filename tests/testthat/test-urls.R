@@ -14,7 +14,6 @@ test_that("every DOI in mp_list() resolves via CrossRef", {
   testthat::skip_if_not_installed("curl")
 
   dois <- mp_list()$doi
-  dois <- dois[nzchar(dois)]
 
   ua <- "mpshock-test"
   for (doi in dois) {

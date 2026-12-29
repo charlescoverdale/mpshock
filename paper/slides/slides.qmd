@@ -3,7 +3,7 @@ title: "mpshock"
 subtitle: "Cross-country monetary policy shocks in R"
 author: "Charles Coverdale"
 institute: "London, United Kingdom"
-date: "2026-12-28"
+date: "2026-12-29"
 date-format: "MMMM YYYY"
 format:
   beamer:
@@ -66,6 +66,7 @@ Four groups of users. Point at the graduate student case. 60 seconds.
 - **Replication archives**: Nakamura-Steinsson on Harvard Dataverse, Bauer-Swanson at the San Francisco Fed, Jarocinski-Karadi in a GitHub repository
 - **`hfdshocks`** (R package on GitHub): estimates euro-area surprises only
 - **Bank of England UKMPD**: still updated, UK only, spreadsheet format
+- **Bolhuis, Das and Yao (2024)**, IMF: new shocks for 29 economies, estimated by one method
 - **Central-bank pages**: Atlanta Fed (Wu-Xia), RBA discussion papers (Hambur-Haque, Beckers)
 
 \vspace{0.5em}

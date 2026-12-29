@@ -12,8 +12,7 @@ available series.}
 }
 \value{
 Invisibly, a one-row data frame with columns \code{series}, \code{author},
-\code{doi}, \code{source_url}, \code{description}, \code{units} and \code{license}. \code{doi} is empty
-for \link{beckers_au}, whose DOI is \doi{10.47688/rdp2020-01}.
+\code{doi}, \code{source_url}, \code{description}, \code{units} and \code{license}.
 }
 \description{
 Returns a single-row data frame with the author, DOI, source URL, units,

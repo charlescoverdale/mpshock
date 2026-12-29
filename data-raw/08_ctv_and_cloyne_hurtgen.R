@@ -65,7 +65,7 @@ attr(out_ctv, "series") <- "cesa_bianchi_uk"
 attr(out_ctv, "frequency") <- "monthly"
 attr(out_ctv, "units") <- "percentage points"
 attr(out_ctv, "source_doi") <- "10.1016/j.euroecorev.2020.103375"
-attr(out_ctv, "source_url") <- "https://sites.google.com/site/ambropo/publications"
+attr(out_ctv, "source_url") <- "https://ambrogiocesabianchi.com/publications.html"
 attr(out_ctv, "license") <- "No licence stated by the authors; cite Cesa-Bianchi, Thwaites and Vicondoa (2020)"
 attr(out_ctv, "downloaded") <- as.Date("2026-04-18") # date of the workbook
 
@@ -88,7 +88,7 @@ attr(out_ch, "series") <- "cloyne_hurtgen_uk"
 attr(out_ch, "frequency") <- "monthly"
 attr(out_ch, "units") <- "percentage points"
 attr(out_ch, "source_doi") <- "10.1257/mac.20150093"
-attr(out_ch, "source_url") <- "https://sites.google.com/site/ambropo/publications"
+attr(out_ch, "source_url") <- "https://ambrogiocesabianchi.com/publications.html"
 attr(out_ch, "license") <- "No licence stated by the authors; cite Cloyne and Hurtgen (2016) and Cesa-Bianchi, Thwaites and Vicondoa (2020)"
 attr(out_ch, "downloaded") <- as.Date("2026-04-18") # date of the workbook
 

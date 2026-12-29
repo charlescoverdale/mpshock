@@ -2,7 +2,7 @@
 #
 # Source: Beckers, B. (2020). "Credit Spreads, Monetary Policy and the
 # Price Puzzle." Reserve Bank of Australia Research
-# Discussion Paper 2020-01.
+# Discussion Paper 2020-01. DOI: 10.47688/rdp2020-01
 #
 # Data: RBA supplementary ZIP, Results/rr_shocks.xlsx
 # https://www.rba.gov.au/publications/rdp/2020/2020-01/
@@ -71,7 +71,7 @@ class(out) <- c("mp_shock", "data.frame")
 attr(out, "series") <- "beckers_au"
 attr(out, "frequency") <- "quarterly"
 attr(out, "units") <- "percentage points"
-attr(out, "source_doi") <- NA_character_
+attr(out, "source_doi") <- "10.47688/rdp2020-01"
 attr(out, "source_url") <- "https://www.rba.gov.au/publications/rdp/2020/2020-01/"
 attr(out, "license") <- "CC BY 4.0 (RBA)"
 attr(out, "downloaded") <- as.Date("2026-04-18") # date of the zip

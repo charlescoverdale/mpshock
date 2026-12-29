@@ -64,12 +64,13 @@
 #' the raw MPS on six pre-announcement predictors: surprise in the most
 #' recent nonfarm payrolls release, trailing 12-month employment growth,
 #' log S&P 500 change over the prior three months, change in the slope of
-#' the Treasury yield curve over the same window (the second principal
-#' component of 1-to-10-year zero-coupon yields), log change in the
+#' the Treasury yield curve over the same window, log change in the
 #' Bloomberg Commodity Spot Price index over the same window, and the
-#' option-implied skewness of the 10-year Treasury yield, averaged over the
-#' month before. Bauer and Swanson (2023) define each one next to their
-#' equation 14.
+#' option-implied skewness of the 10-year Treasury yield. Bauer and Swanson
+#' (2023) define each one next to their equation 14. The monthly file, which is
+#' the one bundled here, measures the slope in another way than the paper: as
+#' the 10-year less the 3-month Treasury yield, not as the second principal
+#' component of 1-to-10-year zero-coupon yields.
 #'
 #' **Relation to [nakamura_steinsson].** Both series use a first
 #' principal component of tight-window futures surprises. MPS_ORTH
@@ -88,7 +89,9 @@
 #' produces it leaves them out, and recommend dropping them or using the raw MPS
 #' (`mps_raw`) instead. The workbook's monthly sheet has values there all the
 #' same, and `shock` carries them unchanged: March 2020 is -0.378, the largest
-#' in the series.
+#' in the series. The months are in the regression too. Run on all 300 months
+#' with an announcement, it gives the authors' monthly column exactly; without
+#' March to December 2020, the other months would move by up to 0.04.
 #'
 #' **September 2001.** Zero, as in the authors' monthly sheet, but not for want
 #' of an announcement. They leave out the one of 17 September 2001, made before
@@ -160,7 +163,7 @@
 #'   Reserve Forward Guidance and Asset Purchases on Financial Markets."
 #'   *Journal of Monetary Economics* 118: 32-53.
 #'   \doi{10.1016/j.jmoneco.2020.09.003}. Data:
-#'   \url{https://sites.socsci.uci.edu/~swanson2/}. Original two-factor
+#'   \url{https://sites.socsci.uci.edu/~swanson2/researchpublished.html}. Original two-factor
 #'   decomposition: Gurkaynak, R. S., Sack, B., and Swanson, E. T.
 #'   (2005), *International Journal of Central Banking* 1(1): 55-93.
 "gss_target"
@@ -195,7 +198,7 @@
 #'   Reserve Forward Guidance and Asset Purchases on Financial Markets."
 #'   *Journal of Monetary Economics* 118: 32-53.
 #'   \doi{10.1016/j.jmoneco.2020.09.003}. Data:
-#'   \url{https://sites.socsci.uci.edu/~swanson2/}.
+#'   \url{https://sites.socsci.uci.edu/~swanson2/researchpublished.html}.
 "gss_path"
 
 #' Jarocinski-Karadi pure monetary policy shock
@@ -231,7 +234,8 @@
 #' **Dropped announcements.** The update leaves out an announcement with no
 #' S&P 500 reading. In January 2008, October 2008, May 2010 and March 2020
 #' the two shocks therefore do not add up to the month's interest rate
-#' surprise.
+#' surprise. The zeros in September 2001 and May 2010 are announcements left
+#' out, not months without one.
 #'
 #' **Critiques.** Acosta (2021, "The Perceived Causes of Monetary Policy
 #' Surprises", working paper) notes that stock
@@ -469,9 +473,8 @@
 #' **Identification.** The surprise is the change in the rate implied by the
 #' second three-month sterling future, from 10 minutes before the event to 20
 #' minutes after. The events are the MPC's rate decisions and the publication
-#' of its quarterly *Inflation Report*. This is how the authors' working paper
-#' (Bank of England Staff Working Paper 615) describes them; the published
-#' version was not checked.
+#' of its quarterly *Inflation Report*. This is how the final manuscript, on
+#' Ambrogio Cesa-Bianchi's page, describes them.
 #'
 #' **Timing.** The monthly values are not sums. The authors follow Gertler and
 #' Karadi (2015), who spread a surprise over the month after it: a surprise on
@@ -496,7 +499,7 @@
 #'   "Monetary policy transmission in the United Kingdom: A high
 #'   frequency identification approach." *European Economic Review*
 #'   123: 103375. \doi{10.1016/j.euroecorev.2020.103375}. Data:
-#'   \url{https://sites.google.com/site/ambropo/publications}.
+#'   \url{https://ambrogiocesabianchi.com/publications.html}.
 "cesa_bianchi_uk"
 
 #' Cloyne-Hurtgen UK narrative monetary policy shock
@@ -534,7 +537,7 @@
 #'   *American Economic Journal: Macroeconomics* 8(4): 75-102.
 #'   \doi{10.1257/mac.20150093}. Data: workbook of Cesa-Bianchi, Thwaites, and
 #'   Vicondoa (2020, \doi{10.1016/j.euroecorev.2020.103375}),
-#'   \url{https://sites.google.com/site/ambropo/publications}.
+#'   \url{https://ambrogiocesabianchi.com/publications.html}.
 "cloyne_hurtgen_uk"
 
 #' Hambur-Haque Australian monetary policy shock
