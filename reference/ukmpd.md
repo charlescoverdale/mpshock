@@ -89,4 +89,7 @@ original Cloyne and Hurtgen (2016) data start in 1975.
 terms allow personal use and internal, non-commercial use within an
 organisation, and ask you to request permission for anything else; see
 <https://www.bankofengland.co.uk/legal>. The underlying prices are from
-LSEG.
+LSEG, and the Bank sends anybody who wants to re-use those to LSEG.
+
+If you publish work that rests on this series, take your own copy from
+the Bank's page below.

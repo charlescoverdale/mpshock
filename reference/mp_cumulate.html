@@ -69,7 +69,18 @@ columns are preserved.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p><strong>Order.</strong> The sums follow the dates, whatever the order of the rows.</p>
+    <p><strong>Do not read anything into where a line ends.</strong> Seven of the series are
+regression residuals or principal components, so their average is zero by
+construction: <a href="nakamura_steinsson.html">nakamura_steinsson</a>, <a href="bauer_swanson.html">bauer_swanson</a>, <a href="gss_target.html">gss_target</a>,
+<a href="gss_path.html">gss_path</a>, <a href="miranda_agrippino_ricco.html">miranda_agrippino_ricco</a>, <a href="hambur_haque_au.html">hambur_haque_au</a> and <a href="beckers_au.html">beckers_au</a>.
+Added up over their whole span they come back to zero, whatever the central
+bank did. The others, <a href="jarocinski_karadi_mp.html">jarocinski_karadi_mp</a>, <a href="jarocinski_karadi_cbi.html">jarocinski_karadi_cbi</a>,
+<a href="ukmpd.html">ukmpd</a>, <a href="cesa_bianchi_uk.html">cesa_bianchi_uk</a>, <a href="cloyne_hurtgen_uk.html">cloyne_hurtgen_uk</a> and <a href="wu_xia.html">wu_xia</a>, do not. A gap
+between two lines at the end of a sample can therefore be a matter of how the
+series were built. Compare when the lines rise and fall. To put several
+series in one chart, first take each one's own average over the dates in the
+chart out of it, as in the last example. Every line then ends at zero.</p>
+<p><strong>Order.</strong> The sums follow the dates, whatever the order of the rows.</p>
 <p><strong>NA handling.</strong> <code>NA</code> in a shock marks a meeting with no value at source
 (see <code><a href="mp_shock.html">mp_shock()</a></code>). The full cumulative sum is <code>NA</code> in that month and
 then carries on from the shocks that were observed, so later values leave
@@ -106,6 +117,19 @@ observations available so far.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  2000-10-01  0.0286143  0.0805150</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  2000-11-01  0.0078881  0.0884031</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ... 5 more rows. Call `mp_source(<span style="color: #0000BB;">"nakamura_steinsson"</span>)` for citation.</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># To compare series, take each one's own average out first</span></span></span>
+<span class="r-in"><span><span class="va">jk</span> <span class="op">&lt;-</span> <span class="fu"><a href="mp_shock.html">mp_shock</a></span><span class="op">(</span><span class="st">"jarocinski_karadi_mp"</span>, start <span class="op">=</span> <span class="st">"2000-02-01"</span>, end <span class="op">=</span> <span class="st">"2014-03-31"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">jk</span><span class="op">$</span><span class="va">shock</span> <span class="op">&lt;-</span> <span class="va">jk</span><span class="op">$</span><span class="va">shock</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">jk</span><span class="op">$</span><span class="va">shock</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="fu">mp_cumulate</span><span class="op">(</span><span class="va">jk</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> &lt;mp_shock&gt; jarocinski_karadi_mp [monthly, 6 obs, 2013-10-01 to 2014-03-01]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        date        shock     shock_cum</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2013-10-01  0.025626562 -3.613983e-02</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2013-11-01  0.006900472 -2.923936e-02</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2013-12-01 -0.037876938 -6.711630e-02</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2014-01-01  0.032723422 -3.439287e-02</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2014-02-01  0.006900472 -2.749240e-02</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2014-03-01  0.027492402 -7.979728e-17</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

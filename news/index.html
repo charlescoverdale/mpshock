@@ -35,6 +35,30 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="mpshock-development-version">mpshock (development version)<a class="anchor" aria-label="anchor" href="#mpshock-development-version"></a></h2>
 <div class="section level3">
+<h3 id="running-totals-were-read-in-a-way-they-cannot-be-development-version">Running totals were read in a way they cannot be<a class="anchor" aria-label="anchor" href="#running-totals-were-read-in-a-way-they-cannot-be-development-version"></a></h3>
+<ul><li>
+<p>The README, the paper and the slides added up four series for the Federal Reserve and compared where the lines ended: <code>jarocinski_karadi_mp</code> near -1.2 points in March 2014, the other three close to zero. That was no finding. Seven series (<code>nakamura_steinsson</code>, <code>bauer_swanson</code>, <code>gss_target</code>, <code>gss_path</code>, <code>miranda_agrippino_ricco</code>, <code>hambur_haque_au</code> and <code>beckers_au</code>) are regression residuals or principal components, which average zero by construction. Added up over their own span they come back to zero whatever the central bank did. The other six do not.</p>
+<p>The charts now take each series’ own average out first, so every line ends at zero, and the text compares the movements only. Numbers quoted from the charts change a little: in the crisis <code>jarocinski_karadi_mp</code> falls by 0.28 points, not 0.35. No claim about direction changes. <code><a href="../reference/mp_cumulate.html">?mp_cumulate</a></code> says which series are affected and shows how to put several in one chart. The bundled data and the output of <code><a href="../reference/mp_cumulate.html">mp_cumulate()</a></code> are the same as before.</p>
+</li>
+</ul></div>
+<div class="section level3">
+<h3 id="a-silent-loss-of-data-development-version">A silent loss of data<a class="anchor" aria-label="anchor" href="#a-silent-loss-of-data-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/mp_align.html">mp_align()</a></code> now warns when the rows of your data are three, six or twelve months apart and the shock is more frequent. Each row gets the value of its own month, so a monthly shock joined to quarterly data lost two months in three without a word: <code>bauer_swanson</code> for the first quarter of 2008 came out as -0.143 (January alone), when the quarter adds up to -0.003. The result is the same as before. Use <code><a href="../reference/mp_to_quarterly.html">mp_to_quarterly()</a></code> first to count every month.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="what-zero-and-missing-mean-development-version">What zero and missing mean<a class="anchor" aria-label="anchor" href="#what-zero-and-missing-mean-development-version"></a></h3>
+<ul><li>The help and the README said that zero means no announcement in the month. In <code>cesa_bianchi_uk</code> that is wrong for all 14 zeros: the Bank of England announced a decision in each of those months, October 2008 among them. If you followed the advice to recode zeros as <code>NA</code>, you dropped 14 real observations of that series.</li>
+<li>
+<code>nakamura_steinsson</code> holds only part of the news in four months, not just January 2008. January 2001 is 0.002, in the month of a surprise half-point cut, because the authors’ sample leaves unscheduled meetings out. The help page now lists all four months with the value from the authors’ wider file.</li>
+<li>
+<code>jarocinski_karadi_mp</code> counts the Federal Reserve’s press release of 25 November 2008 on buying mortgage-backed securities, which <code>bauer_swanson</code>, <code>nakamura_steinsson</code> and <code>gss_target</code> do not. It makes up -0.146 of the -0.352 from September 2008 to June 2009. The help and the paper now say so.</li>
+<li>
+<code>miranda_agrippino_ricco</code> has a value for November 2008, a month with no meeting, for the same reason. The help said that such months are zero.</li>
+<li>
+<code>bauer_swanson</code> was described as “genuinely exogenous”. It is what six pieces of public data do not predict, as the same page says further down.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="two-series-were-cut-short-development-version">Two series were cut short<a class="anchor" aria-label="anchor" href="#two-series-were-cut-short-development-version"></a></h3>
 <ul><li>
 <p><code>gss_target</code> and <code>gss_path</code> now run to June 2019, the end of Swanson’s sample. They stopped at October 2015. In the workbook the dates of the last 29 announcements are stored as text, and the build script dropped every row whose date was not a number. <strong>Results change</strong> for any sample that reaches past October 2015: the two series go from 292 months to 336. Values up to October 2015 are the same, apart from two missing meetings (see below).</p>

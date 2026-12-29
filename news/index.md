@@ -2,6 +2,64 @@
 
 ## mpshock (development version)
 
+### Running totals were read in a way they cannot be
+
+- The README, the paper and the slides added up four series for the
+  Federal Reserve and compared where the lines ended:
+  `jarocinski_karadi_mp` near -1.2 points in March 2014, the other three
+  close to zero. That was no finding. Seven series
+  (`nakamura_steinsson`, `bauer_swanson`, `gss_target`, `gss_path`,
+  `miranda_agrippino_ricco`, `hambur_haque_au` and `beckers_au`) are
+  regression residuals or principal components, which average zero by
+  construction. Added up over their own span they come back to zero
+  whatever the central bank did. The other six do not.
+
+  The charts now take each series’ own average out first, so every line
+  ends at zero, and the text compares the movements only. Numbers quoted
+  from the charts change a little: in the crisis `jarocinski_karadi_mp`
+  falls by 0.28 points, not 0.35. No claim about direction changes.
+  [`?mp_cumulate`](https://charlescoverdale.github.io/mpshock/reference/mp_cumulate.md)
+  says which series are affected and shows how to put several in one
+  chart. The bundled data and the output of
+  [`mp_cumulate()`](https://charlescoverdale.github.io/mpshock/reference/mp_cumulate.md)
+  are the same as before.
+
+### A silent loss of data
+
+- [`mp_align()`](https://charlescoverdale.github.io/mpshock/reference/mp_align.md)
+  now warns when the rows of your data are three, six or twelve months
+  apart and the shock is more frequent. Each row gets the value of its
+  own month, so a monthly shock joined to quarterly data lost two months
+  in three without a word: `bauer_swanson` for the first quarter of 2008
+  came out as -0.143 (January alone), when the quarter adds up to
+  -0.003. The result is the same as before. Use
+  [`mp_to_quarterly()`](https://charlescoverdale.github.io/mpshock/reference/mp_to_quarterly.md)
+  first to count every month.
+
+### What zero and missing mean
+
+- The help and the README said that zero means no announcement in the
+  month. In `cesa_bianchi_uk` that is wrong for all 14 zeros: the Bank
+  of England announced a decision in each of those months, October 2008
+  among them. If you followed the advice to recode zeros as `NA`, you
+  dropped 14 real observations of that series.
+- `nakamura_steinsson` holds only part of the news in four months, not
+  just January 2008. January 2001 is 0.002, in the month of a surprise
+  half-point cut, because the authors’ sample leaves unscheduled
+  meetings out. The help page now lists all four months with the value
+  from the authors’ wider file.
+- `jarocinski_karadi_mp` counts the Federal Reserve’s press release of
+  25 November 2008 on buying mortgage-backed securities, which
+  `bauer_swanson`, `nakamura_steinsson` and `gss_target` do not. It
+  makes up -0.146 of the -0.352 from September 2008 to June 2009. The
+  help and the paper now say so.
+- `miranda_agrippino_ricco` has a value for November 2008, a month with
+  no meeting, for the same reason. The help said that such months are
+  zero.
+- `bauer_swanson` was described as “genuinely exogenous”. It is what six
+  pieces of public data do not predict, as the same page says further
+  down.
+
 ### Two series were cut short
 
 - `gss_target` and `gss_path` now run to June 2019, the end of Swanson’s

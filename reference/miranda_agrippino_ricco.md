@@ -49,7 +49,9 @@ on the Fed's Greenbook (since 2010, Tealbook) forecasts for output
 growth, inflation and unemployment and on the revisions to them. The
 residuals are summed within the month, and the part that the series' own
 past predicts is then removed (Miranda-Agrippino and Ricco 2021). Months
-without a meeting are zero.
+without an announcement are zero. November 2008 had no FOMC meeting but
+holds 0.061: the Federal Reserve announced on the 25th that it would buy
+mortgage-backed securities.
 
 **Extension to 2019.** The published series covers 1991 to 2009.
 Degasperi and Ricco (2021), whose note is in the same repository as the

@@ -52,6 +52,13 @@ and the output of
 are dated by the first month of the quarter, so date a quarterly panel
 the same way. If no target row matches, the function warns.
 
+**Quarterly and yearly data.** A monthly shock joined to rows that are
+three or twelve months apart gives each row the value of its own month,
+and leaves the months in between out. That is rarely what you want, so
+the function warns. Add the months up first:
+[`mp_to_quarterly()`](https://charlescoverdale.github.io/mpshock/reference/mp_to_quarterly.md)
+does it for quarters.
+
 **What `fill_zero` leaves as `NA`.** Rows outside the span of the
 series; months the series itself records as `NA`, because the source has
 no value for that meeting (see

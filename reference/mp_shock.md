@@ -80,7 +80,10 @@ whose authors follow Gertler and Karadi (2015) and spread each surprise
 over two months according to the day of the meeting.
 
 **Missing meetings.** Zero means that there was no announcement in the
-month. `NA` means that there was one but the source has no value for it.
+month, except in
+[cesa_bianchi_uk](https://charlescoverdale.github.io/mpshock/reference/cesa_bianchi_uk.md)
+(see below). `NA` means that there was one but the source has no value
+for it.
 [nakamura_steinsson](https://charlescoverdale.github.io/mpshock/reference/nakamura_steinsson.md),
 [gss_target](https://charlescoverdale.github.io/mpshock/reference/gss_target.md),
 [gss_path](https://charlescoverdale.github.io/mpshock/reference/gss_path.md),
@@ -94,8 +97,18 @@ leave out: September 2001 in
 [bauer_swanson](https://charlescoverdale.github.io/mpshock/reference/bauer_swanson.md),
 for example.
 
+All 14 zeros in
+[cesa_bianchi_uk](https://charlescoverdale.github.io/mpshock/reference/cesa_bianchi_uk.md)
+are months in which the Bank of England did announce a decision, October
+2008 among them. A month that is not missing can still lack a meeting:
+in four months, January 2001 among them,
+[nakamura_steinsson](https://charlescoverdale.github.io/mpshock/reference/nakamura_steinsson.md)
+holds one announcement and leaves out another. Its help page lists them.
+
 To leave months without a meeting out of an estimation, recode their
-zeros as `NA` after loading.
+zeros as `NA` after loading. Do not do this with
+[cesa_bianchi_uk](https://charlescoverdale.github.io/mpshock/reference/cesa_bianchi_uk.md):
+it would throw away 14 months that had one.
 
 **Scaling.** Units differ across series.
 [nakamura_steinsson](https://charlescoverdale.github.io/mpshock/reference/nakamura_steinsson.md)

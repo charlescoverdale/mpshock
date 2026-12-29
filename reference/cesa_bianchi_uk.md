@@ -51,8 +51,12 @@ show a month later than in
 [ukmpd](https://charlescoverdale.github.io/mpshock/reference/ukmpd.md),
 which adds up the surprises of each calendar month.
 
-**Zeros.** They are the authors' own. One is October 2008, when the MPC
-cut Bank Rate at an unscheduled meeting on 8 October.
+**Zeros.** They are the authors' own, and none of them means that there
+was no announcement. The MPC announced a decision in every one of the 14
+months: June 2000, April 2001, September 2002, July and September 2006,
+October 2008, April 2010, January, June, July and August 2011, January
+2012, and April and October 2014. In October 2008 it cut Bank Rate at an
+unscheduled meeting on the 8th. Do not recode these zeros as missing.
 
 **Coverage.** The file stops in January 2015. For later years use
 [ukmpd](https://charlescoverdale.github.io/mpshock/reference/ukmpd.md),
