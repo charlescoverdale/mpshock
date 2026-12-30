@@ -105,8 +105,13 @@ mp_align <- function(shock, target, by = "date", fill_zero = FALSE) {
   # runs past the month of its last row
   between <- diff(sort(shock_month))
   step <- if (length(between) > 0L) min(between) else 1L
-  # A quarterly series that was dated by its meetings no longer has a regular step
-  if (step > 1L && any(between %% step != 0L)) step <- 1L
+  if (step %% 3L != 0L || any(between %% step != 0L)) {
+    # Dated by its meetings, a quarterly series has uneven steps. It still has one
+    # value a quarter, and most of them are three months apart
+    usual <- as.integer(names(which.max(table(between))))
+    quarterly <- length(between) > 0L && usual == 3L && !anyDuplicated(shock_month %/% 3L)
+    step <- if (quarterly) 3L else 1L
+  }
 
   # Rows a quarter or a year apart take one month each and skip the rest
   apart <- diff(sort(unique(target_month)))
