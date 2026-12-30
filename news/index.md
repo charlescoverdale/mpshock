@@ -2,6 +2,12 @@
 
 ## mpshock (development version)
 
+### Headings of stacked series
+
+[`rbind()`](https://rdrr.io/r/base/cbind.html) of two series kept only
+the first one’s name, citation and units. The heading now names both,
+and leaves out what they do not share.
+
 ### Running totals were read in a way they cannot be
 
 - The README, the paper and the slides added up four series for the

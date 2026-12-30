@@ -35,6 +35,10 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="mpshock-development-version">mpshock (development version)<a class="anchor" aria-label="anchor" href="#mpshock-development-version"></a></h2>
 <div class="section level3">
+<h3 id="headings-of-stacked-series-development-version">Headings of stacked series<a class="anchor" aria-label="anchor" href="#headings-of-stacked-series-development-version"></a></h3>
+<p><code><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind()</a></code> of two series kept only the first one’s name, citation and units. The heading now names both, and leaves out what they do not share.</p>
+</div>
+<div class="section level3">
 <h3 id="running-totals-were-read-in-a-way-they-cannot-be-development-version">Running totals were read in a way they cannot be<a class="anchor" aria-label="anchor" href="#running-totals-were-read-in-a-way-they-cannot-be-development-version"></a></h3>
 <ul><li>
 <p>The README, the paper and the slides added up four series for the Federal Reserve and compared where the lines ended: <code>jarocinski_karadi_mp</code> near -1.2 points in March 2014, the other three close to zero. That was no finding. Seven series (<code>nakamura_steinsson</code>, <code>bauer_swanson</code>, <code>gss_target</code>, <code>gss_path</code>, <code>miranda_agrippino_ricco</code>, <code>hambur_haque_au</code> and <code>beckers_au</code>) are regression residuals or principal components, which average zero by construction. Added up over their own span they come back to zero whatever the central bank did. The other six do not.</p>
