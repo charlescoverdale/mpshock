@@ -98,8 +98,8 @@ surprise was the other way. The columns `path` and `qe` are surprises
 about later rates and about bond buying.
 
 ![Bar chart of surprises in the Bank of England's interest rate, month
-by month from 1997 to 2026. The largest is a cut of 0.42 points in
-November 2008. There are almost none from 2010 to
+by month from 1997 to 2026. The largest is 0.42 points below what was
+expected, in November 2008. There are almost none from 2010 to
 2015.](reference/figures/README-chart-1.png)
 
 _(The code for the charts on this page is in [README.Rmd](https://github.com/charlescoverdale/mpshock/blob/main/README.Rmd).)

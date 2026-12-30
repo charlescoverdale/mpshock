@@ -75,9 +75,10 @@ before running impulse responses or local projections.</p>
 <dt id="arg-fill-zero">fill_zero<a class="anchor" aria-label="anchor" href="#arg-fill-zero"></a></dt>
 <dd><p>Logical(1). If <code>TRUE</code>, target rows that fall inside the
 span of the series but have no observation get <code>0</code> in the shock columns
-instead of <code>NA</code>. This happens when you join a quarterly series to a
-monthly panel, or have dropped months from the series. Defaults to
-<code>FALSE</code>. See Details for what is never filled.</p></dd>
+instead of <code>NA</code>. This happens when you have dropped months from the
+series, or join a quarterly series to a monthly panel, which moves its
+shocks: see Details. Defaults to <code>FALSE</code>. Details also says what is never
+filled.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -99,9 +100,15 @@ the months in between out. That is rarely what you want, so the function
 warns. Bring the shock to quarters first with <code><a href="mp_to_quarterly.html">mp_to_quarterly()</a></code>, which adds
 shocks up and averages interest rates such as the shadow rate in <a href="wu_xia.html">wu_xia</a>. For
 years, do the same by hand.</p>
-<p><strong>What <code>fill_zero</code> leaves as <code>NA</code>.</strong> Rows outside the span of the series;
-months the series itself records as <code>NA</code>, because the source has no value
-for that meeting (see <code><a href="mp_shock.html">mp_shock()</a></code>); columns that are not shocks
+<p><strong>A quarterly series in a monthly panel.</strong> The shock goes to the first month
+of the quarter, because that is its date. The decision came later: <a href="beckers_au.html">beckers_au</a>
+is measured at a meeting in the second month of the quarter since 2000, and in
+the third before that. An impulse response by month would then start before the
+decision. The function warns. Move the dates of the series to the month of the
+meeting first, as in the example.</p>
+<p><strong>What <code>fill_zero</code> leaves as <code>NA</code>.</strong> Every row, if the series is quarterly and
+no row matches it. Otherwise, rows outside the span of the series; months the series itself records as <code>NA</code>, because the source has no
+value for that meeting (see <code><a href="mp_shock.html">mp_shock()</a></code>); columns that are not shocks
 (<code>shadow_rate</code> and <code>effr</code> in <a href="wu_xia.html">wu_xia</a>, <code>rate_chg</code> in <a href="beckers_au.html">beckers_au</a> and the
 running totals from <code><a href="mp_cumulate.html">mp_cumulate()</a></code>); and every column already in
 <code>target</code>.</p>
@@ -132,6 +139,18 @@ running totals from <code><a href="mp_cumulate.html">mp_cumulate()</a></code>); 
 <span class="r-out co"><span class="r-pr">#&gt;</span> 4 2010-04-01 -0.005571287  0.0004841        -0.001781526  0.001095254</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 5 2010-05-01  0.621552721         NA         0.000000000  0.000000000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6 2010-06-01  1.148411606  0.0093090         0.028184493  0.015590952</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># A quarterly series by month: date it by the meeting, here the second month</span></span></span>
+<span class="r-in"><span><span class="va">au</span> <span class="op">&lt;-</span> <span class="fu"><a href="mp_shock.html">mp_shock</a></span><span class="op">(</span><span class="st">"beckers_au"</span>, start <span class="op">=</span> <span class="st">"2000-01-01"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">au</span><span class="op">$</span><span class="va">date</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2000-02-01"</span><span class="op">)</span>, by <span class="op">=</span> <span class="st">"3 months"</span>, length.out <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">au</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">months</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2008-09-01"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2008-12-01"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                                by <span class="op">=</span> <span class="st">"month"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">mp_align</span><span class="op">(</span><span class="va">au</span>, <span class="va">months</span>, fill_zero <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         date      shock         bt rate_chg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2008-09-01  0.0000000  0.0000000       NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2008-10-01  0.0000000  0.0000000       NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2008-11-01 -0.2570482 -0.6518919    -0.75</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 2008-12-01  0.0000000  0.0000000       NA</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
