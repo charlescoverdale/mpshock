@@ -3,6 +3,7 @@
 S3method("[",mp_shock)
 S3method(format,mp_shock)
 S3method(print,mp_shock)
+S3method(rbind,mp_shock)
 export(mp_align)
 export(mp_cumulate)
 export(mp_list)

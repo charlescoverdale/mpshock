@@ -86,7 +86,7 @@ mp_to_quarterly <- function(shock, method = c("sum", "mean", "end")) {
   if (length(level_cols) > 0L) {
     out[level_cols] <- aggregate_cols(level_cols, mean)[level_cols]
   }
-  out$series <- attr(shock, "series") %||% shock$series[1L]
+  out$series <- series_name(shock)[1L]
   out <- out[, c("date", numeric_cols, "series"), drop = FALSE]
   row.names(out) <- NULL
 

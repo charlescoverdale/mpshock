@@ -36,7 +36,7 @@ print.mp_shock <- function(x, n = 10L, ...) {
   }
   if (n_obs > head_n) {
     more <- "... {n_obs - head_n} more row{?s}."
-    if (length(series) == 1L) {
+    if (length(series) == 1L && series %in% mp_list()$series) {
       more <- paste(more, "Call {.code mp_source({.val {series}})} for citation.")
     }
     cli::cli_inform(more)
@@ -47,6 +47,21 @@ print.mp_shock <- function(x, n = 10L, ...) {
 #' @export
 format.mp_shock <- function(x, ...) {
   sprintf("<mp_shock: %s, %d obs>", paste(series_name(x), collapse = " + "), nrow(x))
+}
+
+# rbind() would leave the first series' name, units, frequency and source on all the
+# rows. A stack keeps only what is the same for every series in it.
+#' @export
+rbind.mp_shock <- function(..., deparse.level = 1, make.row.names = TRUE,
+                           stringsAsFactors = FALSE, factor.exclude = TRUE) {
+  out    <- rbind.data.frame(..., make.row.names = make.row.names,
+                             stringsAsFactors = stringsAsFactors,
+                             factor.exclude = factor.exclude)
+  tables <- Filter(length, list(...))
+  for (a in .mp_provenance) {
+    if (length(unique(lapply(tables, attr, a, exact = TRUE))) > 1L) attr(out, a) <- NULL
+  }
+  out
 }
 
 # Base R drops the units, frequency and source when columns are selected

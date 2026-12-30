@@ -122,8 +122,7 @@ copy_provenance <- function(to, from) {
   to
 }
 
-# The series column is the authority: rbind() keeps the attributes of its first
-# argument, whatever the others hold
+# The series column is the authority: a stack has no `series` attribute
 series_name <- function(x) {
   names <- unique(x[["series"]])
   if (length(names) > 0L) names else attr(x, "series") %||% "(unknown)"
