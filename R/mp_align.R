@@ -103,7 +103,10 @@ mp_align <- function(shock, target, by = "date", fill_zero = FALSE) {
 
   # A quarterly observation covers three months, so the span of the series
   # runs past the month of its last row
-  step <- if (length(shock_month) > 1L) min(diff(sort(shock_month))) else 1L
+  between <- diff(sort(shock_month))
+  step <- if (length(between) > 0L) min(between) else 1L
+  # A quarterly series that was dated by its meetings no longer has a regular step
+  if (step > 1L && any(between %% step != 0L)) step <- 1L
 
   # Rows a quarter or a year apart take one month each and skip the rest
   apart <- diff(sort(unique(target_month)))
@@ -121,13 +124,15 @@ mp_align <- function(shock, target, by = "date", fill_zero = FALSE) {
       length(apart) > 0L && min(apart) < 3L) {
     cli::cli_warn(c(
       "{.arg shock} is quarterly, and each value goes to the first month of its quarter. The decision may have come later.",
-      "i" = "Date it by the month of the meeting first: see {.help mp_align}."
+      "i" = "If {.arg shock} was made with {.fn mp_to_quarterly}, use the monthly series. Otherwise date each value by the month of the meeting first: see {.help mp_align}."
     ))
   }
 
+  # A quarter ends when the calendar says so, also if its value is dated by a meeting
+  last <- max(shock_month)
+  last <- if (step %% 3L == 0L) last - last %% step + step - 1L else last + step - 1L
   gap <- is.na(row) & !is.na(target_month) &
-    target_month >= min(shock_month) &
-    target_month <= max(shock_month) + step - 1L
+    target_month >= min(shock_month) & target_month <= last
 
   cols <- setdiff(names(shock), c("date", "series"))
   new_names <- cols

@@ -101,6 +101,12 @@ test_that("a quarterly series is not moved or hidden in silence", {
   expect_no_warning(b <- mp_align(au, months, fill_zero = TRUE))
   expect_identical(b$shock, c(0, 0, value, 0))
   expect_equal(b$rate_chg[3], -0.75)
+  # The series ends with the last quarter of 2018, whatever month its value is in
+  ends <- data.frame(date = seq(as.Date("2018-11-01"), as.Date("2019-02-01"), by = "month"))
+  expect_identical(is.na(mp_align(au, ends, fill_zero = TRUE)$shock), c(FALSE, FALSE, TRUE, TRUE))
+  # Meetings in the second or the third month
+  au$date[1:4] <- as.Date(c("2000-03-01", "2000-06-01", "2000-08-01", "2000-12-01"))
+  expect_identical(is.na(mp_align(au, ends, fill_zero = TRUE)$shock), c(FALSE, TRUE, TRUE, TRUE))
   # A panel by quarter, dated as the series is, needs no warning
   quarters <- data.frame(date = as.Date(c("2008-07-01", "2008-10-01")))
   expect_no_warning(mp_align(mp_shock("beckers_au"), quarters))
