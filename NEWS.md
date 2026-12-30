@@ -2,8 +2,8 @@
 
 ## Headings of stacked series
 
-`rbind()` of two series kept only the first one's name, citation and units. The heading
-now names both, and leaves out what they do not share.
+`rbind()` of two series kept only the first one's name, citation and units. A stack now
+has the names of both, which `format()` gives, and leaves out what they do not share.
 
 ## Running totals were read in a way they cannot be
 
