@@ -30,7 +30,7 @@ mp_align(shock, target, by = "date", fill_zero = FALSE)
 - `shock`: An `mp_shock` object from `mp_shock()`.
 - `target`: A data frame containing a date column.
 - `by`: Character(1). The name of the date column in `target`: a `Date`, a date-time, or text in YYYY-MM-DD format. Defaults to `"date"`.
-- `fill_zero`: Logical(1). If `TRUE`, target rows that fall inside the span of the series but have no observation get `0` in the shock columns instead of `NA`. This happens when you join a quarterly series to a monthly panel, or have dropped months from the series. Defaults to `FALSE`. See Details for what is never filled.
+- `fill_zero`: Logical(1). If `TRUE`, target rows that fall inside the span of the series but have no observation get `0` in the shock columns instead of `NA`. This happens when you have dropped months from the series, or join a quarterly series to a monthly panel, which moves its shocks: see Details. Defaults to `FALSE`. Details also says what is never filled.
 
 **Returns**
 
@@ -48,6 +48,13 @@ head(aligned)
 
 # A second series does not overwrite the first
 mp_align(mp_shock("bauer_swanson"), aligned)
+
+# A quarterly series by month: date it by the meeting, here the second month
+au <- mp_shock("beckers_au", start = "2000-01-01")
+au$date <- seq(as.Date("2000-02-01"), by = "3 months", length.out = nrow(au))
+months <- data.frame(date = seq(as.Date("2008-09-01"), as.Date("2008-12-01"),
+                                by = "month"))
+mp_align(au, months, fill_zero = TRUE)
 ```
 
 ---

@@ -13,9 +13,10 @@
 #'   `"date"`.
 #' @param fill_zero Logical(1). If `TRUE`, target rows that fall inside the
 #'   span of the series but have no observation get `0` in the shock columns
-#'   instead of `NA`. This happens when you join a quarterly series to a
-#'   monthly panel, or have dropped months from the series. Defaults to
-#'   `FALSE`. See Details for what is never filled.
+#'   instead of `NA`. This happens when you have dropped months from the
+#'   series, or join a quarterly series to a monthly panel, which moves its
+#'   shocks: see Details. Defaults to `FALSE`. Details also says what is never
+#'   filled.
 #'
 #' @details
 #' **Matching.** Every target row in a month gets that month's value.
@@ -30,9 +31,16 @@
 #' shocks up and averages interest rates such as the shadow rate in [wu_xia]. For
 #' years, do the same by hand.
 #'
-#' **What `fill_zero` leaves as `NA`.** Rows outside the span of the series;
-#' months the series itself records as `NA`, because the source has no value
-#' for that meeting (see [mp_shock()]); columns that are not shocks
+#' **A quarterly series in a monthly panel.** The shock goes to the first month
+#' of the quarter, because that is its date. The decision came later: [beckers_au]
+#' is measured at a meeting in the second month of the quarter since 2000, and in
+#' the third before that. An impulse response by month would then start before the
+#' decision. The function warns. Move the dates of the series to the month of the
+#' meeting first, as in the example.
+#'
+#' **What `fill_zero` leaves as `NA`.** Every row, if the series is quarterly and
+#' no row matches it. Otherwise, rows outside the span of the series; months the series itself records as `NA`, because the source has no
+#' value for that meeting (see [mp_shock()]); columns that are not shocks
 #' (`shadow_rate` and `effr` in [wu_xia], `rate_chg` in [beckers_au] and the
 #' running totals from [mp_cumulate()]); and every column already in
 #' `target`.
@@ -52,6 +60,13 @@
 #'
 #' # A second series does not overwrite the first
 #' mp_align(mp_shock("bauer_swanson"), aligned)
+#'
+#' # A quarterly series by month: date it by the meeting, here the second month
+#' au <- mp_shock("beckers_au", start = "2000-01-01")
+#' au$date <- seq(as.Date("2000-02-01"), by = "3 months", length.out = nrow(au))
+#' months <- data.frame(date = seq(as.Date("2008-09-01"), as.Date("2008-12-01"),
+#'                                 by = "month"))
+#' mp_align(au, months, fill_zero = TRUE)
 #'
 #' @export
 mp_align <- function(shock, target, by = "date", fill_zero = FALSE) {
@@ -101,6 +116,15 @@ mp_align <- function(shock, target, by = "date", fill_zero = FALSE) {
       "i" = "To count them all, bring the shock to quarters first with {.fn mp_to_quarterly}, or to years by hand."
     ))
   }
+  # The other way round: a quarter's shock lands in the quarter's first month
+  if (step == 3L && all(shock_month %% 3L == 0L) && !all(is.na(row)) &&
+      length(apart) > 0L && min(apart) < 3L) {
+    cli::cli_warn(c(
+      "{.arg shock} is quarterly, and each value goes to the first month of its quarter. The decision may have come later.",
+      "i" = "Date it by the month of the meeting first: see {.help mp_align}."
+    ))
+  }
+
   gap <- is.na(row) & !is.na(target_month) &
     target_month >= min(shock_month) &
     target_month <= max(shock_month) + step - 1L
@@ -116,7 +140,9 @@ mp_align <- function(shock, target, by = "date", fill_zero = FALSE) {
   not_shocks <- c(.mp_level_cols, "rate_chg")
   for (i in seq_along(cols)) {
     value <- shock[[cols[i]]][row]
-    if (isTRUE(fill_zero) && is.numeric(value) && !cols[i] %in% not_shocks) {
+    # With no match at all, a quarterly series is dated differently from the target,
+    # and zeros would hide the values it has
+    if (isTRUE(fill_zero) && !(step >= 3L && all(is.na(row))) && is.numeric(value) && !cols[i] %in% not_shocks) {
       value[gap] <- 0
     }
     target[[new_names[i]]] <- value

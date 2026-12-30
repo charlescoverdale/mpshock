@@ -17,7 +17,7 @@ test_that("mp_align fill_zero fills gaps inside the series, not after it", {
     date = seq(as.Date("2018-07-01"), as.Date("2019-06-01"), by = "month"),
     x = 1:12
   )
-  out <- mp_align(shock, target, fill_zero = TRUE)
+  expect_warning(out <- mp_align(shock, target, fill_zero = TRUE), "decision may have come later")
   expect_identical(out$shock[c(2, 3, 5, 6)], rep(0, 4))
   expect_true(all(out$shock[c(1, 4)] != 0))
   expect_true(all(is.na(out$shock[7:12])))
@@ -69,7 +69,7 @@ test_that("mp_align does not fill levels, missing meetings or the user's columns
     mp_align(mp_shock("beckers_au"), data.frame(date = as.Date("2008-11-01")),
              fill_zero = TRUE)
   )
-  expect_identical(b$shock, 0)
+  expect_identical(b$shock, NA_real_)
   expect_identical(b$rate_chg, NA_real_)
 
   ns <- mp_align(mp_shock("nakamura_steinsson"),
@@ -85,6 +85,25 @@ test_that("mp_align warns when nothing matches", {
   bs <- mp_shock("bauer_swanson")
   expect_warning(mp_align(bs, data.frame(date = as.Date("2030-01-01"))), "matches a month")
   expect_no_warning(mp_align(bs, data.frame(date = as.Date("2008-01-31"))))
+})
+
+test_that("a quarterly series is not moved or hidden in silence", {
+  au <- mp_shock("beckers_au", start = "2000-01-01")
+  # Dated at the end of the quarter, no row matches. Zeros would hide the values
+  ends <- data.frame(date = as.Date(c("2008-03-31", "2008-06-30", "2008-12-31")))
+  expect_warning(a <- mp_align(au, ends, fill_zero = TRUE), "matches a month")
+  expect_identical(a$shock, rep(NA_real_, 3))
+
+  # The RBA cut by 0.75 points on 4 November 2008. The help dates the shock there
+  value <- au$shock[au$date == as.Date("2008-10-01")]
+  au$date <- seq(as.Date("2000-02-01"), by = "3 months", length.out = nrow(au))
+  months <- data.frame(date = seq(as.Date("2008-09-01"), as.Date("2008-12-01"), by = "month"))
+  expect_no_warning(b <- mp_align(au, months, fill_zero = TRUE))
+  expect_identical(b$shock, c(0, 0, value, 0))
+  expect_equal(b$rate_chg[3], -0.75)
+  # A panel by quarter, dated as the series is, needs no warning
+  quarters <- data.frame(date = as.Date(c("2008-07-01", "2008-10-01")))
+  expect_no_warning(mp_align(mp_shock("beckers_au"), quarters))
 })
 
 test_that("mp_align keeps the row order and does not clash on names", {
@@ -139,7 +158,6 @@ test_that("mp_align is silent when no month is left out", {
   expect_no_warning(mp_align(bs, on("2008-01-01", "day", 200)))
   expect_no_warning(mp_align(mp_to_quarterly(bs), on("2008-01-01", "quarter", 4)))
   expect_no_warning(mp_align(mp_shock("beckers_au"), on("2008-01-01", "quarter", 4)))
-  expect_no_warning(mp_align(mp_shock("beckers_au"), on("2008-01-01", "month", 12)))
   # Months picked by hand, not a quarterly panel
   picked <- as.Date(c("2008-01-01", "2008-04-01", "2008-12-01", "2010-01-01"))
   expect_no_warning(mp_align(bs, data.frame(date = picked)))

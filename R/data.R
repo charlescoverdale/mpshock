@@ -652,6 +652,11 @@
 #' December to 1999, then February, May, August and November. Changes at
 #' the quarter's other meetings are not in the series.
 #'
+#' **By month.** `date` is the first month of the quarter, one or two months
+#' before that meeting. In a monthly panel the shock would come before the
+#' decision, so move `date` to the month of the meeting first. [mp_align()]
+#' shows how.
+#'
 #' **Licence.** The RBA puts the material on its website, where the data file
 #' is, under Creative Commons Attribution 4.0 International; see
 #' <https://www.rba.gov.au/copyright/>. The paper itself, from January 2020,

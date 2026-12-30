@@ -17,9 +17,10 @@ mp_align(shock, target, by = "date", fill_zero = FALSE)
 
 \item{fill_zero}{Logical(1). If \code{TRUE}, target rows that fall inside the
 span of the series but have no observation get \code{0} in the shock columns
-instead of \code{NA}. This happens when you join a quarterly series to a
-monthly panel, or have dropped months from the series. Defaults to
-\code{FALSE}. See Details for what is never filled.}
+instead of \code{NA}. This happens when you have dropped months from the
+series, or join a quarterly series to a monthly panel, which moves its
+shocks: see Details. Defaults to \code{FALSE}. Details also says what is never
+filled.}
 }
 \value{
 \code{target}, with its rows and their order unchanged, plus a \code{shock}
@@ -47,9 +48,16 @@ warns. Bring the shock to quarters first with \code{\link[=mp_to_quarterly]{mp_t
 shocks up and averages interest rates such as the shadow rate in \link{wu_xia}. For
 years, do the same by hand.
 
-\strong{What \code{fill_zero} leaves as \code{NA}.} Rows outside the span of the series;
-months the series itself records as \code{NA}, because the source has no value
-for that meeting (see \code{\link[=mp_shock]{mp_shock()}}); columns that are not shocks
+\strong{A quarterly series in a monthly panel.} The shock goes to the first month
+of the quarter, because that is its date. The decision came later: \link{beckers_au}
+is measured at a meeting in the second month of the quarter since 2000, and in
+the third before that. An impulse response by month would then start before the
+decision. The function warns. Move the dates of the series to the month of the
+meeting first, as in the example.
+
+\strong{What \code{fill_zero} leaves as \code{NA}.} Every row, if the series is quarterly and
+no row matches it. Otherwise, rows outside the span of the series; months the series itself records as \code{NA}, because the source has no
+value for that meeting (see \code{\link[=mp_shock]{mp_shock()}}); columns that are not shocks
 (\code{shadow_rate} and \code{effr} in \link{wu_xia}, \code{rate_chg} in \link{beckers_au} and the
 running totals from \code{\link[=mp_cumulate]{mp_cumulate()}}); and every column already in
 \code{target}.
@@ -64,5 +72,12 @@ head(aligned)
 
 # A second series does not overwrite the first
 mp_align(mp_shock("bauer_swanson"), aligned)
+
+# A quarterly series by month: date it by the meeting, here the second month
+au <- mp_shock("beckers_au", start = "2000-01-01")
+au$date <- seq(as.Date("2000-02-01"), by = "3 months", length.out = nrow(au))
+months <- data.frame(date = seq(as.Date("2008-09-01"), as.Date("2008-12-01"),
+                                by = "month"))
+mp_align(au, months, fill_zero = TRUE)
 
 }

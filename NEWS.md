@@ -27,6 +27,12 @@
   (January alone), when the quarter adds up to -0.003. The result is the same as
   before. Use `mp_to_quarterly()` first to count every month.
 
+* `mp_align()` also warns when a quarterly series meets monthly rows. `beckers_au` is
+  dated by the first month of the quarter, but the meeting came one or two months
+  later: the shock of 4 November 2008 landed in October. `?mp_align` shows how to move
+  the dates first. And `fill_zero = TRUE` no longer writes zeros when no row matches a
+  quarterly series. With rows dated at the end of the quarter, every quarter became 0.
+
 ## What zero and missing mean
 
 * The help and the README said that zero means no announcement in the month. In

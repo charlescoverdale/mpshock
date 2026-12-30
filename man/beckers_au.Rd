@@ -55,6 +55,11 @@ change at one Board meeting in each quarter: March, June, September and
 December to 1999, then February, May, August and November. Changes at
 the quarter's other meetings are not in the series.
 
+\strong{By month.} \code{date} is the first month of the quarter, one or two months
+before that meeting. In a monthly panel the shock would come before the
+decision, so move \code{date} to the month of the meeting first. \code{\link[=mp_align]{mp_align()}}
+shows how.
+
 \strong{Licence.} The RBA puts the material on its website, where the data file
 is, under Creative Commons Attribution 4.0 International; see
 \url{https://www.rba.gov.au/copyright/}. The paper itself, from January 2020,
