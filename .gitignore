@@ -17,9 +17,9 @@ data-raw/ns_replication.zip
 data-raw/ns_extract/
 data-raw/WuXiaShadowRate.xlsx
 paper/paper.pdf
-paper/rj/RJwrapper.pdf
-paper/rj/paper.tex
-paper/rj/paper.R
+paper/superseded-april-2026/RJwrapper.pdf
+paper/superseded-april-2026/paper.tex
+paper/superseded-april-2026/paper.R
 paper/**/*.log
 paper/**/*.aux
 paper/**/*.out

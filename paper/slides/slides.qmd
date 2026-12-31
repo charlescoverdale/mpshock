@@ -3,7 +3,7 @@ title: "mpshock"
 subtitle: "Cross-country monetary policy shocks in R"
 author: "Charles Coverdale"
 institute: "London, United Kingdom"
-date: "2026-12-29"
+date: "2026-12-31"
 date-format: "MMMM YYYY"
 format:
   beamer:
@@ -37,7 +37,7 @@ reproducible, comparable, and cross-country in a single R call?
 
 \begin{center}
 \normalsize\itshape
-Thirteen shock and stance series, three countries, five identification strategies, one loader.
+Twelve shock series, one measure of stance, three countries, one loader.
 \end{center}
 
 ::: notes
@@ -82,7 +82,7 @@ stitches them together. 45 seconds.
 
 ## What mpshock offers
 
-1. **Coverage**: 13 series across the US (8), UK (3), and Australia (2), spanning narrative, high-frequency, sign-restriction, informationally-robust, and shadow-rate identifications
+1. **Coverage**: 13 series across the US (8), UK (3), and Australia (2), with shocks from narrative, high-frequency, sign-restriction and informationally-robust methods, and one shadow rate, a measure of stance
 2. **Interface**: every series loads with `mp_shock(series, start, end)` as a `data.frame` with core columns `date`, `shock`, `series`
 3. **Provenance**: each series carries its DOI, source URL, licence, and download date; a `data-raw/` script per source rebuilds it from the authors' file; no runtime network access
 
@@ -117,7 +117,7 @@ constraint for cross-country work. 25 seconds.
 :::
 
 
-## US shocks: cumulative paths across four identifications
+## US shocks: cumulative paths of four series
 
 ```{=latex}
 \begin{center}

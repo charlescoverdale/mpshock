@@ -15,8 +15,9 @@ stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://
 [![License:
 MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-Thirteen published series of monetary policy shocks for the United
-States, the United Kingdom and Australia, as data frames.
+Twelve published series of monetary policy shocks and one shadow
+interest rate, for the United States, the United Kingdom and Australia,
+as data frames.
 
 ## What is a monetary policy shock?
 
