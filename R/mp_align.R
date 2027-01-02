@@ -142,7 +142,7 @@ mp_align <- function(shock, target, by = "date", fill_zero = FALSE) {
   cols <- setdiff(names(shock), c("date", "series"))
   new_names <- cols
   clash <- cols %in% names(target)
-  prefix <- series_name(shock)
+  prefix <- paste(series_name(shock), collapse = "_")
   new_names[clash] <- paste0(prefix, "_", cols[clash])
   new_names <- make.unique(c(names(target), new_names), sep = "_")
   new_names <- new_names[-seq_along(target)]

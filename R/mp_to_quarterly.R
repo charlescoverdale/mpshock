@@ -35,7 +35,9 @@
 #'
 #' @return A data frame with one row per quarter, containing a `date`
 #'   column set to the first day of the quarter, the aggregated `shock`
-#'   column, and the series identifier. Class `c("mp_shock",
+#'   column, and the series identifier. If the months come from two series joined
+#'   end to end, each quarter has the name of its own months, and both names if it
+#'   has months of both. Class `c("mp_shock",
 #'   "data.frame")`, with the attributes of `shock` and
 #'   `frequency = "quarterly"`.
 #'
@@ -86,7 +88,12 @@ mp_to_quarterly <- function(shock, method = c("sum", "mean", "end")) {
   if (length(level_cols) > 0L) {
     out[level_cols] <- aggregate_cols(level_cols, mean)[level_cols]
   }
-  out$series <- series_name(shock)[1L]
+  # One series can carry on where another stops, so each quarter gets the name of
+  # its own months
+  out$series <- if (is.null(monthly[["series"]])) series_name(shock)[1L] else {
+    as.vector(tapply(as.character(monthly[["series"]]), quarter_start,
+                     function(x) paste(unique(x), collapse = " + ")))
+  }
   out <- out[, c("date", numeric_cols, "series"), drop = FALSE]
   row.names(out) <- NULL
 

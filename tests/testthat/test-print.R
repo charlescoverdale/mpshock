@@ -34,3 +34,19 @@ test_that("a stack of two series does not carry the first one's name", {
   ns <- mp_to_quarterly(two[two$series == "nakamura_steinsson", ])
   expect_identical(unique(ns$series), "nakamura_steinsson")
 })
+
+test_that("a series joined to the end of another keeps its name in quarters", {
+  cols <- c("date", "shock", "series")
+  join <- function(from) {
+    rbind(mp_shock("gss_target", end = from - 1)[cols], mp_shock("bauer_swanson", start = from)[cols])
+  }
+  q <- mp_to_quarterly(join(as.Date("2001-01-01"))[c(200:1, 201:300), ])
+  expect_identical(q$series, ifelse(q$date < as.Date("2001-01-01"), "gss_target", "bauer_swanson"))
+  # A quarter with months of both has both names
+  q <- mp_to_quarterly(join(as.Date("2001-02-01")))
+  expect_identical(q$series[q$date == as.Date("2001-01-01")], "gss_target + bauer_swanson")
+
+  panel <- data.frame(date = as.Date(c("2000-12-01", "2001-01-01")), shock = 1:2)
+  expect_no_warning(out <- mp_align(join(as.Date("2001-01-01")), panel))
+  expect_true("gss_target_bauer_swanson_shock" %in% names(out))
+})

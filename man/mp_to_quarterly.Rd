@@ -17,7 +17,9 @@ value). Interest rate levels are averaged whatever the method.}
 \value{
 A data frame with one row per quarter, containing a \code{date}
 column set to the first day of the quarter, the aggregated \code{shock}
-column, and the series identifier. Class \code{c("mp_shock", "data.frame")}, with the attributes of \code{shock} and
+column, and the series identifier. If the months come from two series joined
+end to end, each quarter has the name of its own months, and both names if it
+has months of both. Class \code{c("mp_shock", "data.frame")}, with the attributes of \code{shock} and
 \code{frequency = "quarterly"}.
 }
 \description{

@@ -219,7 +219,7 @@ mp_to_quarterly(shock, method = c("sum", "mean", "end"))
 
 **Returns**
 
-A data frame with one row per quarter, containing a `date` column set to the first day of the quarter, the aggregated `shock` column, and the series identifier. Class `c("mp_shock", "data.frame")`, with the attributes of `shock` and `frequency = "quarterly"`.
+A data frame with one row per quarter, containing a `date` column set to the first day of the quarter, the aggregated `shock` column, and the series identifier. If the months come from two series joined end to end, each quarter has the name of its own months, and both names if it has months of both. Class `c("mp_shock", "data.frame")`, with the attributes of `shock` and `frequency = "quarterly"`.
 
 **Example**
 
