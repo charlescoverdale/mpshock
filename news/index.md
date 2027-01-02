@@ -9,6 +9,14 @@ the first one’s name, citation and units. A stack now has the names of
 both, which [`format()`](https://rdrr.io/r/base/format.html) gives, and
 leaves out what they do not share.
 
+[`mp_to_quarterly()`](https://charlescoverdale.github.io/mpshock/reference/mp_to_quarterly.md)
+gave every quarter the name of the first series when one series was
+joined to the end of another: 92 quarters of `bauer_swanson` were called
+`gss_target`. Each quarter now has the name of its own months.
+[`mp_align()`](https://charlescoverdale.github.io/mpshock/reference/mp_align.md)
+uses both names where it needs a prefix. It gave R’s warning about
+replacement length.
+
 ### Running totals were read in a way they cannot be
 
 - The README, the paper and the slides added up four series for the

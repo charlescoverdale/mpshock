@@ -64,7 +64,9 @@ value). Interest rate levels are averaged whatever the method.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A data frame with one row per quarter, containing a <code>date</code>
 column set to the first day of the quarter, the aggregated <code>shock</code>
-column, and the series identifier. Class <code>c("mp_shock", "data.frame")</code>, with the attributes of <code>shock</code> and
+column, and the series identifier. If the months come from two series joined
+end to end, each quarter has the name of its own months, and both names if it
+has months of both. Class <code>c("mp_shock", "data.frame")</code>, with the attributes of <code>shock</code> and
 <code>frequency = "quarterly"</code>.</p>
     </div>
     <div class="section level2">

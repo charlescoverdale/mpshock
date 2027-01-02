@@ -37,6 +37,7 @@
 <div class="section level3">
 <h3 id="headings-of-stacked-series-development-version">Headings of stacked series<a class="anchor" aria-label="anchor" href="#headings-of-stacked-series-development-version"></a></h3>
 <p><code><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind()</a></code> of two series kept only the first one’s name, citation and units. A stack now has the names of both, which <code><a href="https://rdrr.io/r/base/format.html" class="external-link">format()</a></code> gives, and leaves out what they do not share.</p>
+<p><code><a href="../reference/mp_to_quarterly.html">mp_to_quarterly()</a></code> gave every quarter the name of the first series when one series was joined to the end of another: 92 quarters of <code>bauer_swanson</code> were called <code>gss_target</code>. Each quarter now has the name of its own months. <code><a href="../reference/mp_align.html">mp_align()</a></code> uses both names where it needs a prefix. It gave R’s warning about replacement length.</p>
 </div>
 <div class="section level3">
 <h3 id="running-totals-were-read-in-a-way-they-cannot-be-development-version">Running totals were read in a way they cannot be<a class="anchor" aria-label="anchor" href="#running-totals-were-read-in-a-way-they-cannot-be-development-version"></a></h3>
