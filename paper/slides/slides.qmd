@@ -3,7 +3,7 @@ title: "mpshock"
 subtitle: "Cross-country monetary policy shocks in R"
 author: "Charles Coverdale"
 institute: "London, United Kingdom"
-date: "2026-12-31"
+date: "2027-01-02"
 date-format: "MMMM YYYY"
 format:
   beamer:
@@ -266,7 +266,7 @@ US and UK only. 45 seconds.
 
 
 
-## In the crisis, easing surprises in the UK and Australia, not the US
+## Crisis easing surprises: UK and Australia, but not this US series
 
 ```{=latex}
 \begin{center}

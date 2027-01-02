@@ -225,7 +225,9 @@ p_cum <- ggplot(cum_df, aes(date, shock_cum, colour = series,
   labs(x = NULL, y = "Cumulative shock, less own mean (pp)",
        title = NULL, subtitle = NULL) +
   guides(colour = guide_legend(nrow = 2), linetype = guide_legend(nrow = 2)) +
-  theme_wp(base_size = 10)
+  theme_wp(base_size = 10) +
+  # Room for the long dash, and the legend centred on the whole chart so that it fits
+  theme(legend.key.width = unit(34, "pt"), legend.location = "plot")
 
 ggsave(file.path(fig_dir, "cumulative_us.pdf"),
        p_cum, width = 5.5, height = 3.4, device = cairo_pdf)
@@ -279,7 +281,8 @@ p_cross <- ggplot(cross_country, aes(date, shock_cum,
   labs(x = NULL,
        y = "Cumulative shock, less own mean (SD units)",
        title = NULL, subtitle = NULL) +
-  theme_wp(base_size = 10)
+  theme_wp(base_size = 10) +
+  theme(legend.key.width = unit(36, "pt"))  # room for the long dash
 
 ggsave(file.path(fig_dir, "cross_country.pdf"),
        p_cross, width = 5.5, height = 3.4, device = cairo_pdf)

@@ -1,17 +1,16 @@
-# Build the mpshock working paper PDF.
+# Build the mpshock paper, rj_submit/mpshock.Rmd. The draft in paper.md is superseded.
 #
 # Usage:
 #   make         # regenerate figures/tables and render PDF
 #   make pdf     # render PDF only (assumes figures are fresh)
 #   make clean   # remove generated files
 
-PANDOC ?= /Applications/quarto/bin/tools/pandoc
+PANDOC ?= /Applications/quarto/bin/tools
 RSCRIPT ?= Rscript
-PDF_ENGINE ?= xelatex
 
-PAPER := paper.md
-REFS := refs.bib
-OUT  := paper.pdf
+PAPER := rj_submit/mpshock.Rmd
+REFS  := rj_submit/RJreferences.bib
+OUT   := rj_submit/mpshock.pdf
 
 FIGURES := figures/coverage_timeline.pdf \
            figures/us_correlations.pdf \
@@ -34,13 +33,9 @@ $(FIGURES) $(TABLES): make_figures.R
 pdf: $(OUT)
 
 $(OUT): $(PAPER) $(REFS) $(FIGURES) $(TABLES)
-	$(PANDOC) $(PAPER) \
-	  --pdf-engine=$(PDF_ENGINE) \
-	  --citeproc \
-	  --bibliography=$(REFS) \
-	  --number-sections \
-	  --toc \
-	  -o $(OUT)
+	cp figures/*.pdf rj_submit/figures/
+	cd rj_submit && RSTUDIO_PANDOC=$(PANDOC) $(RSCRIPT) -e 'rmarkdown::render("mpshock.Rmd", quiet = TRUE)'
+	cp $(OUT) rj_submit/RJwrapper.pdf
 
 clean:
 	rm -f $(OUT) $(FIGURES) $(TABLES)

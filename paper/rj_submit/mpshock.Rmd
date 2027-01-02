@@ -1,6 +1,6 @@
 ---
 title: "mpshock: An R Package for Cross-Country Monetary Policy Shock Analysis"
-date: "2026-12-31"
+date: "2027-01-02"
 abstract: >
   Empirical monetary economics relies on identified policy shock series
   as the exogenous input to impulse response functions, local
@@ -173,13 +173,12 @@ Six limitations apply.
 
 # Corrections {-}
 
-This version replaces those dated 5, 26, 27, 28 and 30 December 2026, and two of 29 December. An audit of the package against the authors' own files found errors in six series, and the figures and numbers here use the corrected data.
+This version replaces those dated 5, 26, 27, 28, 30 and 31 December 2026, and two of 29 December. An audit of the package against the authors' own files found errors in six series, and the figures and numbers here use the corrected data.
 
 - `nakamura_steinsson` held the authors' one-day-window series, not the 30-minute series that they publish and that this paper describes. Its correlations with the other US series rise: with `bauer_swanson`, from 0.57 to 0.81.
 - `hambur_haque_au` held raw component scores, on which a positive action value is an easing. The Australian line in Figure \@ref(fig:cross-country) was therefore upside down.
 - `beckers_au` was dated by the month of a Board meeting, not by the first month of the quarter.
 - `gss_target` and `gss_path` stopped at October 2015, not June 2019. The last 29 dates in Swanson's workbook are stored as text, and the build script dropped them. This error was still in the version of 26 December. The correlations and charts are not affected, because they use shorter samples.
-
 - `ukmpd` showed zero for six months whose only announcement has no value at source. They are now `NA`, as are such months in `nakamura_steinsson` (11), `hambur_haque_au` (8), `gss_target` and `gss_path` (2 each).
 
 The correlations in Figure \@ref(fig:correlations) use only the months for which all seven series have a value. The earlier version also said that the largest surprises in all three countries fell in the financial crisis and that the US line drifted down from 2010 to 2015. The first is not true of the US series. The second depends on whether the series' mean over the window is taken out: from 2010 to 2015 the US surprises add up to $+0.9$ standard deviations as published, and to $-2.9$ less that mean. It described the surprises in @kuttner2001monetary as 30-minute jumps; they are daily changes.
@@ -188,7 +187,7 @@ It also credited three papers with things they do not say. Bu, Rogers and Wu (20
 
 The version of 26 December also described some methods wrongly. The UK factors [@braun2025measuring] come from sterling futures and gilt yields, not from OIS rates or the FTSE 100. The monthly values of @cesabianchi2020monetary are day-weighted, not sums. @miranda2021transmission take the forecasts out at each announcement, before adding up by month. @wu2016measuring do not use an affine model: in their model the short rate cannot fall below its lower bound. And the slope in the monthly file behind `bauer_swanson` is a spread between two Treasury yields, not a principal component.
 
-The versions from 26 December to the earlier one of 29 December compared the levels of the cumulative lines at the end of the sample: Jarocinski-Karadi at about $-1.2$ percentage points in March 2014, the other three within 0.3 of zero. That was not a finding. Those three series are centred, so they have to come back to about zero, and the Nakamura-Steinsson line ended at exactly zero because the window is its whole sample. The figures now take each series' mean out, and the changes quoted from them move with it: the Jarocinski-Karadi fall in the crisis, for example, from 0.35 to 0.28. They also said that a zero always means that there was no announcement, which is wrong for `cesa_bianchi_uk`, and did not say that the US series count different announcements in the crisis. The last version of 29 December did not say that taking the mean out tilts a line, which can change its direction over several years. The versions before this one also counted the shadow rate as an identification strategy, though it is not a shock.
+The versions from 26 December to the earlier one of 29 December compared the levels of the cumulative lines at the end of the sample: Jarocinski-Karadi at about $-1.2$ percentage points in March 2014, the other three within 0.3 of zero. That was not a finding. Those three series are centred, so they have to come back to about zero, and the Nakamura-Steinsson line ended at exactly zero because the window is its whole sample. The figures now take each series' mean out, and the changes quoted from them move with it: the Jarocinski-Karadi fall in the crisis, for example, from 0.35 to 0.28. They also said that a zero always means that there was no announcement, which is wrong for `cesa_bianchi_uk`, and did not say that the US series count different announcements in the crisis. The last version of 29 December did not say that taking the mean out tilts a line, which can change its direction over several years. The versions before that of 31 December also counted the shadow rate as an identification strategy, though it is not a shock.
 
 # Acknowledgements {-}
 
